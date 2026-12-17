@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Recruit Hoops nightly report</title>
+<meta name="claude:search" content="Nightly college basketball outreach report. Lists the top scorers and biggest rebound, assist, steal and block games from each finished men's and women's game with stat lines, Instagram handles and a message to copy, plus held games, season coverage and accuracy checks. Black, white and orange sports page with a searchable send list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Oswald:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191a);--ink:light-dark(#121314,#f4f1ea);--band:light-dark(#f3efe6,#212425);--line:light-dark(#d8d1c2,#3b3f41);--mute:light-dark(#4d4a44,#b9b4a9);--or:#e07a2e;--link:light-dark(#9a4512,#f0a062)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:30px;margin-bottom:10px}h3{font-size:20px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--link);text-underline-offset:3px}
+.w{max-width:1200px;margin:auto;padding:0 20px}
+section{padding:48px 0}.band{background:var(--band)}
+.top{background:#121314;color:#f4f1ea}
+.bar{display:flex;align-items:center;gap:12px;padding:18px 0}.bar img{width:34px;height:40px;object-fit:contain}.bar b{font:600 19px Oswald,Impact,sans-serif}.bar span{margin-left:auto;text-align:right;font-size:14px;color:#cfc9bc}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding:34px 0 52px;align-items:center}
+.hero p{font-size:18px;margin-top:18px;color:#e2ddd2}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;margin-top:8px;background:var(--or);color:#121314;font-weight:700;text-decoration:none}
+.top #swap{min-height:48px;margin-top:8px;background:#121314;color:#f4f1ea;border-color:#f4f1ea}.lead{font-size:15px;color:#cfc9bc;margin:0 0 10px}
+.b{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:10px;align-items:center;margin:5px 0}
+.b div{position:relative;background:#a9a396;height:33px}.b i{position:absolute;inset:0 auto 0 0;background:var(--or)}
+.b span{position:absolute;inset:0 8px 0 10px;line-height:33px;font-size:14px;font-weight:600;color:#121314;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b strong{font:600 21px Oswald,Impact,sans-serif;text-align:right}
+.split{display:flex;height:46px;margin:18px 0 14px}.split i{display:block;border-right:2px solid var(--bg)}
+.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.key div{font-size:15px}.key b{display:block;font:600 26px Oswald,Impact,sans-serif}.key u{display:inline-block;width:13px;height:13px;margin-right:7px;text-decoration:none}
+.c-ready{background:#e07a2e}.c-sheet{background:#f0b98c}.c-check{background:#8a4a1b}.c-none{background:light-dark(#bdb6a7,#575c5e)}.c-done{background:#2f7d4f}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:10px;margin:18px 0}
+label{font-size:14px;color:var(--mute)}input,select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:16px Archivo,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:2px}
+button{min-height:44px;padding:8px 14px;font:600 15px Archivo,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:2px;cursor:pointer}button{white-space:nowrap}button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.g{border-top:2px solid var(--ink);padding:14px 0 18px}.g header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}.g header small{font-size:14px;color:var(--mute)}
+.note{font-size:14px;margin:6px 0 0;padding:6px 10px;background:var(--band)}
+.r{display:grid;grid-template-columns:minmax(0,2.2fr) 74px minmax(0,2.6fr) minmax(0,2.2fr) 150px;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.r:first-of-type{border:0}
+.r b{display:block}.r small{font-size:14px;color:var(--mute)}.r .pt{font:600 27px Oswald,Impact,sans-serif}.r a,.r small{overflow-wrap:anywhere}
+.msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}pre{margin:0;padding:20px;background:var(--bg);border:1px solid var(--line);font:15px/1.5 Archivo,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute)}.n{text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+dl{margin:0}dt{font:600 22px Oswald,Impact,sans-serif;margin-top:16px}dd{margin:2px 0 0;max-width:68ch}li{margin:0 0 10px;max-width:72ch}ul{padding-left:20px}
+footer{padding:26px 0;background:#121314;color:#cfc9bc;font-size:14px}
+@media(max-width:820px){.hero,.msg,.two{grid-template-columns:minmax(0,1fr);gap:28px}.hero{padding:18px 0 36px}.key{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}
+.r{grid-template-columns:minmax(0,1fr) 52px;gap:4px 12px}.r .pt{grid-column:2;grid-row:1;text-align:right}.r>:nth-child(n+3){grid-column:1/-1}section{padding:36px 0}.bar span{font-size:13px}}
+</style></head><body>
+<div class="top"><div class="w"><div class="bar"><img src="{{LOGO}}" alt=""><b>Recruit Hoops</b><span id="when"></span></div>
+<div class="hero"><div><h1 id="head">College standouts from {{DAY_TITLE}}</h1><p id="sub"></p><a class="go" href="#list">Open the send list</a> <button id="swap" hidden></button></div>
+<div><p class="lead" id="lead"></p><div id="bars"></div></div></div></div></div>
+<section><div class="w"><h2 id="hh"></h2><div class="split" id="split" role="img"></div><div class="key" id="key"></div></div></section>
+<section class="band" id="message"><div class="w msg"><div><h2>The message each player gets</h2><p>Recruit Hoops writes it. A person opens Instagram, pastes it and presses send. Nothing goes out automatically.</p>
+<p>Choose a version here and every Copy button in the list uses it.</p><div class="pick"><button id="v-original" aria-pressed="true">Same for everyone</button><button id="v-personal" aria-pressed="false">With name and stats</button></div><p id="pv"></p></div><pre id="pre"></pre></div></section>
+<section id="list"><div class="w"><h2>Send list</h2><p id="rule"></p>
+<div class="tools"><label>Search player, school or handle<input id="q" type="search" autocomplete="off"></label><label>League<select id="fl"><option value="">Both</option><option value="M">Men</option><option value="W">Women</option></select></label><label>Division<select id="fd"><option value="">All</option><option>1</option><option>2</option><option>3</option></select></label><label>Handle<select id="fs"><option value="">Any</option><option value="ready">Found by Recruit Hoops</option><option value="sheet">From the spreadsheet</option><option value="check">Check first</option><option value="none">No handle yet</option><option value="done">Already contacted</option></select></label></div>
+<p id="count" aria-live="polite"></p><div id="games"></div><button id="more">Show more games</button></div></section>
+<section class="band"><div class="w two"><div><h2>Games held back</h2><p id="heldp"></p><table id="held"></table></div><div><h2>Games with no result</h2><p id="waitp"></p><table id="wait"></table></div></div></section>
+<section><div class="w two"><div><h2 id="auh"></h2><dl id="audit"></dl></div><div><h2>Season so far</h2><p id="sep"></p><table id="season"></table></div></div></section>
+<section class="band"><div class="w"><h2>What to know before using it</h2><ul>
+<li>A handle "found by Recruit Hoops" matched the player's name and school on a source such as a roster page or an athlete profile. It's a likely match, and nobody has confirmed most of them by eye.</li>
+<li>Spreadsheet handles come from Nash's list and are matched on name, school and men's or women's team. Nash says the list is right. The bot hasn't checked each account itself.</li>
+<li>The message quotes $70 for a game feature. The website's rates page lists different prices, so settle on one before sending.</li>
+<li>The "same for everyone" message says there is film of the game, and that scouts and pro programs see the page. Send it only if both are true.</li>
+<li>Copying here doesn't record a message as sent. Mark it as sent in the Recruit Hoops program on the PC so nobody gets messaged twice.</li>
+<li>Scores come from ESPN and the NCAA's public feeds. If either changes or goes down, the page keeps the last good night until it's back.</li></ul></div></section>
+<footer><div class="w" id="foot"></div></footer>
+<script>{
+const ALL=/*DATA*/null,$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LG={M:'Men',W:'Women'},day=(s,o)=>new Date(s+'T12:00').toLocaleDateString('en-US',o||{month:'long',day:'numeric'});
+const N={ready:['Found by Recruit Hoops','handle matched to a source'],sheet:['From the spreadsheet','on Nash’s list'],check:['Check first','weak match'],none:['No handle yet','search link in the list'],done:['Already contacted','left out']};
+let v='original';
+const look=p=>'https://www.google.com/search?q='+encodeURIComponent('site:instagram.com "'+p[0]+'" '+p[1]+' basketball').replace(/'/g,'%27');
+const can=p=>p[12]==='ready'||p[12]==='sheet';
+const show=D=>{const T=D.totals;
+const o=ALL.days.find(x=>x!==D);$('swap').hidden=!o;if(o){$('swap').textContent='See '+day(o.day);$('swap').onclick=()=>show(o)}
+const when=new Date(D.updated),age=(Date.now()-when)/36e5,ts=when.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';
+const auto=D.source==='cloud';
+$('when').textContent='Updated '+ts+(auto&&age>20?'. No newer results since then.':'');
+$('foot').textContent=auto?'Updated automatically after games finish. Last update '+ts+'.':'Made by a run on a computer on '+ts+'. Hourly cloud updates are not on yet.';
+$('head').textContent=T.scorers.toLocaleString()+' standouts from '+day(D.day);
+const has=T.ready+T.sheet,R=D.rule,who=R?'the top '+R.top+' scorers from each one, plus anyone with '+R.big:'the top scorers from each one';
+$('rule').textContent=(R?'The top '+R.top+' scorers from each final, then anyone else with '+R.big+'.':'The top scorers from each final.')+' Games are in order. Open the profile and check it’s the right person before sending.';
+$('sub').textContent=T.finals+' college games finished. The list has '+who+', and '+has+' of them have an Instagram handle to message.';
+const all=D.games.flatMap(g=>g.p.map(p=>({g,p}))),best=[...all].sort((a,b)=>b.p[3]-a.p[3]).slice(0,8);
+$('lead').textContent='Highest scorers on the list';
+$('bars').innerHTML=best.map(({g,p})=>`<div class="b"><div><i style="width:${p[3]/best[0].p[3]*100}%"></i><span>${e(p[0])}, ${e(p[1])}</span></div><strong>${+p[3]}</strong></div>`).join('');
+$('hh').textContent=has+' of '+T.scorers+' have a handle to message';
+const ks=['ready','sheet','check','none','done'].filter(k=>T[k]);
+$('split').innerHTML=ks.map(k=>`<i class="c-${k}" style="flex:${T[k]}"></i>`).join('');$('split').setAttribute('aria-label',ks.map(k=>N[k][0]+' '+T[k]).join(', '));
+$('key').innerHTML=ks.map(k=>`<div><b>${T[k]}</b><u class="c-${k}"></u>${N[k][0]}, ${N[k][1]}</div>`).join('');
+let shown=25,last=(all.find(x=>x.p[12]==='ready')||all[0]||{}).p;
+const M=ALL.messages,text=p=>{const m={first:p[0].split(' ')[0],player:p[0],pts:p[3],reb:p[4],ast:p[5],opp:p[2]};return (p[14]?M[v].replace('{pts} pts / {reb} reb / {ast} ast',()=>p[14]):M[v]).replace(/\{(\w+)\}/g,(a,k)=>m[k]??a).trim()};
+const prev=()=>{if(!last){$('pre').textContent=M[v].trim();$('pv').textContent='';return}$('pre').textContent=text(last);$('pv').textContent='Shown for '+last[0]+', '+last[1]+'.'};prev();
+for(const k of['original','personal'])$('v-'+k).onclick=()=>{v=k;for(const j of['original','personal'])$('v-'+j).setAttribute('aria-pressed',j===k);prev()};
+const teams=g=>g.t.map(t=>e(t[0])+(t[1]==null?'':' '+e(t[1]))).join(', ');
+const list=()=>{const q=$('q').value.trim().toLowerCase(),l=$('fl').value,d=$('fd').value,s=$('fs').value;
+ const hit=D.games.map((g,i)=>({g,i,p:(l&&g.l!==l)||(d&&g.d!=d)?[]:g.p.map((p,j)=>({p,j})).filter(({p})=>(!s||p[12]===s)&&(!q||[p[0],p[1],p[11],...g.t.map(t=>t[0])].join(' ').toLowerCase().includes(q)))})).filter(x=>x.p.length);
+ const n=hit.reduce((a,x)=>a+x.p.length,0);$('count').textContent=n?n+' players in '+hit.length+' games':'No players match. Clear the search or choose other filters.';
+ $('games').innerHTML=hit.slice(0,shown).map(({g,i,p})=>`<div class="g"><header><h3>${teams(g)}</h3><small>${LG[g.l]}, Division ${+g.d}</small>${/^https:\/\//.test(g.u)?`<small><a href="${e(g.u)}">Box score</a></small>`:''}</header>${g.miss?`<p class="note">One team only. The box score for ${e(g.miss.join(' and '))} wasn’t published or failed its checks, so its players are missing.</p>`:''}${p.map(({p,j})=>`<div class="r"><div><b>${e(p[0])}</b><small>${e(p[1])}${p[14]?'. Here for '+e(p[14]):''}</small></div><div class="pt">${+p[3]}</div><div>${+p[4]} reb, ${+p[5]} ast, ${+p[6]} stl, ${+p[7]} blk<br><small>FG ${e(p[8])}, 3PT ${e(p[9])}, FT ${e(p[10])}</small></div><div>${p[11]?`<a href="https://www.instagram.com/${encodeURIComponent(p[11])}/" target="_blank" rel="noopener">@${e(p[11])}</a><br>`:p[12]==='none'?`<a href="${look(p)}" target="_blank" rel="noopener">Search for their Instagram</a><br>`:''}<small>${N[p[12]][0]}${p[13]?'. The list says to check this one before messaging.':''}</small></div><div>${can(p)||p[12]==='none'?`<button data-c="${i}-${j}">Copy message</button>`:''}</div></div>`).join('')}</div>`).join('');
+ $('more').hidden=hit.length<=shown};
+for(const i of['q','fl','fd','fs'])$(i).oninput=()=>{shown=25;list()};$('more').onclick=()=>{shown+=25;list()};
+$('games').onclick=async x=>{const b=x.target.closest('[data-c]');if(!b)return;const[i,j]=b.dataset.c.split('-');last=D.games[i].p[j];prev();try{await navigator.clipboard.writeText(text(last));b.textContent='Copied'}catch{b.textContent='Copy it above'}setTimeout(()=>b.textContent='Copy message',2000)};
+list();
+const rows=a=>a.map(g=>`<tr><td><b>${teams(g)}</b><br><small>${LG[g.l]}, Division ${+g.d}</small></td><td>${e(g.why[0].toUpperCase()+g.why.slice(1))}</td></tr>`).join('');
+$('heldp').textContent=(D.held.length?'No messages were written for these '+D.held.length+' finals because neither team’s numbers could be trusted.':'None this time.')+(T.oneside?' In another '+T.oneside+' games only one team’s numbers passed, so the list has that team’s players only. Those games are marked.':'')+(()=>{const C=D.cover||[],none=C.filter(c=>!c.games).map(c=>(c.l=='M'?'men’s':'women’s')+' Division '+(+c.d));return none.length&&none.length<C.length?' No games were listed for: '+none.join(', ')+'.':''})();
+$('held').innerHTML=rows(D.held);$('waitp').textContent=D.waiting.length?'On the schedule, but with no final score when this was updated.':'Every scheduled game has a result.';$('wait').innerHTML=rows(D.waiting.slice(0,12))+(D.waiting.length>12?`<tr><td colspan=2>And ${D.waiting.length-12} more</td></tr>`:'');
+$('auh').textContent='How '+day(ALL.audit.day)+' checked out';$('audit').innerHTML=ALL.audit.lines.map(a=>`<dt>${e(a[0])}</dt><dd>${e(a[1])}</dd>`).join('');
+const S=ALL.season,sum=k=>S.rows.reduce((a,r)=>a+r[k],0);
+$('sep').textContent=sum('finals').toLocaleString()+' final games over '+S.nights+' days, '+day(S.first)+' to '+day(S.last)+', with '+S.handles.toLocaleString()+' player handles on file. These totals were saved when this page was set up and don’t change hourly.';
+$('season').innerHTML='<tr><th>Division</th><th class="n">Games listed</th><th class="n">Finals collected</th></tr>'+S.rows.map(r=>`<tr><td>${LG[r.l]}, Division ${+r.d}</td><td class="n">${r.games.toLocaleString()}</td><td class="n">${r.finals.toLocaleString()}</td></tr>`).join('');};
+show(ALL.days[0]);
+}</script></body></html>

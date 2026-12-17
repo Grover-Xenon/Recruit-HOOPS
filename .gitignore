@@ -1,0 +1,54 @@
+# Secrets — never commit. Env-var NAMES in code are fine; values are not.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*
+*secret*
+id_rsa*
+.aws/
+.ssh/
+
+# Databases / local state (PC game DB, contacted list, caches)
+*.db
+*.sqlite
+*.sqlite3
+data/hopper.sqlite3
+cloud/work/
+reports/
+report.html
+index.html
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Search scratch — Muse's batch/harvest working files stay out of the repo.
+# (The merged results land in data/master-handles.csv + cloud/handles.json.)
+work/
+scratch/
+*-scratch/
+.scratch*/
+*-filled.csv
+d1-batch*.csv
+d2-batch*.csv
+d3-batch*.csv
+d1-igblanks-*.csv
+*-medium-verify-*.csv
+universe*.csv
+queue-by-conference.csv
+espn_byathlete.csv
+ncaa_box_players.csv
+*.jsonl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

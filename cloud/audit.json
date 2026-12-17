@@ -1,0 +1,5 @@
+{"day":"2026-12-15","lines":[
+["175 of 181 games","had the same top three point totals when they were read a second time from the NCAA. Division I was compared across two sources, ESPN and the NCAA. Divisions II and III have only the NCAA, so a mistake in its numbers would show up here too."],
+["540 of 543 stat lines","matched exactly on points, rebounds and assists. Two players are missing from the NCAA's copy, and one line is two rebounds apart."],
+["3 games missed real top scorers","because one team's box score failed its checks and was left out. They were Caleb Jackson (29 points, Central Christian Bible), Brody Davis (24, Shepherd) and Joe Charles (17, Brooklyn). In 9 more games the other team's stats were missing or unusable, so nobody can tell."],
+["2 games","differ because the NCAA's box score is incomplete. ESPN's adds up to the final score, so the list uses ESPN."]]}

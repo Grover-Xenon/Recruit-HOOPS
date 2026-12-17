@@ -1,0 +1,441 @@
+{
+ "counts": {
+  "handles_before": 13747,
+  "names_before": 11076,
+  "ask_before": 644,
+  "handles_after": 13747,
+  "names_after": 11076,
+  "ask_after": 644,
+  "handle_codes": {
+   "l": 12932,
+   "r": 804,
+   "c": 11
+  },
+  "name_codes": {
+   "l": 10048,
+   "r": 1028
+  },
+  "total": 36116,
+  "confidence_blank": 28866,
+  "confidence_high": 6602,
+  "confidence_medium": 648,
+  "invalid_handle": 1,
+  "seen_board_players": 168314,
+  "placed_rows": 7213,
+  "unplaced_rows": 37,
+  "by_key_entries": 7852,
+  "by_name_board_entries": 7526,
+  "spelling_entries": 7247,
+  "name_entries_total": 10848
+ },
+ "conflicts": [
+  {
+   "where": "handles",
+   "key": "M:5281371",
+   "master": "jakehansen27",
+   "master_code": "r",
+   "existing": "juggs35",
+   "existing_code": "r",
+   "kept": "existing"
+  },
+  {
+   "where": "handles",
+   "key": "M:5313401",
+   "master": "tyemase",
+   "master_code": "r",
+   "existing": "tymason11",
+   "existing_code": "r",
+   "kept": "existing"
+  },
+  {
+   "where": "handles",
+   "key": "M:5455081",
+   "master": "brownie64d",
+   "master_code": "r",
+   "existing": "djbrown_12",
+   "existing_code": "r",
+   "kept": "existing"
+  },
+  {
+   "where": "handles",
+   "key": "M:5459132",
+   "master": "xaviermckinney",
+   "master_code": "r",
+   "existing": "mckinney15__",
+   "existing_code": "r",
+   "kept": "existing"
+  },
+  {
+   "where": "handles",
+   "key": "W:4595282",
+   "master": "annika_corcoran",
+   "master_code": "r",
+   "existing": "annikacorcoran",
+   "existing_code": "r",
+   "kept": "existing"
+  },
+  {
+   "where": "handles",
+   "key": "W:5177178",
+   "master": "circerubio4a",
+   "master_code": "r",
+   "existing": "circeerr_",
+   "existing_code": "r",
+   "kept": "existing"
+  }
+ ],
+ "replaced": [],
+ "ask_added": [],
+ "ask_removed": [],
+ "retired_overlap": [
+  "neeg7._",
+  "parisrenee__"
+ ],
+ "unplaced": [
+  {
+   "player_name": "Kareem Thomas",
+   "school": "Seton Hall",
+   "division": "1",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "",
+   "why": "handle is not a valid Instagram name"
+  },
+  {
+   "player_name": "Calvin Sirmans III",
+   "school": "Alcorn State University",
+   "division": "1",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "bobointhecutt",
+   "why": "no board with this name is clearly this school"
+  },
+  {
+   "player_name": "Mikhali Pocknett",
+   "school": "Gardner-Webb University",
+   "division": "1",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "mikhail_pocknett",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Keaton Baird",
+   "school": "Kentucky Christian",
+   "division": "1",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "keaton_baird",
+   "why": "no board with this name is clearly this school"
+  },
+  {
+   "player_name": "Wilguens Jr. Exacte",
+   "school": "Mount St. Mary's University",
+   "division": "1",
+   "gender": "M",
+   "confidence": "medium",
+   "handle": "w.exacte",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Gantas Krianauskas",
+   "school": "Portland State University",
+   "division": "1",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "gantas_krizanauskas",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Jakub Szumert",
+   "school": "Southern Methodist University",
+   "division": "1",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "jakubszumert",
+   "why": "no board with this name is clearly this school"
+  },
+  {
+   "player_name": "Mekhi Conner",
+   "school": "University of the Incarnate Word",
+   "division": "1",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "mekhiconner3",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Jazzy Wilkerson",
+   "school": "Idaho State University",
+   "division": "1",
+   "gender": "W",
+   "confidence": "high",
+   "handle": "jaz.wilkerson",
+   "why": "no board with this name is clearly this school"
+  },
+  {
+   "player_name": "Paulina Reichenaur",
+   "school": "Queens University of Charlotte",
+   "division": "1",
+   "gender": "W",
+   "confidence": "high",
+   "handle": "paulxna.rchr",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Nina Stavrov",
+   "school": "The University of North Carolina at Greensboro",
+   "division": "1",
+   "gender": "W",
+   "confidence": "high",
+   "handle": "nina.stavrov",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Avery Strickland Hurst",
+   "school": "University of Missouri-Kansas City",
+   "division": "1",
+   "gender": "W",
+   "confidence": "medium",
+   "handle": "averyhurst",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Macy Spencer",
+   "school": "Virginia Commonwealth",
+   "division": "1",
+   "gender": "W",
+   "confidence": "high",
+   "handle": "macykaye13",
+   "why": "no board with this name is clearly this school"
+  },
+  {
+   "player_name": "Nicole Toresani",
+   "school": "Virginia Commonwealth",
+   "division": "1",
+   "gender": "W",
+   "confidence": "high",
+   "handle": "torresaninicole",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Camden Burns",
+   "school": "Chestnut Hill",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "cam.burns24",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Vince Ellis",
+   "school": "Dominican University of California",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "vinceellis07",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Kayden Schultz",
+   "school": "Michigan Technological University",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "kayden.schultz11",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "OT Delancy",
+   "school": "Middle Georgia",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "otdelancy",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Nicholas Corbett",
+   "school": "Northwest Nazarene",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "nick.corbett05",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Carson Jones",
+   "school": "Oklahoma Christian University",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "carson.jones18",
+   "why": "two schools fit this player"
+  },
+  {
+   "player_name": "Grant Welch",
+   "school": "Point Park University",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "grantwelch_",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Jonathan Ogunfuye",
+   "school": "Roosevelt",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "hoops_jonathan",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Deante Luster",
+   "school": "Roosevelt University",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "deante_luster13",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Zander Woodruff",
+   "school": "Roosevelt University",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "zwoodruff23",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Aiden Price",
+   "school": "Shawnee State",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "theaidenprice",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Chioke Marshall",
+   "school": "Shawnee State",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "iamchioke",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Jason Steele",
+   "school": "Shawnee State",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "jays._ways",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Kami Young",
+   "school": "Shawnee State",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "kam1young",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Trey Callaway",
+   "school": "Shorter",
+   "division": "2",
+   "gender": "M",
+   "confidence": "medium",
+   "handle": "treycallawayy",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Wylee Delorme",
+   "school": "University of Jamestown",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "wyleeldelorme",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Jaelyn Johnson",
+   "school": "Valley City St.",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "hg_jae24",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Julian Mora",
+   "school": "Vanguard University",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "jujmora",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Mimi Washington",
+   "school": "Chestnut Hill",
+   "division": "2",
+   "gender": "W",
+   "confidence": "high",
+   "handle": "_.tamiajanee",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Kelvonte Ellis",
+   "school": "Cal Prestige",
+   "division": "3",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "kelvonte__",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Kaleb Pryor",
+   "school": "Carlow",
+   "division": "3",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "kalebpryor_",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Cole Callaway",
+   "school": "JWU Charlotte",
+   "division": "3",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "cole.callaway",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Nayeli Nidez Acuã±A",
+   "school": "Knox",
+   "division": "3",
+   "gender": "W",
+   "confidence": "high",
+   "handle": "nayeli_nidez3",
+   "why": "name on no board"
+  }
+ ],
+ "invalid": [
+  {
+   "player_name": "Kareem Thomas",
+   "school": "Seton Hall",
+   "division": "1",
+   "gender": "M",
+   "instagram_handle": "reemthomas_.",
+   "confidence": "high"
+  }
+ ],
+ "ambiguous_spelling": [],
+ "spelling_conflicts": []
+}

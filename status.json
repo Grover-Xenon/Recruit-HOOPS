@@ -1,0 +1,300 @@
+{
+  "package": "recruithoops-sync",
+  "package_version": "sync-2026-12-17.1",
+  "generated_at": "2026-12-17T18:08:00-05:00",
+  "snapshot_date": "2026-12-17",
+  "snapshot_note": "Integration-checkpoint snapshot. Handle search was still running when this package was built; filled batches not yet merged into the master are NOT in these numbers. Refresh from data/master-handles.csv before quoting as final.",
+  "master": {
+    "path": "data/master-handles.csv",
+    "xlsx_path": "data/recruithoops-master.xlsx",
+    "md5_csv": "d95a22a716d7538cf14e573dd4cf1986",
+    "md5_xlsx": "bf9130b07abc47ec581d2f4f8479e994",
+    "coverage_by_division_gender": {
+      "D1M": {
+        "rows": 6700,
+        "high": 2031,
+        "medium": 252,
+        "blank": 4417,
+        "found": 2283,
+        "found_pct_of_rows": 34.1
+      },
+      "D1W": {
+        "rows": 5346,
+        "high": 1789,
+        "medium": 215,
+        "blank": 3342,
+        "found": 2004,
+        "found_pct_of_rows": 37.5
+      },
+      "D2M": {
+        "rows": 5077,
+        "high": 849,
+        "medium": 54,
+        "blank": 4174,
+        "found": 903,
+        "found_pct_of_rows": 17.8
+      },
+      "D2W": {
+        "rows": 5130,
+        "high": 732,
+        "medium": 40,
+        "blank": 4358,
+        "found": 772,
+        "found_pct_of_rows": 15.0
+      },
+      "D3M": {
+        "rows": 7204,
+        "high": 697,
+        "medium": 45,
+        "blank": 6462,
+        "found": 742,
+        "found_pct_of_rows": 10.3
+      },
+      "D3W": {
+        "rows": 6659,
+        "high": 504,
+        "medium": 42,
+        "blank": 6113,
+        "found": 546,
+        "found_pct_of_rows": 8.2
+      },
+      "men": {
+        "rows": 18981,
+        "high": 3577,
+        "medium": 351,
+        "blank": 15053,
+        "found": 3928,
+        "found_pct_of_rows": 20.7
+      },
+      "women": {
+        "rows": 17135,
+        "high": 3025,
+        "medium": 297,
+        "blank": 13813,
+        "found": 3322,
+        "found_pct_of_rows": 19.4
+      },
+      "all": {
+        "rows": 36116,
+        "high": 6602,
+        "medium": 648,
+        "blank": 28866,
+        "found": 7250,
+        "found_pct_of_rows": 20.1
+      }
+    }
+  },
+  "queue_remaining": {
+    "master_blank_rows": 28866,
+    "universe_queue_at_build": 28232,
+    "note": "Blank = not yet found or not provable, never guessed. Universe queue (28,232 at build) excludes bot-known-by-id rows; master blank (28,866) is the honest remaining search queue at this snapshot.",
+    "priority_order": [
+      "List 1 remainder (Dec 16 none)",
+      "List 2 by times-listed frequency",
+      "full minutes universe, conference-by-conference within division/gender",
+      "medium-upgrade pass at each conference/division completion"
+    ]
+  },
+  "list1_dec16_none": {
+    "total": 658,
+    "ready": 536,
+    "check": 68,
+    "none": 54,
+    "found": 604,
+    "coordinator_reported_found_since_checkpoint": 607,
+    "coordinator_reported_note": "verify at next master merge; not in this snapshot",
+    "by_group_ready_check_none": {
+      "D1M": [
+        82,
+        5,
+        2
+      ],
+      "D1W": [
+        74,
+        8,
+        3
+      ],
+      "D2M": [
+        93,
+        5,
+        11
+      ],
+      "D2W": [
+        118,
+        14,
+        12
+      ],
+      "D3M": [
+        67,
+        13,
+        10
+      ],
+      "D3W": [
+        102,
+        23,
+        16
+      ]
+    }
+  },
+  "list2_season_missing": {
+    "total": 11203,
+    "ready": 2349,
+    "check": 446,
+    "none": 8408,
+    "listed_3plus_times": 4227
+  },
+  "dec16_live_rerun": {
+    "day": "2026-12-16",
+    "listed": 1296,
+    "ready": 1146,
+    "sheet": 0,
+    "check": 89,
+    "none": 61,
+    "games": 233,
+    "finals": 232,
+    "result": "PUBLISH, problems []",
+    "by_group_total_ready_check_none": {
+      "D1M": [
+        298,
+        287,
+        9,
+        2
+      ],
+      "D1W": [
+        264,
+        248,
+        13,
+        3
+      ],
+      "D2M": [
+        184,
+        164,
+        10,
+        10
+      ],
+      "D2W": [
+        207,
+        169,
+        18,
+        20
+      ],
+      "D3M": [
+        154,
+        130,
+        14,
+        10
+      ],
+      "D3W": [
+        189,
+        148,
+        25,
+        16
+      ]
+    },
+    "original_night": {
+      "listed": 1292,
+      "handle": 608,
+      "check": 26,
+      "none": 658
+    }
+  },
+  "import": {
+    "command": "python cloud/import_master.py data/master-handles.csv --apply --report-json docs/import-report.json --espn-seen <espn_byathlete.csv> --ncaa-seen <ncaa_box_players.csv>",
+    "idempotent": true,
+    "filter": "confidence (never status)",
+    "high": "ready / auto-trust (code l)",
+    "medium": "check-first / review before DM (code r, ask list)",
+    "placed_rows": 7213,
+    "found_rows": 7250,
+    "unplaced_rows": 37,
+    "invalid_handle_rows": 1,
+    "index": {
+      "handles_before": 8341,
+      "handles_after": 13747,
+      "names_before": 2155,
+      "names_after": 11076,
+      "ask_before": 54,
+      "ask_after": 644,
+      "keys_dropped": 0,
+      "conflicts_kept_existing": 6
+    },
+    "harvest_files_note": "Placement boards (espn_byathlete.csv, ncaa_box_players.csv) are NOT in this package; pass their paths with --espn-seen/--ncaa-seen to reproduce the placed count. Without them rows still land by master school spelling but placed/by-key counts differ."
+  },
+  "tests": {
+    "command": "python -m unittest discover -s tests",
+    "passing": 103,
+    "failing": 0
+  },
+  "medium_upgrades_reported": {
+    "D1": 185,
+    "D2": 8,
+    "note": "coordinator-reported; verify against next merged master. Upgrade medium->high only on a second independent school tie."
+  },
+  "next_batches": {
+    "pending_batch_files_at_snapshot": [
+      "d1-queue-batch1.csv",
+      "d2-batch23.csv",
+      "d2-batch24.csv",
+      "d2-batch25.csv",
+      "d2-batch26.csv",
+      "d2-batch27.csv",
+      "d2-batch28.csv",
+      "d2-batch29.csv",
+      "d3-batch10.csv",
+      "d3-batch11.csv",
+      "d3-batch12.csv",
+      "d3-batch13.csv",
+      "d3-batch14.csv",
+      "d3-batch15.csv",
+      "d3-batch16.csv",
+      "d3-batch17.csv",
+      "d3-batch18.csv",
+      "d3-batch19.csv",
+      "d3-batch20.csv",
+      "d3-batch21.csv",
+      "d3-batch22.csv",
+      "d3-batch23.csv",
+      "d3-batch24.csv",
+      "d3-batch25.csv",
+      "d3-batch26.csv",
+      "d3-batch27.csv",
+      "d3-batch28.csv",
+      "d3-batch29.csv",
+      "d3-batch30.csv",
+      "d3-batch31.csv",
+      "d3-batch32.csv",
+      "d3-batch33.csv",
+      "d3-batch34.csv",
+      "d3-batch35.csv",
+      "d3-batch36.csv",
+      "d3-batch37.csv",
+      "d3-batch38.csv",
+      "d3-batch39.csv",
+      "d3-batch4.csv",
+      "d3-batch40.csv",
+      "d3-batch41.csv",
+      "d3-batch42.csv",
+      "d3-batch5.csv",
+      "d3-batch6.csv",
+      "d3-batch7.csv",
+      "d3-batch8.csv",
+      "d3-batch9.csv"
+    ],
+    "note": "Queue files in Muse's work folder with no filled twin at snapshot time; names only, the batch CSVs themselves are scratch and stay out of the repo. D1 igblanks/medium-verify and D2/D3 medium-verify passes were in flight."
+  },
+  "open_items": [
+    "invalid handle reemthomas_. (Kareem Thomas, Seton Hall) not imported, needs search-side fix",
+    "6 medium-vs-review conflicts kept existing, both check-first",
+    "school-box 6-site exception: Nash decision pending (bless as named exception or remove school_box)",
+    "do not run PC build_bundle.py/new_list.py over master-imported handles.json until PC sheet/database catch up"
+  ],
+  "ownership": {
+    "muse": "handles, master data, verification, coverage/status",
+    "claude": "bot code and integration",
+    "nash": "decisions, repo access, sending every DM"
+  },
+  "pushed": true,
+  "github_repo": "Grover-Xenon/Recruit-HOOPS",
+  "github_branch": "main",
+  "github_snapshot_note": "First snapshot push sync-2026-12-17.1. Commit SHA is this commit in git history (recorded locally in the adjacent sync record; a snapshot cannot contain its own SHA). data/recruithoops-master.xlsx is NOT in the GitHub snapshot (binary; snapshot push is UTF-8 only) - data/master-handles.csv is the canonical master in the repo."
+}
