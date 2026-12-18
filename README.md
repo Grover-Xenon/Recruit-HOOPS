@@ -1,6 +1,6 @@
 # RecruitHoops — bot + master handle list (Claude ⇄ Muse sync package)
 
-Snapshot: **2026-12-17** (`sync-2026-12-17.1`, see `status.json`).
+Snapshot: **2026-12-18** (`sync-2026-12-18.2`, see `status.json`).
 Handle search was still running when this snapshot was taken; numbers below
 are the integration-checkpoint master, not a final total. Refresh from
 `data/master-handles.csv` / `status.json` before quoting them as final.
@@ -27,13 +27,15 @@ lookup (`cloud/handles.json`) by `cloud/import_master.py`.
 |---|---|
 | `cloud/` | Cloud runner, picks, O(1) matcher, master import, coverage, `handles.json` lookup, report page |
 | `recruit_hoops/` | PC-side package (ESPN/NCAA collection, registry, storage, …) |
-| `tests/` | 103 tests (`test_matching_fixes.py` = 2026-12-17 review regressions, `test_import_master.py` = master import) |
-| `data/master-handles.csv` | **Source of truth for handles**: 36,116 players, handle + confidence filled only where found |
+| `tests/` | 113 bot tests (`test_matching_fixes.py` = 2026-12-17 review regressions, `test_import_master.py` = master import, `test_unproven_tier.py` = unproven tier) |
+| `product/` | Handle index both ways + ranked candidate leads + tier classifier (26 tests, stdlib); overview `docs/PRODUCT-README.md` |
+| `business/` | Business automation design + outreach draft queue + dashboard + templates/examples (25 tests, stdlib; nothing sends — a person sends every DM/email) |
+| `data/master-handles.csv` | **Source of truth for handles**: 36,116 players (8,351 high / 791 medium / 15 unproven / 26,959 blank). In the repo it ships split `master-handles-part1.csv`+`part2.csv` byte-exact — reconstruct per `data/MASTER-SPLIT-NOTE.md`; the repo single-file copy is older |
 | `data/recruithoops-master.xlsx` | Same master as a workbook (generated from the CSV; CSV wins on any difference) |
 | `data/nash_handles.csv` | The v3 13+ PPG sheet, unchanged |
 | `lists/` | List 1 (658 Dec 16 "none") and List 2 (11,203 season missing) queues + v3 import report |
 | `config/schools_all.json`, `templates/` | School registry, message templates |
-| `docs/` | `BOT-README.md`, `CODE-REVIEW.md`, `INTEGRATION-CHECKPOINT.md`, `CHANGES.md`, `COVERAGE-REPORT.md`, `import-report.json` |
+| `docs/` | `BOT-README.md`, `CODE-REVIEW.md`, `INTEGRATION-CHECKPOINT.md`, `CHANGES.md`, `COVERAGE-REPORT.md`, `PRODUCT-README.md`, `import-report.json` |
 | `tools/build_master.py` | Reference copy of Muse's master builder (runs in Muse's work folder against the universe + filled batches; not runnable from this repo alone) |
 | `START-HERE-MUSE.md` | Original handoff, with dated 2026-12-17 banners |
 | `SYNC-PROTOCOL.md` | **Read before editing**: who owns what, branch/PR + zip-swap workflow, import contract |
@@ -51,7 +53,9 @@ Python 3.11+, from the repo root. The only add-on is `requests`.
 
 ```
 pip install requests
-python -m unittest discover -s tests                 # 103 tests, all passing at snapshot
+python -m unittest discover -s tests                 # 113 bot tests
+(cd product && python -m unittest test_handle_index) # 26 tests
+(cd business && python -m unittest discover)         # 25 tests
 python cloud/coverage.py --sheet data/master-handles.csv   # master coverage by division/gender
 python cloud/coverage.py                             # v3 sheet / index / queue coverage
 python cloud/coverage.py --json                      # machine-readable

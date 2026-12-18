@@ -73,7 +73,9 @@ for path, tag in sources:
         # Unproven candidate lives in possible_handle; accept it from
         # instagram_handle/handle too, but store it only as possible_handle.
         raw = ((r.get('possible_handle') or '') if conf == 'unproven' else '') or r.get('instagram_handle') or ''
-        h = raw.strip().lstrip('@').lower()
+        # searchers may label the candidate 'handle (unproven)' (Nash tier
+        # label); the label is not part of the handle
+        h = re.sub(r'\s*\(unproven\)\s*$', '', raw.strip().lower()).lstrip('@')
         if not h: continue
         if k not in master:
             master[k] = {'player_name':r['player_name'],'school':r['school'],'division':r['division'],

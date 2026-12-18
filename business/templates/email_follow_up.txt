@@ -1,0 +1,10 @@
+Subject: Another big game — {stat_line}
+
+Hi {first_name},
+
+Following up once: {stat_line}. Still interested in a {offer_name} (${offer_price}, collab post)?
+
+If not, reply "stop" and we won't email you again.
+
+— Recruit Hoops Media
+RecruitHoopsMedia@gmail.com

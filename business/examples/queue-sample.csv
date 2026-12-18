@@ -1,0 +1,17 @@
+rank,status,action,channel,player_name,school,division,gender,handle,instagram_url,tier,trigger_type,game_date,opponent,stat_line,offer,offer_price,score,touches_before,draft_subject,draft,blocked_reason
+1,queued,send_ready,dm,Jane Doe,State U,1,W,janedoe,https://www.instagram.com/janedoe/,high,big_game_30,2026-12-17,Rival U,34 pts / 9 reb / 5 ast vs Rival U,game_feature,50,69.8,0,,"Jane, 34 pts / 9 reb / 5 ast vs Rival U 👀 You balled out.
+
+We'd like to turn that game into a Game Feature on Recruit Hoops Media — collab post with your account, so it shows on your page too. $50, posted fast once it's paid for.
+
+Example: 
+
+Want me to send the details?",
+2,queued,check_first,dm,Marcus Lee,Tech,2,M,marcuslee,https://www.instagram.com/marcuslee/,medium,double_double,2026-12-17,City College,18 pts / 12 reb vs City College,write_up,30,49.4,0,,"Marcus, 18 pts / 12 reb vs City College 👀 You balled out.
+
+We'd like to turn that game into a Player Write-Up on Recruit Hoops Media — collab post with your account, so it shows on your page too. $30, posted fast once it's paid for.
+
+Example: 
+
+Want me to send the details?",
+,blocked,blocked,,Alex Kim,Valley,3,W,maybe.alex,https://www.instagram.com/maybe.alex/,unproven,big_game_25,2026-12-17,North State,29 pts / 7 reb / 8 ast / 3 stl vs North State,game_feature,50,62.9,0,,,unproven_or_missing_handle_never_dm
+,blocked,blocked,,Sam Ortiz,Harbor,3,M,samortiz,https://www.instagram.com/samortiz/,high,,2026-12-17,East U,14 pts vs East U,write_up,30,24.3,0,,,no_outreach_trigger

@@ -1,166 +1,331 @@
-You are taking over the Recruit Hoops bot. This is the push-ready sync
-package (sync-2026-12-17.1, snapshot 2026-12-17; nothing has been pushed
-to GitHub yet). Read README.md and SYNC-PROTOCOL.md at the package root
-first, then START-HERE-MUSE.md, docs/BOT-README.md, docs/CHANGES.md,
-docs/COVERAGE-REPORT.md, docs/CODE-REVIEW.md and
-docs/INTEGRATION-CHECKPOINT.md. status.json is the machine-readable
-snapshot. This prompt is the short version; those files are the record.
-Numbers below are checkpoint-dated 2026-12-17 — refresh them from
-data/master-handles.csv / status.json before quoting them as final.
+RECRUITHOOPS — ULTRACODE PROMPT v2 (paste anytime, standalone, no prior context assumed)
+Snapshot: sync-2026-12-18.2, 2026-12-18. Numbers below are exact at that
+snapshot; refresh from status.json / data/master-handles.csv before quoting
+them as current. If anything here conflicts with status.json, status.json
+(newer) wins and you say so in your report.
 
-OWNERSHIP (full protocol: SYNC-PROTOCOL.md)
+=====================================================================
+0. FIRST MOVES
+=====================================================================
+1. Pull the private repo:  Grover-Xenon/Recruit-HOOPS  (branch main).
+   It contains the full handle list — never push it anywhere else, never
+   make it public, never paste handle lists into public places.
+   If you cannot access the repo, stop and ask Nash for access; do not
+   reconstruct data from memory.
+2. Read, in order: status.json (machine-readable snapshot), README.md,
+   SYNC-PROTOCOL.md, START-HERE-MUSE.md, docs/COVERAGE-REPORT.md,
+   docs/CHANGES.md, docs/CODE-REVIEW.md, docs/INTEGRATION-CHECKPOINT.md,
+   docs/PRODUCT-README.md, product/handle_index.py,
+   business/BUSINESS-AUTOMATION.md.
+3. Verify before changing anything (commands in §8): 164 tests pass
+   (113 bot + 26 product + 25 business),
+   Dec 16 re-run = 1,149 ready / 88 check / 0 unproven / 59 none.
+   If your numbers differ, report the difference first; do not "fix"
+   data to match this prompt.
+
+=====================================================================
+1. WHAT THIS IS
+=====================================================================
+Recruit Hoops Media bot. Every hour during game times it collects finished
+men's AND women's college basketball games (Divisions 1, 2, 3), picks the
+standouts (top 5 scorers per game, plus 10+ rebounds / 7+ assists /
+4+ steals / 4+ blocks — set only in cloud/picks.py), attaches Instagram
+handles from a verified index, and writes one private report page.
+A PERSON opens each profile, copies the message, and sends it.
+The handle universe is every D1–D3 men's and women's player who has
+played minutes this season: 36,116 master rows.
+
+=====================================================================
+2. OWNERSHIP
+=====================================================================
 - Muse owns handles/data/verification: data/master-handles.csv,
-  data/recruithoops-master.xlsx, the merged cloud/handles.json,
-  status.json, coverage numbers. Never hand-edit those; report wrong or
-  missing handles as issues and Muse settles them in the master.
-- You (Claude) own bot code and integration: cloud/*.py,
-  recruit_hoops/*.py, tests/, config/, templates/, import_nash_csv.py.
-- Nash owns decisions, repo access, and sending every DM. Enabling GitHub
-  sync needs one step from Nash: name a private repo + grant both sides
-  access. Until then, zip-swap whole files per SYNC-PROTOCOL.md section 3.
-  Do not push this package anywhere Nash hasn't named.
-- Data PRs and code PRs never mix. Report in the SYNC-PROTOCOL.md
-  section 5 format (coverage split men/women per division, checked vs
-  unchecked stated exactly).
+  data/recruithoops-master.xlsx, merged cloud/handles.json, status.json,
+  coverage numbers. Never hand-edit those. Report wrong/missing handles
+  as issues; Muse settles them in the master.
+- You (Claude) own bot code/integration: cloud/*.py, recruit_hoops/*.py,
+  tests/, config/, templates/, import_nash_csv.py, deployment, and
+  wiring product/ + business/ into the bot (code there is Muse-drafted,
+  stdlib, tested — extend it, do not reinvent it).
+- Nash owns decisions, repo access, reviewing mediums, sending every DM.
+- Data PRs and code PRs never mix. One writer per path (SYNC-PROTOCOL.md).
+- GitHub writes may need Nash's Allow tap: batch pushes into as few
+  chunks as possible and tell Nash plainly when his tap is needed.
 
-WHAT THE BOT DOES
-Every hour during game times it collects finished men's and women's college
-games (Divisions 1, 2 and 3), picks the standouts (top 5 scorers per game,
-plus anyone with 10+ rebounds, 7+ assists, 4+ steals or 4+ blocks — set
-only in cloud/picks.py), attaches Instagram handles, and writes one private
-report page. A person opens each profile, copies the message and sends it.
-
-INVARIANTS — NEVER BREAK THESE
-1. The bot never sends a message. No sending, no auto-replies, no outreach
-   automation. A person sends every DM.
-2. The bot never guesses a handle. Uncertain = blank or check-first. A wrong
-   handle means messaging a stranger; accuracy beats coverage every time.
+=====================================================================
+3. INVARIANTS — NEVER BREAK THESE
+=====================================================================
+1. The bot NEVER sends a message. No sending, no auto-replies. Draft
+   outreach queues (business/, §10) are allowed; a person sends every
+   DM/email, one tap at a time.
+2. The bot NEVER guesses a handle. Uncertain = blank, check-first, or
+   labelled (unproven). A wrong handle means messaging a stranger.
+   Accuracy beats coverage every time, including at 94.9%.
 3. Filter handle rows on `confidence`, NEVER on `status`. Filtering on
-   status imports nothing/wrong rows. High = auto-trust (lands ready, code
-   `l`). Medium = a person reviews before any DM (lands check-first, code
-   `r`, and on the ask list). Blank/other = ignored.
+   status imports nothing/wrong rows. (This trap has bitten before.)
 4. Handles match on name + school + division + gender. The only name-only
-   surfacing allowed is the existing check-first fallback in cloud/match.py
-   (unique name for the league + shared school word, never ready, never
-   when two people share the name).
-5. Only dependency is `requests`; cloud/match.py, cloud/picks.py and
-   cloud/coverage.py are standard-library only. The page keeps the last
-   good night if a score source fails (exit 3, writes nothing).
-6. Cloud data sites: site.api.espn.com and sdataprod.ncaa.com — with one
-   flagged exception below that needs Nash's decision, not yours.
-7. Handle searching (if you continue it): evidence required for every
-   handle, from public school/NIL pages, web search, official team/
-   conference accounts, tagged/co-author posts, recruitment posts. No
-   Instagram login, no scraping, no scraper services. ZERO approval-card
-   Instagram calls: never call instagram-cli user-profile or any tool that
-   pops an allow/deny approval card for public Instagram viewing — view
-   public Instagram via web/social search and direct public pages instead,
-   and flag handles only verifiable that way as medium rather than stalling.
+   surfacing allowed is the existing check-first fallback in
+   cloud/match.py (unique name for the league + shared school word,
+   never ready, never when two people share the name). Same-name
+   teammates (John Smith / John Smith Jr.) must never share a ready
+   handle; "IV Pettit" / "JR Smith" keep their first word — it is their
+   name, not a suffix.
+5. Only dependency is `requests`. cloud/match.py, cloud/picks.py,
+   cloud/coverage.py and product/handle_index.py are stdlib-only.
+   The page keeps the last good night if a score source fails
+   (exit 3, writes nothing).
+6. Cloud data sites: site.api.espn.com and sdataprod.ncaa.com ONLY —
+   with one flagged exception needing Nash's decision, not yours:
+   six hard-coded school athletics box-score URLs (college.REVIEWED_BOXES,
+   school_box.ESPN_REVIEWED_BOXES) used when ESPN/NCAA boxes are
+   incomplete. Flag it; do not silently remove or expand it.
+7. Handle searching: evidence required for every handle, from public
+   school/NIL pages, web search, official team/conference accounts,
+   tagged/co-author posts, recruitment posts. NO Instagram login, NO
+   scraping, NO scraper services. ZERO approval-card Instagram calls:
+   never call instagram-cli user-profile or any tool that pops an
+   allow/deny card for public Instagram viewing — view public Instagram
+   via web/social search and direct public pages instead, and flag
+   handles only verifiable that way as medium rather than stalling.
+   Nash has given standing permission to view public Instagram content;
+   do not make him tap Allow per lookup.
+8. Never claim unchecked handles are verified. State exactly how many
+   were checked vs unchecked, coverage split men/women per division.
 
-WHAT CHANGED IN THIS PACKAGE (2026-12-17, vs the Dec 16 zip)
-- Why players were "not found": the picks rule outgrew the old 13+ PPG
-  handle sheet (2,110 players). The handle list is now the full minutes
-  universe: 36,069 observed players / 36,116 master rows
-  (data/master-handles.csv), merged into cloud/handles.json.
-- New cloud/import_master.py merges the master into handles.json without
-  the PC database: confidence-filtered, highs ready, mediums check-first +
-  ask list, existing by-id entries never dropped, likely/confirmed never
-  silently overwritten, conflicts reported, idempotent.
-- cloud/match.py rewritten: O(1) find() after prepare() (find x1,292:
-  3,206 ms -> 5.6 ms), suffix-name bugs fixed (IV Pettit Jr. = IV Pettit;
-  V. J. Edgecombe keys correctly), mojibake repaired (AcuÃ±a -> acuna),
-  Jr teammates (John Smith / John Smith Jr.) no longer merge into one
-  person or share a ready handle, malformed index entries can't produce a
-  wrong handle.
-- 16 fragile school aliases pinned in cloud/school_aliases.json (Caltech,
-  Sewanee, TCNJ, North Central IL vs MN, ...; 20 entries total).
-- Spelling variants normalized everywhere (Women/F, Division 2/1.0, High/
-  MEDIUM, bare instagram.com/handle); conflicting duplicate handles stop
-  with both named instead of silently keeping the last.
-- Crash fixes: ESPN stat strings ('10.0', '1,000', '12:60'), stat_line
-  '10:60 MIN', mixed int/str id sorts, men's/women's contest-id dedupe,
-  missing reports/ dir. Dead third-party SOURCE constant removed.
-- New cloud/coverage.py (coverage + queue export, no network/DB), new
-  README.md, 37 new tests (103 total, all passing at the checkpoint).
-- Full per-file list: docs/CHANGES.md. Full bug/test/benchmark record:
-  docs/CODE-REVIEW.md. Import record: docs/INTEGRATION-CHECKPOINT.md.
+=====================================================================
+4. TIERS (confidence -> bot code -> what a human may do)
+=====================================================================
+high     code 'l'  READY/trusted. Counted as found.
+         Evidence: content ties the account to the exact player AND
+         school — posts showing the player/school/jersey/highlights,
+         team/teammate tags or co-author posts, official school/NIL
+         page, recruitment/signing post naming player+school.
+medium   code 'r'  CHECK-FIRST, on the ask list. Counted as found.
+         Evidence: strong content match to the person (photos,
+         highlights, jersey, hometown/prior school) but NO school tie,
+         or school content with no person tie. A person reviews before
+         any DM. Upgrade medium -> high ONLY on a second, independent
+         school tie. Never upgrade on name similarity or follower counts.
+unproven code 'u'  LISTED "(unproven)" in bot page/data. NEVER ready,
+         NEVER check-first, NO Copy button, NEVER counted in
+         found/coverage (reported as its own count), NEVER DM without
+         human proof. Recorded in master as possible_handle with
+         instagram_handle BLANK, confidence=unproven,
+         status=unproven_candidate, reason in match_evidence.
+         A possible_handle WITHOUT confidence=unproven is a stale queue
+         guess (often already rejected) and is NEVER imported.
+blank    code ''   None found. Never guessed, never backfilled from a
+         candidate generator.
+Content-match evidence rules: photos/school/jersey/highlights/tags that
+match the player ARE evidence. Content tying the account to a DIFFERENT
+current school = reject to blank, however good the name match.
+Name-pattern candidates are leads only: the learned generator's held-out
+hit@1 is 10.2%, hit@10 is 31.5% — the top lead is usually wrong.
+product/handle_index.py classify_tier() encodes these rules;
+candidates() returns lead_only=True rows. Use them; do not reinvent tiers.
 
-HOW TO RUN (Python 3.11+, from the package/repo root)
+=====================================================================
+5. CURRENT EXACT COVERAGE (sync-2026-12-18.2 — refresh before quoting)
+=====================================================================
+Master: 36,116 rows = 8,351 high / 791 medium / 15 unproven / 26,959 blank.
+Found (high+medium) = 9,142 (25.3% of everyone who has played minutes —
+do NOT compare to the old 13+ PPG sheet's 96.6%; different denominator).
+Unproven (15, all D3) is NOT found. Including handles the bot already
+knows by player ID, effective-known = 14,588 (40.4%). One master high is
+not importable and must not be guessed: Kareem Thomas, Seton Hall,
+"reemthomas_." (trailing period is not a legal handle).
+Master CSV ships split: cat data/master-handles-part1.csv
+data/master-handles-part2.csv > data/master-handles.csv
+(md5 ed41c3cd6347fa1e205a84b73188acad; see data/MASTER-SPLIT-NOTE.md).
+The single-file master already in the repo is the OLD 2026-12-17.2
+version — never use it without reconstructing from parts.
+
+By group (rows / high / medium / unproven / blank / effective-known %):
+  D1M  6,700 / 2,176 / 247 /  0 / 4,277 / 73.9%
+  D1W  5,346 / 1,898 / 203 /  0 / 3,245 / 76.8%
+  D2M  5,077 / 1,276 / 114 /  0 / 3,687 / 34.8%
+  D2W  5,130 / 1,185 /  74 /  0 / 3,871 / 30.8%
+  D3M  7,204 / 1,005 /  78 /  5 / 6,116 / 17.0%
+  D3W  6,659 /   811 /  75 / 10 / 5,763 / 14.5%
+  Men 18,981 / 4,457 / 439 / 5 / 14,080.  Women 17,135 / 3,894 / 352 / 10 / 12,879.
+
+TARGET (Nash, superseding all earlier denominators): 95% of everyone
+playing >=10 minutes per game, in EVERY division/gender — not low-minute
+bench players. >=10 mpg coverage:
+  group  denom>=10  effective-known  eff%    gap-to-95%  needs-handle
+  D1M      4,456        3,466       77.78%      768         990
+  D1W      3,908        3,086       78.97%      627         822
+  D2M      3,249        1,448       44.57%    1,639       1,801
+  D2W      3,514        1,324       37.68%    2,015       2,190
+  D3M      4,053        1,055       26.03%    2,796       2,993 (+5 unproven)
+  D3W      4,272          814       19.05%    3,245       3,448 (+10 unproven)
+  ALL     23,452       11,193       47.73%   11,087      12,244 (+15 unproven)
+  Honest read: D1 is within reach of 95% effective; D2/D3 need most of
+  their remaining queue found — that is a multi-pass grind with decaying
+  yield, not one night. Report the closing gap; never fake it.
+  Registry-only D1 (excl. cameo/non-registry rows) was D1M 90.92% /
+  D1W 85.54% effective at the mpg build — say which denominator you mean.
+
+Queues: master blank 26,959; needs-handle excl. bot-known 21,513;
+>=10 mpg needs-handle 12,244 + 15 unproven (priority 1). Pending at
+snapshot: d3-batch14 (257 rows), d3-batch20 in progress, d3-batch21..42,
+d1-queue-batch1, mpg-queue-batch2..74. List 1 (658 Dec 16 "none"):
+536 ready + 68 check + 54 none = 604/658 verified (do not quote 607).
+List 2 (11,203 season missing): 3,430 ready / 579 check / 15 unproven /
+7,179 none.
+
+=====================================================================
+6. SEARCH LOOP (small batches, 4 channels, conference -> team, M/W)
+=====================================================================
+Work SMALL focused batches (~50–300 players), conference by conference
+within division/gender, team by team, men's and women's both. Priority:
+>=10 mpg missing first (mpg-queue batches), then the rest of the minutes
+universe, then a medium-upgrade pass at each conference/division
+completion before moving on. For EACH player, try all four channels
+before recording blank/unproven:
+  CH1 Official: school roster/bio page, school/NIL page, official team
+      account posts (signing, roster reveal, game-day graphics).
+  CH2 Web search: "<name>" + school + instagram; alternate names,
+      nicknames, prior school, hometown; conference and box-score posts.
+  CH3 Team/social graph: team Instagram tagged/co-author posts,
+      teammate tags, recruitment/commitment posts, pure Instagram name
+      search via public pages/web search (zero approval-card calls, §3.7).
+  CH4 Pattern leads: handle_index.candidates(name, school, jersey) top
+      ~10–25 leads, each evidence-checked against profile name/photo/
+      school content. A lead with no content match is at most unproven;
+      a lead that is another player's proven handle is rejected outright.
+Record per player: instagram_handle (no @) + instagram_url + confidence
++ match_evidence (what ties account to player AND school, with URLs),
+or possible_handle + confidence=unproven + reason, or blank.
+NEVER change player_name/school/division/gender — the bot matches on them.
+Dedupe before writing: one handle, one player; conflicts stop and are
+reported with both players named, never silently overwritten.
+
+=====================================================================
+7. MERGE / IMPORT / STATUS (after every batch)
+=====================================================================
+1. Merge the filled batch into data/master-handles.csv (Muse-owned;
+   if you are Claude, deliver the filled batch file + report instead).
+2. Dry-run, then apply (idempotent — second run byte-identical):
+     python cloud/import_master.py data/master-handles.csv
+     python cloud/import_master.py data/master-handles.csv --apply \
+       --report-json docs/import-report.json
+   (With harvest boards: --espn-seen <espn_byathlete.csv>
+    --ncaa-seen <ncaa_box_players.csv>; without them placed counts
+    differ — handles.json ships already merged.)
+   Import guarantees to preserve: confidence-filtered; highs ready,
+   mediums check-first + ask list, unproven 'u' swept so it can never
+   surface ready/check; existing by-id entries never dropped;
+   likely/confirmed never silently overwritten; conflicts reported.
+   NEVER run cloud/build_bundle.py or cloud/new_list.py over the
+   master-imported index (they rebuild from the PC database + v3 sheet
+   and would erase master additions) until Nash says the PC side caught up.
+3. Re-run tests + coverage + Dec 16 sim (§8). All must stay green;
+   Dec 16 ready/check must never go DOWN from a data merge.
+4. Update status.json: package_version (sync-YYYY-MM-DD.N), generated_at,
+   snapshot_note (what merged, counts applied by tier), master md5s,
+   coverage_by_division_gender, tiers counts, queue_remaining,
+   dec16_live_rerun, list1/list2 numbers. Update docs/COVERAGE-REPORT.md
+   and CHANGELOG.md in the same commit. Numbers in status.json, the
+   coverage report, and your message to Nash must agree exactly.
+5. GitHub: push in chunks (core/docs, then master CSV, then large lists)
+   to Grover-Xenon/Recruit-HOOPS main — a single full-package push
+   exceeds the provider payload limit; the master CSV alone exceeds it
+   too, so ship it split part1+part2 byte-exact (MASTER-SPLIT-NOTE.md).
+   data/recruithoops-master.xlsx is
+   excluded from GitHub (binary); the CSV is canonical. main is always
+   runnable: tests pass and handles.json matches the master in the same
+   commit. Verify repo contents after pushing before claiming sync done;
+   if an approval timed out, say Nash's Allow tap is still needed.
+
+=====================================================================
+8. COMMANDS + EXPECTED NUMBERS (Python 3.11+, repo root)
+=====================================================================
   pip install requests
   python -m unittest discover -s tests
-  python cloud/import_master.py data/master-handles.csv --apply --report-json docs/import-report.json --espn-seen <espn_byathlete.csv> --ncaa-seen <ncaa_box_players.csv>  # harvest boards not in package; without them placed counts differ. handles.json ships already merged.
+      -> 113 tests, OK. (product adds 26 more:
+         cd product && python -m unittest test_handle_index
+         business adds 25 more:
+         cd business && python -m unittest discover)
   python cloud/coverage.py --sheet data/master-handles.csv
-  python cloud/coverage.py            # sheet/index/queue coverage
+  python cloud/coverage.py
   python cloud/run_cloud.py --day 2026-12-16 --out report.html
+      -> 1,296 listed = 1,149 ready / 88 check / 0 unproven / 59 none,
+         PUBLISH, problems []. (Original night: 1,292 listed, 608/26/658.
+         Small drift from held NCAA games is feed, not matching — say so.)
+  python product/handle_index.py --master data/master-handles.csv \
+      --handles cloud/handles.json --bench
+      -> ~36k master players; build ~0.6 s, lookup ~8 µs/player,
+         reverse ~2 µs, candidate leads ~0.4 ms/player (machine-dependent;
+         order of magnitude is the contract, not the digits).
+  python product/handle_index.py --master data/master-handles.csv \
+      --candidates "Jane Doe" --jersey 23   # ranked LEADS, unverified
 
-EXPECTED NUMBERS AT THE 2026-12-17 CHECKPOINT (refresh before final use)
-- Tests: 103 pass.
-- Master: 36,116 rows = 6,602 high / 648 medium / 28,866 blank.
-  Found by group (high+medium / rows): D1M 2,283/6,700, D1W 2,004/5,346,
-  D2M 903/5,077, D2W 772/5,130, D3M 742/7,204, D3W 546/6,659;
-  men 3,928/18,981, women 3,322/17,135. Found % is of everyone who has
-  played minutes, not of standouts — do not compare it to the v3 sheet's
-  96.6%.
-- Import: placed 7,213/7,250 found rows; index handles 8,341 -> 13,747,
-  names 2,155 -> 11,076, ask 54 -> 644; 0 keys dropped; 6 conflicts kept
-  existing (all medium vs review, both check-first); re-import idempotent
-  (byte-identical handles.json). One invalid handle not imported and not
-  guessed: Kareem Thomas, Seton Hall, "reemthomas_." (trailing period) —
-  needs a search-side fix.
-- List 1 (658 Dec 16 "none" players): 536 ready + 68 check = 604/658 at
-  the checkpoint; coordinator-reported 607/658 since (verify at packaging).
-- List 2 (11,203 season missing): 2,349 ready / 446 check / 8,408 none at
-  the checkpoint.
-- Dec 16 live re-run after import: 1,296 scorers = 1,146 ready / 0 sheet /
-  89 check / 61 none, PUBLISH, problems []. (Original night: 1,292 listed,
-  608 handle / 26 check / 658 none. Totals drift run to run from held
-  games in the NCAA feed, not from matching.)
-- Medium-verification upgrades reported so far: D1 185, D2 8 (verify
-  against the final master; upgrade medium -> high only on a second
-  independent school tie).
+=====================================================================
+10. BUSINESS AUTOMATION (outreach queue, dashboard, fulfillment)
+=====================================================================
+Design + working stdlib code live in `business/` — read
+`business/BUSINESS-AUTOMATION.md` first, then wire it in; do not reinvent it.
 
-REMAINING QUEUE AND HOW TO CONTINUE
-- ~28,866 master rows were blank at the checkpoint, mostly D3/D2 and
-  never-listed low-minute players. Queue order: List 1 remainder first,
-  then List 2 by frequency, then the full universe
-  (Muse's work/universe-queue.csv (not in package): times listed desc, then minutes, then PPG).
-- Work conference-by-conference within each division/gender (men's and
-  women's both — report coverage split M/W per division, never only a
-  blended number). At each conference/division completion, run a
-  medium-upgrade pass (recruitment posts, name + Instagram search, team
-  Instagram, teammate tags, conference/box-score posts) before moving on.
-- For every handle found: fill instagram_handle (no @), instagram_url,
-  confidence (high/medium), match_evidence (what ties the account to this
-  player AND this school). Never change player_name/school/division/gender
-  — the bot matches on them. Leave blank if you can't prove it.
-- After each batch: merge into data/master-handles.csv, re-run
-  import_master.py --apply (that is the whole update step), re-run tests
-  and coverage, and update docs/COVERAGE-REPORT.md numbers with the date.
+Build, in this order:
+1. Nightly picks export (player, school, division, gender, handle, tier,
+   pts/reb/ast/stl/blk, opponent, game_date, game_id) feeding
+   `business/outreach_queue.py`. Two ET runs (01:00 early, 07:00
+   final), idempotent by game_id, per-game retry/skip, quality gates
+   (finals only, stat sanity, tier present), morning run summary split
+   men/women per division. Alert if ready-tier count drops >30% vs
+   7-day median or a division/gender goes missing.
+2. Morning one-tap queue page: ranked cards (handle link, school,
+   stat line, READY/CHECK tier badge, offer+price, editable draft),
+   buttons [Copy + open profile] [Sent] [Skip] [Opt-out], keyboard
+   c/s/x. Check-first cards require an explicit "handle verified" tap
+   (evidence link shown) before Copy unlocks. Header: queue count vs
+   daily cap, yesterday reply/opt-out rates, fulfillment slots left.
+3. Append-only event log written by every UI action
+   (date,event,player,handle,division,gender,channel,trigger_type,
+   offer,amount; drafted/sent/replied/package_sent/paid/posted/
+   opt_out/closed_lost) feeding `business/dashboard.py`; render
+   its Markdown in the page header / weekly report.
+4. Fulfillment queue: paid orders FIFO with SLA, intake fields
+   (name/school/jersey/game/film-or-pictures/handle), edit checklists
+   and caption/carousel templates from `business/templates/`
+   (brand: black/white, magenta #990D5B, Oswald/Arimo, RHM watermark).
 
-CAVEATS / DECISIONS FOR NASH — DO NOT SILENTLY "FIX" THESE
-1. PC build_bundle caveat: cloud/build_bundle.py and cloud/new_list.py
-   rebuild handles.json from the PC database + data/nash_handles.csv (the
-   v3 sheet). Do NOT run them over the master-imported index until the PC
-   sheet/database catch up, or all master additions will be lost. Use
-   import_master.py for updates.
-2. School-box 6-site decision: the cloud path can fetch six hard-coded
-   school athletics box-score URLs (college.REVIEWED_BOXES,
-   school_box.ESPN_REVIEWED_BOXES) when ESPN/NCAA boxes are incomplete.
-   That contradicts the "only two sites" invariant as written, but it is
-   deliberate reviewed recovery and removing it holds those games. It was
-   left as-is. Nash decides: bless it as a named exception, or remove
-   school_box from the bundle. Flag it; don't decide it yourself.
-3. sheet_match.assign does not check division (boards carry game division,
-   not school division); identical-name NCAA teammates hold their team side
-   rather than risk key-swapped handles. Both deliberate; see
-   docs/CODE-REVIEW.md "Flagged, not changed."
-4. roster_key change: existing PC database rows for JR/IV/comma names keep
-   old identity hashes until re-upserted.
+Hard rules — enforce in code, never only in UI copy:
+- A person sends every DM/email. Auto-replies OFF. No mass-DM
+  automation, no Instagram scraping or login automation.
+- Tier high/confirmed/sheet = send-ready; medium = check-first;
+  unproven/blank = never drafted, never DM'd (verified-email exception
+  only, not using the unproven handle).
+- Max 2 cold touches per player per season; follow-up only on a new
+  trigger game, ≥5 days later, no reply. Opt-outs permanent, all
+  channels. Replied/converted players leave the cold queue.
+- Daily send cap is a config value (start 40, max 60) tied to
+  fulfillment capacity; overflow rolls to the next big game, it does
+  not queue-jump or get sent anyway.
+- One price source of truth. Brand guide: Game Feature $50, Write-Up
+  $30; bot template says $70 — Nash confirms, then set it once in
+  config and use it in drafts, page, and dashboard.
+- Stats in drafts/captions/graphics come from box scores verbatim.
 
-DELIVERABLE EXPECTATIONS
-Send back changed files whole, with one line per file saying what was
-wrong and an example that shows it (see docs/CHANGES.md for the format).
-Report coverage split men/women per division, state exactly how many
-handles were checked vs unchecked, and never claim unchecked handles are
-verified. When in doubt: blank over guessed, check-first over ready, and
-ask Nash rather than breaking an invariant.
+Keep `business/` tests green (`python3 -m unittest discover`)
+and add tests for any rule you touch. Report queue counts
+(ready/check/blocked with reasons), sends, reply/opt-out/close rates,
+and revenue split by division/gender in every checkpoint.
+
+=====================================================================
+9. REPORT FORMAT (every batch / PR / handoff)
+=====================================================================
+- What changed, file by file, one line each: what was wrong + an example.
+- Coverage split men/women per division (D1M/D1W/D2M/D2W/D3M/D3W),
+  >=10 mpg effective % and gap-to-95% per group, queue remaining.
+- Tier counts applied this batch (high/medium/unproven/blank) and how
+  many handles were checked vs unchecked. Never call unchecked verified.
+- Test count + result, import report summary (placed/conflicts/dropped=0),
+  Dec 16 numbers, benchmark if code touched.
+- Business (§10): queue ready/check/blocked with reasons, sends,
+  reply/opt-out/close rates, revenue split by division/gender.
+- Blockers/decisions for Nash named explicitly (school-box exception,
+  Allow tap needed, repo access) — never silently decided.
+- Next batch queued, in priority order.
+When in doubt: blank over guessed, check-first over ready, unproven
+labelled over silent, and ask Nash rather than breaking an invariant.

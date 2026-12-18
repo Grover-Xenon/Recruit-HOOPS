@@ -1,0 +1,140 @@
+{
+  "funnel": {
+    "drafted": 1,
+    "sent": 2,
+    "replied": 1,
+    "package_sent": 1,
+    "paid": 1,
+    "posted": 1
+  },
+  "rates": {
+    "reply_rate": 0.5,
+    "package_rate_of_replies": 1.0,
+    "close_rate_of_replies": 1.0,
+    "close_rate_of_sends": 0.5,
+    "opt_out_rate": 0.5
+  },
+  "economics": {
+    "revenue": 50.0,
+    "orders": 1,
+    "avg_order_value": 50.0,
+    "revenue_per_send": 25.0,
+    "revenue_per_reply": 50.0
+  },
+  "opt_outs": 1,
+  "closed_lost": 0,
+  "by_division": {
+    "1": {
+      "sent": 1,
+      "replied": 1,
+      "paid": 1,
+      "opt_out": 0,
+      "reply_rate": 1.0,
+      "close_rate_of_sends": 1.0,
+      "revenue": 50.0
+    },
+    "2": {
+      "sent": 1,
+      "replied": 0,
+      "paid": 0,
+      "opt_out": 1,
+      "reply_rate": 0.0,
+      "close_rate_of_sends": 0.0,
+      "revenue": 0.0
+    }
+  },
+  "by_gender": {
+    "M": {
+      "sent": 1,
+      "replied": 0,
+      "paid": 0,
+      "opt_out": 1,
+      "reply_rate": 0.0,
+      "close_rate_of_sends": 0.0,
+      "revenue": 0.0
+    },
+    "W": {
+      "sent": 1,
+      "replied": 1,
+      "paid": 1,
+      "opt_out": 0,
+      "reply_rate": 1.0,
+      "close_rate_of_sends": 1.0,
+      "revenue": 50.0
+    }
+  },
+  "by_offer": {
+    "game_feature": {
+      "sent": 1,
+      "replied": 1,
+      "paid": 1,
+      "opt_out": 0,
+      "reply_rate": 1.0,
+      "close_rate_of_sends": 1.0,
+      "revenue": 50.0
+    },
+    "write_up": {
+      "sent": 1,
+      "replied": 0,
+      "paid": 0,
+      "opt_out": 1,
+      "reply_rate": 0.0,
+      "close_rate_of_sends": 0.0,
+      "revenue": 0.0
+    }
+  },
+  "by_trigger": {
+    "big_game_30": {
+      "sent": 1,
+      "replied": 1,
+      "paid": 1,
+      "opt_out": 0,
+      "reply_rate": 1.0,
+      "close_rate_of_sends": 1.0,
+      "revenue": 50.0
+    },
+    "double_double": {
+      "sent": 1,
+      "replied": 0,
+      "paid": 0,
+      "opt_out": 1,
+      "reply_rate": 0.0,
+      "close_rate_of_sends": 0.0,
+      "revenue": 0.0
+    }
+  },
+  "by_channel": {
+    "dm": {
+      "sent": 2,
+      "replied": 1,
+      "paid": 1,
+      "opt_out": 1,
+      "reply_rate": 0.5,
+      "close_rate_of_sends": 0.5,
+      "revenue": 50.0
+    }
+  },
+  "daily": {
+    "2026-12-18": {
+      "sent": 2,
+      "replied": 1,
+      "paid": 1,
+      "revenue": 50.0
+    }
+  },
+  "queue": {
+    "queued": 2,
+    "send_ready": 1,
+    "check_first": 1,
+    "blocked": 2,
+    "blocked_reasons": {
+      "unproven_or_missing_handle_never_dm": 1,
+      "no_outreach_trigger": 1
+    },
+    "by_offer": {
+      "game_feature": 1,
+      "write_up": 1
+    },
+    "pipeline_value_if_all_closed": 80.0
+  }
+}

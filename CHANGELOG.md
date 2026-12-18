@@ -1,5 +1,76 @@
 # Changelog — RecruitHoops sync package
 
+## sync-2026-12-18.2 — 2026-12-18 (product+business integration + D3 checkpoint, pushed)
+
+Product + business integration and checkpoint merge of the d3-batch13
+completion plus `d3-batch15..19-filled.csv`, pushed to
+`Grover-Xenon/Recruit-HOOPS` main in chunks on top of sync-2026-12-18.1
+(head `6e9d3938663a35f1b70ef3824465e69b89bffc94`): core/product/business/docs,
+then master part1, then master part2. No searching, no Instagram calls
+in this integration.
+
+### Added
+- `product/handle_index.py` + `product/test_handle_index.py` (26 tests):
+  O(1) player↔handle index both ways, pattern index, ranked candidate
+  leads (`lead_only=True`, never evidence/imported unverified),
+  `classify_tier()` evidence rules. Stdlib only.
+  `docs/PRODUCT-README.md` is the product overview.
+- `business/` (25 tests): `BUSINESS-AUTOMATION.md` design,
+  `outreach_queue.py` draft queue, `dashboard.py`, `templates/`,
+  `examples/`. Guardrails in code: a person sends every DM/email,
+  auto-replies OFF, unproven/blank never drafted, medium check-first,
+  opt-outs permanent, max 2 cold touches/season, follow-up only on a
+  new big game ≥5 days later, daily cap config (start 40, max 60).
+  Nothing in `business/` sends anything. Open: price source of truth
+  (brand $50/$30 vs bot template $70) — Nash confirms.
+- `CLAUDE-ULTRACODE-PROMPT.txt` replaced by the standalone v2 prompt
+  (current exact coverage, search loop, merge/import/status, commands)
+  with the business-automation section merged in.
+
+### Changed
+- Master 36,116 rows = **8,351 high / 791 medium / 15 unproven /
+  26,959 blank** (found 9,142 = 25.3%; was 8,026/767/0/27,323).
+  Yield vs .1: 364 applied (325 high, 24 medium, 15 unproven), all
+  blank → tier, no demotions/conflicts. Per file vs .1: d3-batch13
+  completion +38 high, d3-15 = 55, d3-16 = 77, d3-17 = 40,
+  d3-18 = 113, d3-19 = 41 (file totals verified). d3-batch14 still
+  partial (257 pending); d3-batch20 in progress at freeze, excluded.
+  First unproven rows in master/index (15, all D3, all ≥10 mpg):
+  listed "(unproven)", excluded from found/coverage, never ready/DM
+  without human proof.
+- `tools/build_master.py`: strips a trailing ` (unproven)` label from
+  candidate handles (3 d3-batch19 candidates were invalid with it).
+- `data/master-handles.csv` md5 `ed41c3cd6347fa1e205a84b73188acad` (5,307,888 bytes),
+  shipped split `data/master-handles-part1.csv` +
+  `data/master-handles-part2.csv` byte-exact (single file exceeds the
+  GitHub push limit; see `data/MASTER-SPLIT-NOTE.md` — the repo's
+  single-file master is the older 2026-12-17.2 version, do not use it).
+  xlsx refreshed locally (md5 `4550e28345c352296e2aa54ae3f06da3`), excluded from GitHub.
+- ≥10 mpg (denom 23,452): effective **47.7%**, gap to 95% **11,087**
+  (D1M 77.8%/768, D1W 79.0%/627, D2M 44.6%/1,639, D2W 37.7%/2,015,
+  D3M 26.0%/2,796, D3W 19.1%/3,245; men 50.8%, women 44.7%).
+  Full table in `docs/COVERAGE-REPORT.md` and `status.json` (`mpg_ge10`).
+- `cloud/handles.json` re-merged: placed 9,112/9,157 found+unproven
+  rows, handles 15,551 → 15,983 (l 15,005 / r 949 / c 11 / u 18),
+  names 12,943 → 13,337, ask 765 → 804, 0 replaced, 7 conflicts kept
+  existing, idempotent byte-identical second run (md5 `1e366733ad7620c7f79be3a52da49b35`).
+- Dec 16 sim unchanged: 1,296 listed = **1,149 ready / 88 check /
+  0 unproven / 59 none**, PUBLISH, problems [].
+- List 1 unchanged 604/658 (536 ready + 68 check). List 2 improved:
+  3,430 ready / 579 check / 15 unproven / 7,179 none
+  (was 3,280/571/0/7,352).
+- Tests: **164 pass** (113 bot + 26 product + 25 business).
+
+### Known open items
+- Invalid handle `reemthomas_.` (Kareem Thomas, Seton Hall) not imported.
+- Jaymar Montanez (P.R.-Rio Piedras) high but unreachable by name+school.
+- 7 medium-vs-review conflicts; school-box 6-site exception awaiting Nash.
+- Business price source of truth awaiting Nash ($50/$30 vs $70).
+- Do not run PC `build_bundle.py`/`new_list.py` over the master-imported
+  index until the PC sheet/database catch up.
+- 26,959 master rows blank + 15 unproven; d3-batch14 partial,
+  d3-batch20–42 and mpg-queue batches 2–74 pending.
+
 ## sync-2026-12-18.1 — 2026-12-18 (checkpoint merge, NOT pushed)
 
 Checkpoint merge of `d3-batch8..14-filled.csv` (13/14 partial: 128/257

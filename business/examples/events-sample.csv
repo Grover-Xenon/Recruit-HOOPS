@@ -1,0 +1,9 @@
+date,event,player_name,handle,division,gender,channel,trigger_type,offer,amount
+2026-12-18,drafted,Jane Doe,janedoe,1,W,dm,big_game_30,game_feature,
+2026-12-18,sent,Jane Doe,janedoe,1,W,dm,big_game_30,game_feature,
+2026-12-18,replied,Jane Doe,janedoe,1,W,dm,big_game_30,game_feature,
+2026-12-18,package_sent,Jane Doe,janedoe,1,W,dm,big_game_30,game_feature,
+2026-12-18,paid,Jane Doe,janedoe,1,W,dm,big_game_30,game_feature,50
+2026-12-18,posted,Jane Doe,janedoe,1,W,dm,big_game_30,game_feature,
+2026-12-18,sent,Marcus Lee,marcuslee,2,M,dm,double_double,write_up,
+2026-12-18,opt_out,Marcus Lee,marcuslee,2,M,dm,double_double,write_up,

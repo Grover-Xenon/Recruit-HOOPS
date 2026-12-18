@@ -1,99 +1,79 @@
-# Push manifest — sync-2026-12-18.1 (NOT pushed)
+# Push manifest — sync-2026-12-18.2
 
-Batched GitHub push to `Grover-Xenon/Recruit-HOOPS` (main) pending
-**Nash Allow**. Nothing was pushed by the checkpoint merge.
-Last pushed snapshot was sync-2026-12-17.1; .2, .3, and this .1 are
-local only, so the pusher should diff the full set below against the
-repo and push only differing files, batched to minimize Allow taps
-(suggested chunks: core code/docs, then `data/master-handles.csv`,
-then `lists/2-fill-next-whole-season.csv`).
+Batched GitHub push to `Grover-Xenon/Recruit-HOOPS` (main) on top of
+sync-2026-12-18.1 head `6e9d3938663a35f1b70ef3824465e69b89bffc94`,
+in 3 chunks (Nash Allow tap per chunk):
 
-Excluded from the push: `data/recruithoops-master.xlsx` (binary;
-`data/master-handles.csv` is canonical in the repo), `__pycache__/`.
+1. Core/product/business/docs (37 files, 1,463,193 bytes excl. this manifest)
+2. `data/master-handles-part1.csv`
+3. `data/master-handles-part2.csv`
 
-## Changed in this checkpoint (2026-12-18.1)
+Master `data/master-handles.csv` (5,307,888 bytes, md5
+`ed41c3cd6347fa1e205a84b73188acad`) exceeds the GitHub MCP push limit as
+a single file, so it ships split part1+part2 byte-exact at a line
+boundary (see `data/MASTER-SPLIT-NOTE.md`); the single-file master in
+the repo is the older sync-2026-12-17.2 version — do not use it.
+Excluded from the push: `data/recruithoops-master.xlsx` (binary; CSV is
+canonical), `data/master-handles.csv` single file (split instead),
+`__pycache__/`, and the Muse sync record (outside the package; it can
+reveal other repositories' targets, absolute local paths, commit SHAs,
+and selected files). Unchanged files from .1 are not re-pushed.
 
-| File | Bytes | md5 |
-|---|---:|---|
-| CHANGELOG.md | 10,796 | `e5a9c63cdbffd7252dd3cfe02cc95b1d` |
-| SYNC-PROTOCOL.md | 13,246 | `bb25fe029724343439c0c3614e2da268` |
-| cloud/handles.json | 1,187,684 | `03e5113f652ff4d9c259ad62c6c6e254` |
-| data/master-handles.csv | 5,233,775 | `26e37c5c8d48623ac70ff3e89de3489a` |
-| docs/COVERAGE-REPORT.md | 10,920 | `d843492cc55517cc7bacc7cbf683205f` |
-| docs/import-report.json | 11,674 | `59830f2570a1ac409282f1bec144ce83` |
-| status.json | 18,689 | `f652f5c7be6c3c7f00d1a08f3e933cca` |
-| tools/build_master.py | 8,771 | `7424cd084040972085b623301352ce10` |
-| PUSH-MANIFEST.md | (this file) | — |
-| data/recruithoops-master.xlsx (excluded, binary) | 5,631,904 | `c8dbc877919a24536cd0e1558f36c7f2` |
+Master: 36,116 rows = 8,351 high / 791 medium / 15 unproven / 26,959
+blank (found 9,142). ≥10 mpg effective 47.73%, gap to 95% = 11,087.
+Tests 164 pass (113 bot + 26 product + 25 business). Dec 16 sim
+1,149 ready / 88 check / 0 unproven / 59 none.
 
-## Full push set (66 files + this manifest, 9,919,549 bytes excl. manifest)
+## Chunk 1 — core/product/business/docs
 
 | File | Bytes | md5 |
 |---|---:|---|
-| .gitignore | 806 | `6cdb41c911817fc0af7da0f674563391` |
-| CHANGELOG.md | 10,796 | `e5a9c63cdbffd7252dd3cfe02cc95b1d` |
-| CLAUDE-ULTRACODE-PROMPT.txt | 10,394 | `4d4d927274d953b9563e4cce77121795` |
-| README.md | 8,721 | `c5f935594db855cf20536edd62ef6c65` |
-| START-HERE-MUSE.md | 6,088 | `f076585f7d1587a44df2d0d07f6c864a` |
-| SYNC-PROTOCOL.md | 13,246 | `bb25fe029724343439c0c3614e2da268` |
-| cloud/audit.json | 890 | `54448191decaeefa6e536a9cc9527130` |
-| cloud/build_bundle.py | 5,318 | `41b360eddd7506fe34489acc5add299c` |
-| cloud/coverage.py | 7,818 | `9fc74f25b6ce551adc960810a4bf077b` |
-| cloud/fill_database.py | 6,373 | `5a129051b742b2bac9513a1493ee16bd` |
-| cloud/handle_review.json | 406 | `cc63ceec05acabca45fe4cc0be4468ba` |
-| cloud/handles.json | 1,187,684 | `03e5113f652ff4d9c259ad62c6c6e254` |
-| cloud/import_master.py | 19,880 | `a38970ad9ffe35d712b015bea9e5088b` |
-| cloud/match.py | 10,043 | `a5ebea7d35ca7f90ce0bda3505cdb9c8` |
-| cloud/missing_list.py | 6,052 | `13a953361c7351ef3182c899287d8882` |
-| cloud/new_list.py | 11,090 | `8dc250621ec04b29efddb1b9d99394a0` |
-| cloud/page.html | 17,519 | `8535f3dc114411b808e57973479aaf92` |
-| cloud/picks.py | 1,215 | `ce29574718f694c640e3ce3f38d2f0b7` |
-| cloud/retired_handles.json | 850 | `7fb2215fdc22d392b76d444f6c139f80` |
-| cloud/run_cloud.py | 15,622 | `e307aefdc50ac85226eef93abf7ad3eb` |
-| cloud/school_aliases.json | 1,067 | `f5762bc70e76e00265eb826730aab41f` |
-| cloud/sheet_match.py | 15,553 | `e75be9a02b953d3bbacb2117a36a89a3` |
-| cloud/static.json | 28,553 | `7382613deae17de4267ff78f9f6d6906` |
-| config/schools_all.json | 648,154 | `79c34e243fe3994d0628cb48a61610a9` |
-| data/master-handles.csv | 5,233,775 | `26e37c5c8d48623ac70ff3e89de3489a` |
-| data/nash_handles.csv | 678,891 | `4e3b6190136cf57e3b848c59e24d9b6b` |
-| docs/BOT-README.md | 6,507 | `d77ee01e7ec681bb4baf733e58911293` |
-| docs/CHANGES.md | 7,341 | `b69d03e932adcc3f9dc62bfc08f7229a` |
-| docs/CODE-REVIEW.md | 12,024 | `7c7aec61742b1cd489ad23c974fd7ce0` |
-| docs/COVERAGE-REPORT.md | 10,920 | `d843492cc55517cc7bacc7cbf683205f` |
-| docs/INTEGRATION-CHECKPOINT.md | 8,537 | `714a4923d821399bc0f60dbb78ed049a` |
-| docs/import-report.json | 11,674 | `59830f2570a1ac409282f1bec144ce83` |
-| import_nash_csv.py | 17,578 | `e9e2c0f317d7b873c207f2b21c218188` |
-| lists/1-fill-first-last-night.csv | 125,857 | `9d892d69a3556370a32584853ffe49a1` |
-| lists/2-fill-next-whole-season.csv | 1,524,443 | `35f86e53f1f155786dd55f88860ab71b` |
-| lists/import-report.md | 5,544 | `3148fa840831f1f98e44e4a3e8773b16` |
-| recruit_hoops/__init__.py | 86 | `1f446a6e0c40746012196002d74861f0` |
-| recruit_hoops/analytics.py | 923 | `d25cf94517af5eb9b8e03b925fe73ac8` |
-| recruit_hoops/college.py | 21,356 | `0d28f2e759f1da9c75295a08345a7a65` |
-| recruit_hoops/espn.py | 7,489 | `5f173ee1a1026cc6191fe1f4299ed02f` |
-| recruit_hoops/file_lock.py | 1,254 | `e661cb837ef811a6397fa96c61f1d19c` |
-| recruit_hoops/finder.py | 10,279 | `37b3b7736254330aa7ba4018ba1b0437` |
-| recruit_hoops/handles.py | 25,802 | `c758b1a16c59fb1b30345e57bbf630cd` |
-| recruit_hoops/http.py | 4,189 | `2cea34a45df691000992f66bb3c2ad99` |
-| recruit_hoops/instagram_source.py | 5,311 | `70cac866d660c689bc2332d54856bd46` |
-| recruit_hoops/models.py | 1,416 | `172d31aaacdba48ae43e37f246eb97e8` |
-| recruit_hoops/players.py | 9,443 | `0bd9dea4a9000bfed170758937e9aa4f` |
-| recruit_hoops/polite.py | 8,228 | `e202c5dd2fda30be7036b2aabd055ece` |
-| recruit_hoops/registry.py | 3,276 | `6473239b46921128c6602c5857c6e560` |
-| recruit_hoops/rosters.py | 6,855 | `c45497ed60d2e9c782a03c0ac7841e89` |
-| recruit_hoops/school_box.py | 7,693 | `afa636d34acbc701db5b092a87aed793` |
-| recruit_hoops/selection.py | 696 | `3f44224bb2a52f77dbbc09f28928c5c0` |
-| recruit_hoops/stat_quality.py | 707 | `0757e375cba42cba92e0ba47fcb0b8cc` |
-| recruit_hoops/storage.py | 1,067 | `d943cedbe21c8b3b8738792361839861` |
-| recruit_hoops/timeutil.py | 1,702 | `6d672c922bd44d45f825c37f7cb34216` |
-| recruit_hoops/worklist.py | 10,469 | `fdde8eb0ff9ddb3997cd8ecad5af050a` |
-| status.json | 18,689 | `f652f5c7be6c3c7f00d1a08f3e933cca` |
-| templates/balled_out.txt | 444 | `4e838c2ab68adfa55553282a04ad3c45` |
-| templates/balled_out_original.txt | 423 | `7078a4d125e984d1f1010d07d1842a10` |
-| tests/test_cloud_runner.py | 15,507 | `edb353cb0a1a94dd63af87e34aea32e0` |
-| tests/test_import_master.py | 11,573 | `368dd10814c747d3e7a12162243a7dca` |
-| tests/test_matching_fixes.py | 17,510 | `94aee72cb4d0a7672509f2e26fa70dc0` |
-| tests/test_new_list.py | 8,157 | `00ae3b897bc44b0209b6c36087358570` |
-| tests/test_sheet_match.py | 16,127 | `c1776f42391d8e2c2bdb737d3d52800e` |
-| tests/test_unproven_tier.py | 16,878 | `b29225669ed799091cfeddf65ee123a8` |
-| tools/build_master.py | 8,771 | `7424cd084040972085b623301352ce10` |
+| CHANGELOG.md | 14,938 | `8be090fde8090346d7ee06c292b19db7` |
+| CLAUDE-ULTRACODE-PROMPT.txt | 20,086 | `b251097afcdb93240a1abc2311a9455a` |
 | PUSH-MANIFEST.md | (this file) | — |
+| README.md | 9,372 | `47bb69acf9943fa992547d3d209676f2` |
+| SYNC-PROTOCOL.md | 13,578 | `49b67a5db9e9e69173ab078ba53de874` |
+| business/BUSINESS-AUTOMATION.md | 13,460 | `f3dc99cac803511366da98c920e38390` |
+| business/CLAUDE-BUSINESS-SECTION.md | 2,930 | `50d43487bfce56c808e04f5729930eec` |
+| business/README.md | 1,596 | `ffcf1157b3f7d527b5fddbfc05b310f6` |
+| business/dashboard.py | 9,017 | `dcafd8efebdf2078df828212d05ba869` |
+| business/examples/dashboard-sample.json | 2,620 | `2957d5f3d8238903eb126abfc8e0295a` |
+| business/examples/dashboard-sample.md | 1,847 | `50828320ea0a2df62dfe80ec5e5fd1dc` |
+| business/examples/events-sample.csv | 633 | `b06c160ee5d9d7cb0ea4cf5422302af6` |
+| business/examples/picks-sample.csv | 436 | `979c3e1b328576703be53233742e0601` |
+| business/examples/queue-sample.csv | 1,543 | `71842dbac4c5972a4fff11fec66d358f` |
+| business/examples/queue-sample.json | 3,575 | `b016c70659f09d11766734ed168074b7` |
+| business/outreach_queue.py | 19,884 | `af2580b5c5d8dc97c73691abc4ba8ff9` |
+| business/templates/caption_game_feature.txt | 280 | `3f392a14c034ed2a25dcf64fb7f9968d` |
+| business/templates/caption_write_up.txt | 273 | `5008675a0129668c5ead09e2a0d64844` |
+| business/templates/carousel_game_feature.md | 1,552 | `1754df11905fabe4354ecf4416d555a5` |
+| business/templates/carousel_write_up.md | 1,604 | `5e5f16ff05112f5f6f708aad276de43b` |
+| business/templates/dm_big_game.txt | 286 | `8f089eccd0b7e7b50322b8d2d458e003` |
+| business/templates/dm_delivery.txt | 191 | `4560796c67d06f010727a979ce533105` |
+| business/templates/dm_follow_up.txt | 203 | `a8ca706ec693c41e6b85b854920d5c3a` |
+| business/templates/dm_inbound_package.txt | 469 | `d8c05a09a89e0dbeb5063d94741a63fe` |
+| business/templates/email_big_game.txt | 413 | `accec135fd4f0f863e05eb37c12e6e3a` |
+| business/templates/email_follow_up.txt | 264 | `5aa9e2eede62f383d24675ee6c9ae59f` |
+| business/test_dashboard.py | 2,440 | `4e92fb8f70d10537cc1195f8c04d17d7` |
+| business/test_outreach_queue.py | 7,180 | `a1bbbcabe051206fce1baf14d0602747` |
+| cloud/handles.json | 1,225,379 | `1e366733ad7620c7f79be3a52da49b35` |
+| data/MASTER-SPLIT-NOTE.md | 991 | `8c620fc50fd28327589b722d1e1383ed` |
+| docs/COVERAGE-REPORT.md | 11,641 | `6dedb3544b0b4d9b17072292cefdc208` |
+| docs/PRODUCT-README.md | 10,167 | `d6efb2991515e7ac71de340feba79bef` |
+| docs/import-report.json | 11,730 | `c4fdd37fde3d2123ec820a4b2515d8c5` |
+| product/handle_index.py | 31,693 | `944d441f770e13ba53663bd5a8e2117a` |
+| product/test_handle_index.py | 9,920 | `78bb20d9d0eed0c2bfd9974149807311` |
+| status.json | 22,066 | `62c5177f56516b30db9c21efbd58dd70` |
+| tools/build_master.py | 8,936 | `00fd35102944b9691fd5e0a72fa970c1` |
+
+## Chunk 2 — master part 1/2
+
+| File | Bytes | md5 |
+|---|---:|---|
+| data/master-handles-part1.csv | 2,653,783 | `a2c5cb67ea4d8d8f4b4282ec22f5c69a` |
+
+## Chunk 3 — master part 2/2
+
+| File | Bytes | md5 |
+|---|---:|---|
+| data/master-handles-part2.csv | 2,654,105 | `25d424a30ce7a8ed56a8deffea27bc33` |

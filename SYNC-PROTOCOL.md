@@ -1,6 +1,6 @@
 # RecruitHoops sync protocol — Muse ⇄ Claude (via Nash)
 
-Snapshot this protocol ships with: `sync-2026-12-17.3` (2026-12-17, unproven-tier code+docs; **local only, NOT pushed** — batched GitHub push pending Nash Allow).
+Snapshot this protocol ships with: `sync-2026-12-18.2` (2026-12-18, product+business integration + D3 checkpoint; pushed in chunks on top of sync-2026-12-18.1 head `6e9d3938663a35f1b70ef3824465e69b89bffc94`).
 Machine-readable state: `status.json`. Paste-ready Claude prompt:
 `CLAUDE-ULTRACODE-PROMPT.txt`.
 
@@ -134,25 +134,28 @@ the other rebases. Data PRs and code PRs never mix in one PR.
   numbers. Muse ships the already-merged `handles.json` with each data
   update, so Claude re-imports only to verify or after a code change to
   the importer/matcher.
-- **Expected numbers at the 2026-12-18 checkpoint (sync-2026-12-18.1,
-  NOT pushed)** (refresh per snapshot; current values always in
-  `status.json`):
-  - Master 36,116 rows = 8,026 high / 767 medium / **0 unproven** /
-    27,323 blank (found 8,793; unproven excluded from found;
-    `possible_handle` column present).
-  - Placed 8,748 of 8,793 found rows (+0 unproven); 45 unplaced (incl. 1
+- **Expected numbers at sync-2026-12-18.2** (refresh per snapshot;
+  current values always in `status.json`):
+  - Master 36,116 rows = 8,351 high / 791 medium / **15 unproven** /
+    26,959 blank (found 9,142; unproven excluded from found;
+    `possible_handle` column present). Master ships split part1+part2
+    byte-exact (md5 `ed41c3cd6347fa1e205a84b73188acad`); repo single-file
+    master is the older 2026-12-17.2 version — reconstruct from parts.
+  - Placed 9,112 of 9,157 found+unproven rows; 45 unplaced (incl. 1
     invalid handle, `reemthomas_.`, not imported, not guessed).
-  - Index handles 15,551 (l 14,624 / r 916 / c 11 / u 0); names 12,943
-    (l 11,775 / r 1,168 / u 0); ask 765; 0 keys dropped; 7 conflicts kept
-    existing; re-import idempotent.
-  - ≥10 mpg effective coverage 46.8% of 23,452, gap to 95% = 11,305
+  - Index handles 15,983 (l 15,005 / r 949 / c 11 / u 18); names 13,337
+    (l 12,128 / r 1,193 / u 16); ask 804; 0 keys dropped; 7 conflicts kept
+    existing; re-import idempotent byte-identical.
+  - ≥10 mpg effective coverage 47.7% of 23,452, gap to 95% = 11,087
     (per division/gender in `status.json` `mpg_ge10`).
   - Dec 16 sim: 1,296 listed = 1,149 ready / 88 check / **0 unproven** /
     59 none (men 636 = 582/32/0/22, women 660 = 567/56/0/37).
-  - List 1: 536 ready + 68 check + 0 unproven / 658. List 2: 3,280 / 571 /
-    0 unproven / 7,352.
-  - Tests: 113 pass. Benchmark: prepare 31.0 ms once; `find` ×1,292
-    (List 1 + List 2 head) 5.66 ms best of 20, 952 hits.
+  - List 1: 536 ready + 68 check + 0 unproven / 658. List 2: 3,430 / 579 /
+    15 unproven / 7,179.
+  - Tests: 164 pass (113 bot + 26 product + 25 business).
+  - `product/` = handle index/leads/tier classifier; `business/` =
+    outreach draft queue/dashboard/templates (nothing sends; a person
+    sends every DM/email, auto-replies OFF, unproven never drafted).
 - ⚠️ PC caveat: `cloud/build_bundle.py` / `cloud/new_list.py` rebuild
   `handles.json` from the PC database + v3 sheet. Do not run them over a
   master-imported index until the PC sheet/database catch up, or master

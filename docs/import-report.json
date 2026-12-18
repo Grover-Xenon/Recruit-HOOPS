@@ -1,36 +1,39 @@
 {
  "counts": {
-  "handles_before": 15551,
-  "names_before": 12943,
-  "ask_before": 765,
-  "handles_after": 15551,
-  "names_after": 12943,
-  "ask_after": 765,
+  "handles_before": 15983,
+  "names_before": 13337,
+  "ask_before": 804,
+  "handles_after": 15983,
+  "names_after": 13337,
+  "ask_after": 804,
   "handle_codes": {
-   "l": 14624,
-   "r": 916,
-   "c": 11
+   "l": 15005,
+   "r": 949,
+   "c": 11,
+   "u": 18
   },
   "name_codes": {
-   "l": 11775,
-   "r": 1168
+   "l": 12128,
+   "r": 1193,
+   "u": 16
   },
   "total": 36116,
-  "confidence_blank": 27323,
-  "confidence_high": 8026,
-  "confidence_medium": 767,
+  "confidence_blank": 26959,
+  "confidence_high": 8351,
+  "confidence_medium": 791,
   "invalid_handle": 1,
+  "confidence_unproven": 15,
   "seen_board_players": 168314,
-  "found_rows": 8793,
-  "unproven_rows": 0,
-  "placed_rows": 8748,
-  "placed_found_rows": 8748,
-  "placed_unproven_rows": 0,
+  "found_rows": 9142,
+  "unproven_rows": 15,
+  "placed_rows": 9112,
+  "placed_found_rows": 9097,
+  "placed_unproven_rows": 15,
   "unplaced_rows": 45,
-  "by_key_entries": 9688,
-  "by_name_board_entries": 9218,
-  "spelling_entries": 8787,
-  "name_entries_total": 12712
+  "by_key_entries": 10120,
+  "by_name_board_entries": 9612,
+  "spelling_entries": 9151,
+  "name_entries_total": 13106
  },
  "conflicts": [
   {

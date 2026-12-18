@@ -1,0 +1,12 @@
+Subject: {stat_line} — feature idea for {first_name}
+
+Hi {first_name},
+
+{stat_line} for {school} was different. Recruit Hoops Media (85K+ on Instagram, covering all hoops) turns games like that into {offer_name} posts — ${offer_price}, collab post with your account so it shows on your page too.
+
+Example: {example_url}
+
+Want the details? Just reply here.
+
+— Recruit Hoops Media
+RecruitHoopsMedia@gmail.com

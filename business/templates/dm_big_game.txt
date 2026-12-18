@@ -1,0 +1,7 @@
+{first_name}, {stat_line} 👀 You balled out.
+
+We'd like to turn that game into a {offer_name} on Recruit Hoops Media — collab post with your account, so it shows on your page too. ${offer_price}, posted fast once it's paid for.
+
+Example: {example_url}
+
+Want me to send the details?

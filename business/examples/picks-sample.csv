@@ -1,0 +1,5 @@
+player_name,school,division,gender,handle,confidence,possible_handle,pts,reb,ast,stl,blk,opponent,game_date,game_id,email,email_verified
+Jane Doe,State U,1,W,janedoe,high,,34,9,5,2,1,Rival U,2026-12-17,g1,,
+Marcus Lee,Tech,2,M,marcuslee,medium,,18,12,3,1,2,City College,2026-12-17,g2,,
+Alex Kim,Valley,3,W,,unproven,maybe.alex,29,7,8,3,0,North State,2026-12-17,g3,,
+Sam Ortiz,Harbor,3,M,samortiz,high,,14,4,2,1,0,East U,2026-12-17,g4,,
