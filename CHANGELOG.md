@@ -1,5 +1,14 @@
 # Changelog — RecruitHoops sync package
 
+## sync-2026-12-18.7 — 2026-12-18 (10-searcher caption wave)
+
+Master **11,296 found** (10,343 high / 953 medium / 85 unproven /
+24,735 blank), +183 vs .6. ≥10 mpg effective 55.26%, gap 9,321
+(D1M 415, D1W 285, D2M 1,461, D2W 1,801, D3M 2,477, D3W 2,885).
+Pace ~240 finds/hr. Audit 0 bad URLs, import applied, 165 tests
+pass. D1-first caption-mining continues, accuracy tiers unchanged.
+
+
 ## sync-2026-12-18.6 — 2026-12-18 (caption-mining wave checkpoint)
 
 Master 36,116 rows = **10,176 high / 937 medium / 83 unproven /

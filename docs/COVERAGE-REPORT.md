@@ -1,3 +1,13 @@
+# RecruitHoops handle coverage report (sync-2026-12-18.7)
+
+Master 36,116: **11,296 found** (10,343H/953M), 85 unproven, 24,735
+blank. ≥10mpg effective 55.26%, gap **9,321**: D1M 85.70% (415),
+D1W 87.72% (285), D2M 50.05% (1,461), D2W 43.77% (1,801),
+D3M 33.90% (2,477), D3W 27.48% (2,885). 165 tests, audit clean.
+
+---
+## Previous (.6) report
+
 # RecruitHoops handle coverage report (sync-2026-12-18.6)
 
 Master 36,116 rows: **11,113 found** (10,176 high / 937 medium),

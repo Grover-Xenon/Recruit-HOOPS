@@ -1,62 +1,62 @@
 {
  "package": "recruithoops-sync",
- "package_version": "sync-2026-12-18.6",
+ "package_version": "sync-2026-12-18.7",
  "generated_at": "2026-12-18",
  "snapshot_date": "2026-12-18",
- "snapshot_note": "Checkpoint .6 merge 2026-12-18 ~17:06 EST: caption-mining + fresh D1 queue wave merged. Master 36,116 rows, found 11,113 (10,176 high/937 medium), 83 unproven (never counted), 24,920 blank. >=10mpg effective 54.67%, gap to 95% = 9,459 (D1M 468, D1W 351, D2M 1,468, D2W 1,813, D3M 2,477, D3W 2,885). Audit: 0 bad URLs/handles. Import applied. 165 tests pass (114 bot+26 product+25 business). Dec16 sim 537 ready/67 check/54 none. Master split part1+part2 byte-exact; xlsx local only. 10 paced searchers continuing D1-first caption-mining toward 250 finds/hr; accuracy tiers unchanged, zero instagram-cli.",
+ "snapshot_note": "Checkpoint .7 2026-12-18 ~17:51 EST: 10-searcher caption-mining wave +183 found. Master 36,116, found 11,296 (10,343H/953M), 85 unproven not counted, 24,735 blank. >=10mpg effective 55.26%, gap 9,321 (D1M415 D1W285 D2M1461 D2W1801 D3M2477 D3W2885). Audit 0 bad URLs, import applied, 165 tests pass, Dec16 537/67/54. Pace ~240 finds/hr this wave, target 250 by 22:00. 10 searchers continuing D1-first; zero instagram-cli; human taps Send.",
  "master": {
   "path": "data/master-handles.csv",
   "xlsx_path": "data/recruithoops-master.xlsx",
-  "md5_csv": "79c8fe41b3f45fb212de973c32b0114c",
-  "md5_xlsx": "d74398597641874786fdd83f2ebde1c4",
+  "md5_csv": "498d4b6186cbf0d0e043658236e15788",
+  "md5_xlsx": "b2ef2207f91de5c91b0f1c7ebd94d7ca",
   "coverage_by_division_gender": {
    "D1M": {
     "rows": 6700,
-    "high": 2521,
-    "medium": 282,
-    "unproven": 5,
-    "blank": 3892,
-    "found": 2803,
-    "found_pct_of_rows": 41.8,
+    "high": 2581,
+    "medium": 292,
+    "unproven": 6,
+    "blank": 3821,
+    "found": 2873,
+    "found_pct_of_rows": 42.9,
     "known_in_bot_by_id": 2527,
-    "effective_known": 5330,
-    "effective_pct": 79.5
+    "effective_known": 5400,
+    "effective_pct": 80.6
    },
    "D1W": {
     "rows": 5346,
-    "high": 2211,
-    "medium": 229,
-    "unproven": 4,
-    "blank": 2902,
-    "found": 2440,
-    "found_pct_of_rows": 45.6,
+    "high": 2300,
+    "medium": 233,
+    "unproven": 5,
+    "blank": 2808,
+    "found": 2533,
+    "found_pct_of_rows": 47.4,
     "known_in_bot_by_id": 2002,
-    "effective_known": 4442,
-    "effective_pct": 83.1
+    "effective_known": 4535,
+    "effective_pct": 84.8
    },
    "D2M": {
     "rows": 5077,
-    "high": 1445,
+    "high": 1453,
     "medium": 118,
     "unproven": 0,
-    "blank": 3514,
-    "found": 1563,
-    "found_pct_of_rows": 30.8,
+    "blank": 3506,
+    "found": 1571,
+    "found_pct_of_rows": 30.9,
     "known_in_bot_by_id": 379,
-    "effective_known": 1942,
-    "effective_pct": 38.2
+    "effective_known": 1950,
+    "effective_pct": 38.4
    },
    "D2W": {
     "rows": 5130,
-    "high": 1383,
-    "medium": 78,
+    "high": 1393,
+    "medium": 80,
     "unproven": 1,
-    "blank": 3668,
-    "found": 1461,
-    "found_pct_of_rows": 28.5,
+    "blank": 3656,
+    "found": 1473,
+    "found_pct_of_rows": 28.7,
     "known_in_bot_by_id": 323,
-    "effective_known": 1784,
-    "effective_pct": 34.8
+    "effective_known": 1796,
+    "effective_pct": 35.0
    },
    "D3M": {
     "rows": 7204,
@@ -84,50 +84,50 @@
    },
    "men": {
     "rows": 18981,
-    "high": 5360,
-    "medium": 517,
-    "unproven": 51,
-    "blank": 13053,
-    "found": 5877,
-    "found_pct_of_rows": 31.0,
+    "high": 5428,
+    "medium": 527,
+    "unproven": 52,
+    "blank": 12974,
+    "found": 5955,
+    "found_pct_of_rows": 31.4,
     "known_in_bot_by_id": 3044,
-    "effective_known": 8921,
-    "effective_pct": 47.0
+    "effective_known": 8999,
+    "effective_pct": 47.4
    },
    "women": {
     "rows": 17135,
-    "high": 4816,
-    "medium": 420,
-    "unproven": 32,
-    "blank": 11867,
-    "found": 5236,
-    "found_pct_of_rows": 30.6,
+    "high": 4915,
+    "medium": 426,
+    "unproven": 33,
+    "blank": 11761,
+    "found": 5341,
+    "found_pct_of_rows": 31.2,
     "known_in_bot_by_id": 2402,
-    "effective_known": 7638,
-    "effective_pct": 44.6
+    "effective_known": 7743,
+    "effective_pct": 45.2
    },
    "all": {
     "rows": 36116,
-    "high": 10176,
-    "medium": 937,
-    "unproven": 83,
-    "blank": 24920,
-    "found": 11113,
-    "found_pct_of_rows": 30.8,
+    "high": 10343,
+    "medium": 953,
+    "unproven": 85,
+    "blank": 24735,
+    "found": 11296,
+    "found_pct_of_rows": 31.3,
     "known_in_bot_by_id": 5446,
-    "effective_known": 16559,
-    "effective_pct": 45.9
+    "effective_known": 16742,
+    "effective_pct": 46.4
    }
   },
   "split": {
    "note": "data/master-handles.csv exceeds GitHub MCP push limit as one file; cat part1+part2 > master-handles.csv (byte-exact, see data/MASTER-SPLIT-NOTE.md)",
    "part1_path": "data/master-handles-part1.csv",
-   "part1_bytes": 2917953,
-   "part1_md5": "5f1adf12cad8a074a7eb757958d948d5",
+   "part1_bytes": 2951921,
+   "part1_md5": "b38ec149c62b0ee40fcd54969248e587",
    "part2_path": "data/master-handles-part2.csv",
-   "part2_bytes": 2918381,
-   "part2_md5": "525e24d82cb292676c11369c462ec4c3",
-   "bytes": 5836334
+   "part2_bytes": 2952257,
+   "part2_md5": "685e271a6e0472d69b3801ed616df58e",
+   "bytes": 5904178
   }
  },
  "tiers": {
@@ -149,7 +149,7 @@
    "code": "u",
    "counted_found": false,
    "evidence": "name-only candidate recorded in possible_handle with reason in match_evidence; reported as its own count, excluded from found/coverage; a possible_handle without confidence=unproven is a stale queue guess and is never imported",
-   "master_rows": 83,
+   "master_rows": 85,
    "index_handle_keys": 110,
    "index_name_entries": 103,
    "dec16_listed": 2
@@ -163,32 +163,32 @@
   "master_schema_note": "master CSV includes possible_handle column (instagram_handle blank for unproven, status=unproven_candidate); 86 unproven rows in this snapshot, excluded from found/coverage. A blank row with source_batch ending '-correction' names a proven-wrong handle in match_evidence ('@handle blanked: ...'); the importer wrong-marks it 'x' for that player.",
   "counts_by_division_gender": {
    "D1M": {
-    "high": 2521,
-    "medium": 282,
-    "unproven": 5,
-    "blank": 3892,
-    "found_high_plus_medium": 2803
+    "high": 2581,
+    "medium": 292,
+    "unproven": 6,
+    "blank": 3821,
+    "found_high_plus_medium": 2873
    },
    "D1W": {
-    "high": 2211,
-    "medium": 229,
-    "unproven": 4,
-    "blank": 2902,
-    "found_high_plus_medium": 2440
+    "high": 2300,
+    "medium": 233,
+    "unproven": 5,
+    "blank": 2808,
+    "found_high_plus_medium": 2533
    },
    "D2M": {
-    "high": 1445,
+    "high": 1453,
     "medium": 118,
     "unproven": 0,
-    "blank": 3514,
-    "found_high_plus_medium": 1563
+    "blank": 3506,
+    "found_high_plus_medium": 1571
    },
    "D2W": {
-    "high": 1383,
-    "medium": 78,
+    "high": 1393,
+    "medium": 80,
     "unproven": 1,
-    "blank": 3668,
-    "found_high_plus_medium": 1461
+    "blank": 3656,
+    "found_high_plus_medium": 1473
    },
    "D3M": {
     "high": 1394,
@@ -205,32 +205,32 @@
     "found_high_plus_medium": 1335
    },
    "men": {
-    "high": 5360,
-    "medium": 517,
-    "unproven": 51,
-    "blank": 13053,
-    "found_high_plus_medium": 5877
+    "high": 5428,
+    "medium": 527,
+    "unproven": 52,
+    "blank": 12974,
+    "found_high_plus_medium": 5955
    },
    "women": {
-    "high": 4816,
-    "medium": 420,
-    "unproven": 32,
-    "blank": 11867,
-    "found_high_plus_medium": 5236
+    "high": 4915,
+    "medium": 426,
+    "unproven": 33,
+    "blank": 11761,
+    "found_high_plus_medium": 5341
    },
    "all": {
-    "high": 10176,
-    "medium": 937,
-    "unproven": 83,
-    "blank": 24920,
-    "found_high_plus_medium": 11113
+    "high": 10343,
+    "medium": 953,
+    "unproven": 85,
+    "blank": 24735,
+    "found_high_plus_medium": 11296
    }
   }
  },
  "queue_remaining": {
-  "master_blank_rows": 24920,
-  "master_unproven_rows": 83,
-  "ge10_gap95_effective": 9459,
+  "master_blank_rows": 24735,
+  "master_unproven_rows": 85,
+  "ge10_gap95_effective": 9321,
   "note": "Blank = not yet found/provable, never guessed. Unproven = name-only candidate, prove before DM, not found. D1 first caption-mining, then D2, D3; >=10mpg first, bench after.",
   "priority_order": [
    "D1 >=10mpg gap 819",
@@ -581,55 +581,55 @@
  "mpg_ge10": {
   "D1M": {
    "rows": 4456,
-   "high": 1794,
-   "medium": 224,
-   "unproven": 5,
-   "blank": 2433,
-   "found": 2018,
-   "found_pct_of_rows": 45.3,
+   "high": 1838,
+   "medium": 233,
+   "unproven": 6,
+   "blank": 2379,
+   "found": 2071,
+   "found_pct_of_rows": 46.5,
    "known_in_bot_by_id": 1748,
-   "effective_known": 3766,
-   "effective_pct": 84.5,
-   "gap95_effective": 468
+   "effective_known": 3819,
+   "effective_pct": 85.7,
+   "gap95_effective": 415
   },
   "D1W": {
    "rows": 3908,
-   "high": 1658,
-   "medium": 186,
-   "unproven": 4,
-   "blank": 2060,
-   "found": 1844,
-   "found_pct_of_rows": 47.2,
+   "high": 1721,
+   "medium": 189,
+   "unproven": 5,
+   "blank": 1993,
+   "found": 1910,
+   "found_pct_of_rows": 48.9,
    "known_in_bot_by_id": 1518,
-   "effective_known": 3362,
-   "effective_pct": 86.0,
-   "gap95_effective": 351
+   "effective_known": 3428,
+   "effective_pct": 87.7,
+   "gap95_effective": 285
   },
   "D2M": {
    "rows": 3249,
-   "high": 1260,
+   "high": 1267,
    "medium": 107,
    "unproven": 0,
-   "blank": 1882,
-   "found": 1367,
-   "found_pct_of_rows": 42.1,
+   "blank": 1875,
+   "found": 1374,
+   "found_pct_of_rows": 42.3,
    "known_in_bot_by_id": 252,
-   "effective_known": 1619,
-   "effective_pct": 49.8,
-   "gap95_effective": 1468
+   "effective_known": 1626,
+   "effective_pct": 50.0,
+   "gap95_effective": 1461
   },
   "D2W": {
    "rows": 3514,
-   "high": 1223,
-   "medium": 74,
+   "high": 1233,
+   "medium": 76,
    "unproven": 1,
-   "blank": 2216,
-   "found": 1297,
-   "found_pct_of_rows": 36.9,
+   "blank": 2204,
+   "found": 1309,
+   "found_pct_of_rows": 37.2,
    "known_in_bot_by_id": 229,
-   "effective_known": 1526,
-   "effective_pct": 43.4,
-   "gap95_effective": 1813
+   "effective_known": 1538,
+   "effective_pct": 43.8,
+   "gap95_effective": 1801
   },
   "D3M": {
    "rows": 4053,
@@ -659,53 +659,53 @@
   },
   "men": {
    "rows": 11758,
-   "high": 4248,
-   "medium": 421,
-   "unproven": 50,
-   "blank": 7039,
-   "found": 4669,
-   "found_pct_of_rows": 39.7,
+   "high": 4299,
+   "medium": 430,
+   "unproven": 51,
+   "blank": 6978,
+   "found": 4729,
+   "found_pct_of_rows": 40.2,
    "known_in_bot_by_id": 2090,
-   "effective_known": 6759,
-   "effective_pct": 57.5,
-   "gap95_effective": 4412
+   "effective_known": 6819,
+   "effective_pct": 58.0,
+   "gap95_effective": 4352
   },
   "women": {
    "rows": 11694,
-   "high": 3910,
-   "medium": 351,
-   "unproven": 31,
-   "blank": 7402,
-   "found": 4261,
-   "found_pct_of_rows": 36.4,
+   "high": 3983,
+   "medium": 356,
+   "unproven": 32,
+   "blank": 7323,
+   "found": 4339,
+   "found_pct_of_rows": 37.1,
    "known_in_bot_by_id": 1801,
-   "effective_known": 6062,
-   "effective_pct": 51.8,
-   "gap95_effective": 5048
+   "effective_known": 6140,
+   "effective_pct": 52.5,
+   "gap95_effective": 4970
   },
   "all": {
    "rows": 23452,
-   "high": 8158,
-   "medium": 772,
-   "unproven": 81,
-   "blank": 14441,
-   "found": 8930,
-   "found_pct_of_rows": 38.1,
+   "high": 8282,
+   "medium": 786,
+   "unproven": 83,
+   "blank": 14301,
+   "found": 9068,
+   "found_pct_of_rows": 38.7,
    "known_in_bot_by_id": 3891,
-   "effective_known": 12821,
-   "effective_pct": 54.7,
-   "gap95_effective": 9459
+   "effective_known": 12959,
+   "effective_pct": 55.3,
+   "gap95_effective": 9321
   }
  },
  "this_wave": {
-  "found_total": 11113,
-  "high": 10176,
-  "medium": 937,
-  "unproven": 83,
-  "blank": 24920,
-  "ge10_gap95": 9459,
-  "d1_gap95": 819,
-  "pace_note": "wave ~170 finds/hr; scaled to 10 parallel paced searchers targeting 250/hr by 22:00 EST, accuracy unchanged"
+  "found_total": 11296,
+  "high": 10343,
+  "medium": 953,
+  "unproven": 85,
+  "blank": 24735,
+  "ge10_gap95": 9321,
+  "d1_gap95": 700,
+  "pace_note": "~240 finds/hr wave; 10 parallel paced searchers, target 250/hr by 22:00 EST"
  },
  "product": {
   "path": "product/",
