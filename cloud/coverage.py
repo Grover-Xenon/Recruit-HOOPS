@@ -10,6 +10,9 @@ reads only the files in this package, so it runs anywhere Python does.
 
 The live missing queue from the PC database is cloud/missing_list.py; this
 exports from a list file already in hand. Filter on confidence, never status.
+Tiers: high=ready, medium=check-first (both counted found), unproven=name-only
+candidate in possible_handle (listed "(unproven)", reported separately, NEVER
+counted in found/coverage), blank=none.
 """
 import argparse
 import csv
@@ -42,8 +45,11 @@ def coverage(sheet_path=ROOT / 'data/nash_handles.csv', index_path=HERE / 'handl
             (normalize_division(row.get('division')), normalize_gender(row.get('gender'))), Counter())
         confidence = (row.get('confidence') or '').strip().lower()
         handle = (row.get('instagram_handle') or '').strip()
+        candidate = (row.get('possible_handle') or '').strip() or handle
         group['rows'] += 1
-        if not handle:
+        if confidence == 'unproven' and candidate:
+            group['unproven'] += 1  # candidate only: NOT found, NOT blank
+        elif not handle:
             group['blank'] += 1
         elif confidence == 'medium':
             group['medium_check_first'] += 1
@@ -51,9 +57,13 @@ def coverage(sheet_path=ROOT / 'data/nash_handles.csv', index_path=HERE / 'handl
             group['high'] += 1
         else:
             group['other_confidence'] += 1
-        if handle and (normalize_gender(row.get('gender')), name_key(row.get('player_name') or '')) in placed:
-            group['placed_in_names_index'] += 1
+        if (normalize_gender(row.get('gender')), name_key(row.get('player_name') or '')) in placed:
+            if confidence in ('high', 'medium') and handle:
+                group['placed_in_names_index'] += 1
+            elif confidence == 'unproven' and candidate:
+                group['unproven_placed_in_names_index'] += 1
     for counts in by_group.values():
+        counts['found'] = counts['high'] + counts['medium_check_first']  # unproven excluded
         totals.update(counts)
     queues = {}
     for path in list_paths:
@@ -74,6 +84,9 @@ def coverage(sheet_path=ROOT / 'data/nash_handles.csv', index_path=HERE / 'handl
                   'by_division_gender': {f'D{d} {g}': dict(c) for (d, g), c in sorted(by_group.items())}},
         'index': {'handle_keys': len(index.handles), 'name_entries': len(index.names),
                   'codes': dict(Counter(code for _h, code in index.handles.values())),
+                  'name_codes': dict(Counter(code for _h, code in index.names.values())),
+                  'unproven_handle_keys': sum(c == 'u' for _h, c in index.handles.values()),
+                  'unproven_name_entries': sum(c == 'u' for _h, c in index.names.values()),
                   'bytes': Path(index_path).stat().st_size},
         'queues': queues,
     }
@@ -127,7 +140,9 @@ def main(argv=None):
     print(f"Sheet: {sheet['rows']} rows")
     for group, counts in sheet['by_division_gender'].items():
         print(f"  {group}: {counts.get('rows', 0)} rows, {counts.get('high', 0)} high, "
-              f"{counts.get('medium_check_first', 0)} medium (check first), {counts.get('blank', 0)} blank, "
+              f"{counts.get('medium_check_first', 0)} medium (check first), "
+              f"found {counts.get('found', 0)}, {counts.get('unproven', 0)} unproven (not found), "
+              f"{counts.get('blank', 0)} blank, "
               f"{counts.get('placed_in_names_index', 0)} placed in the names index")
     index = report['index']
     print(f"Index: {index['handle_keys']} handle keys {index['codes']}, "

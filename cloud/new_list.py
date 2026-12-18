@@ -102,8 +102,8 @@ def prove(index, rows, seen):
         player = SimpleNamespace(key=key, league=league, school=school, name=name)  # all that find() reads
         for how, use in (('key', index), ('name', by_name)):
             handle, code = find(use, player)
-            if code in ('', 'x') or handle.lower() not in owners:
-                continue
+            if code in ('', 'x', 'u') or handle.lower() not in owners:
+                continue  # unproven is a candidate, not a found (or wrong) handle
             if (league, name_key(name)) not in owners[handle.lower()]:
                 near = any(g == league and difflib.SequenceMatcher(None, n, name_key(name)).ratio() >= 0.85 for g, n in owners[handle.lower()])
                 (spelled if near else wrong).add((name, school, handle))
@@ -125,7 +125,7 @@ def report(index, rows, unplaced, seen, changes=()):
             group['duplicate'] += 1
         elif hit in found['key']:
             group['matched'] += 1
-            group['flagged'] += (r.get('confidence') or '').strip().lower() == 'medium'
+            group['flagged'] += (r.get('confidence') or '').strip().lower() in ('medium', 'unproven')
             group['by name alone'] += hit in found['name']
         else:
             group['error'] += 1
@@ -144,7 +144,7 @@ def report(index, rows, unplaced, seen, changes=()):
     for title, items in (('Not matched', [f'{r["player_name"]}, {r["school"]} (D{r["division"]} {r["gender"]})' for r in lost]),
                          ('Why', [f'{r["player_name"]}, {r["school"]}: {r["why"]}' for r in unplaced]),
                          ('Box score spells the name differently', [f'{name}, {school}: @{handle}' for name, school, handle in spelled]),
-                         ('Flagged on the list, check before messaging', [f'{r["player_name"]}, {r["school"]}: @{r["handle"]}' for r in rows if (r.get('confidence') or '').strip().lower() == 'medium']),
+                         ('Flagged on the list, check before messaging (medium) or prove first (unproven)', [f'{r["player_name"]}, {r["school"]}: @{r["handle"]}' for r in rows if (r.get('confidence') or '').strip().lower() in ('medium', 'unproven')]),
                          ('Changed in this version', [f'{r["player_name"]}, {r["school"]}: {"@" + a if a else "none"} to {"@" + b if b else "none"}' for r, a, b in changes])):
         if items:
             lines += ['', f'## {title} ({len(items)})', *(f'- {i}' for i in items)]

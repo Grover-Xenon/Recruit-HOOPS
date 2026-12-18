@@ -1,21 +1,23 @@
 # RecruitHoops sync protocol — Muse ⇄ Claude (via Nash)
 
-Snapshot this protocol ships with: `sync-2026-12-17.1` (2026-12-17).
+Snapshot this protocol ships with: `sync-2026-12-17.3` (2026-12-17, unproven-tier code+docs; **local only, NOT pushed** — batched GitHub push pending Nash Allow).
 Machine-readable state: `status.json`. Paste-ready Claude prompt:
 `CLAUDE-ULTRACODE-PROMPT.txt`.
 
-## The one step Nash needs to enable GitHub sync
+## GitHub sync is live
 
-This package is push-ready but **nothing has been pushed and no repo has
-been created**. To turn on GitHub sync Nash needs to do exactly one thing:
-
-> **Create (or name) a private GitHub repo and give both sides access to
-> it — i.e. share the repo URL and grant write access to Muse's and
-> Claude's GitHub identities (or a token/deploy key Nash controls).**
-
-Then the first push is this folder as-is (`main`), and the workflow below
-takes over. Until then, use the zip-swap fallback (§3). Do not push this
-package to any repo Nash hasn't named — it contains the full handle list.
+This package is pushed to the private GitHub repo
+**`Grover-Xenon/Recruit-HOOPS`** (branch `main`), created by Nash on
+2026-12-17. The first snapshot (`sync-2026-12-17.1`, core chunk commit
+`f6ba7f6bd24ccd59c33e682ae09e745aa3174955`) landed that evening; the
+`sync-2026-12-17.2` checkpoint updates follow in chunked commits on
+`main` (master CSV, List 2 CSV, then docs/status/handles) because a
+single full-package push exceeded the provider payload limit.
+`data/recruithoops-master.xlsx` is excluded from the GitHub snapshot
+(binary); `data/master-handles.csv` is canonical in the repo. The
+workflow in §3 takes over from here; the zip-swap fallback remains
+available if GitHub access is unavailable. Do not push this package to
+any other repo — it contains the full handle list.
 
 ## 1. Ownership
 
@@ -50,7 +52,7 @@ the other rebases. Data PRs and code PRs never mix in one PR.
 
 ## 3. Workflow
 
-### GitHub (once Nash enables it)
+### GitHub (live: Grover-Xenon/Recruit-HOOPS, main)
 
 1. `main` is always runnable: tests pass, `handles.json` matches the master
    in the same commit.
@@ -66,7 +68,7 @@ the other rebases. Data PRs and code PRs never mix in one PR.
    if git wants to add a `.env`, db, cache or scratch file, stop and fix
    `.gitignore` by PR instead of force-adding.
 
-### Zip-swap fallback (no GitHub yet — current mode)
+### Zip-swap fallback (only if GitHub access is unavailable)
 
 1. Sender zips the whole package folder (respecting `.gitignore`: no
    secrets, db, caches, scratch, `__pycache__`), names it
@@ -84,10 +86,30 @@ the other rebases. Data PRs and code PRs never mix in one PR.
 
 - **Filter on `confidence`, never on `status`.** Filtering on status
   imports nothing/wrong rows — this was a real trap in the v3 package.
-  - `high` = ready / auto-trust → code `l` in `cloud/handles.json`.
-  - `medium` = check-first → code `r`, on the ask list; a person reviews
-    before any DM. Never lands ready.
-  - blank/other = ignored. Blank means not found/provable, never guessed.
+  Nash tiers (content-match evidence):
+  - `high` = ready / trusted → code `l` in `cloud/handles.json`, counted
+    as found. Evidence: posts showing the player/school/jersey/highlights,
+    team/teammate tags or co-author posts, official school/NIL pages —
+    content tying the account to the exact player *and* school.
+  - `medium` = check-first flagged → code `r`, on the ask list; a person
+    reviews before any DM. Never lands ready. Evidence: strong content
+    similarity to the player, no school tie. Counted as found; upgrade to
+    high only on a second independent school tie.
+  - `unproven` = name-only candidate → code `u`, on the ask list, listed
+    in the bot page/data labelled **"(unproven)"** with no Copy button.
+    **Never ready, never check-first, never DM without human proof, and
+    excluded from found/coverage counts** (reported as its own count).
+    Recorded in `possible_handle` with the reason in `match_evidence`
+    (`instagram_handle` stays blank, status `unproven_candidate`); the
+    importer also accepts the candidate in `instagram_handle` when
+    confidence is explicitly `unproven`. A `possible_handle` *without*
+    `confidence=unproven` is a stale queue guess (often already rejected)
+    and must never be imported or promoted. An unproven-only handle is
+    swept to `u` wherever it sits ready/sheet/check (human-confirmed
+    excepted); high/medium replace a candidate, a candidate displaces
+    nothing else. `match.find` returns the tier code and never upgrades
+    `u` on the name-only fallback, twin, or other-number paths.
+  - blank/other = none/ignored. Blank means not found/provable, never guessed.
 - Handles match on name + school + division + gender. The only name-only
   surfacing is the existing check-first fallback in `cloud/match.py`
   (unique name for the league + shared school word, never ready, never
@@ -105,23 +127,32 @@ the other rebases. Data PRs and code PRs never mix in one PR.
   `cloud/handles.json`. Existing by-id entries are never dropped; a bot
   likely/confirmed handle is never silently overwritten (conflicts are
   reported, both shown check-first). It refuses a cut-short master
-  (<100 found rows).
+  (<100 found = high+medium rows; unproven rows do not count toward it).
 - Placement boards (`espn_byathlete.csv`, `ncaa_box_players.csv`) live in
   Muse's work folder, not the repo. Without them rows still land by master
   school spelling, but placed/by-key counts differ from the expected
   numbers. Muse ships the already-merged `handles.json` with each data
   update, so Claude re-imports only to verify or after a code change to
   the importer/matcher.
-- **Expected numbers at the 2026-12-17 checkpoint** (refresh per snapshot;
-  current values always in `status.json`):
-  - Master 36,116 rows = 6,602 high / 648 medium / 28,866 blank.
-  - Placed 7,213 of 7,250 found rows; 37 unplaced (incl. 1 invalid handle,
-    `reemthomas_.`, not imported, not guessed).
-  - Index handles 8,341 → 13,747; names 2,155 → 11,076; ask 54 → 644;
-    0 keys dropped; 6 conflicts kept existing.
-  - Dec 16 live: 1,296 listed = 1,146 ready / 89 check / 61 none.
-  - List 1: 536 ready + 68 check / 658. List 2: 2,349 / 446 / 8,408.
-  - Tests: 103 pass.
+- **Expected numbers at the 2026-12-18 checkpoint (sync-2026-12-18.1,
+  NOT pushed)** (refresh per snapshot; current values always in
+  `status.json`):
+  - Master 36,116 rows = 8,026 high / 767 medium / **0 unproven** /
+    27,323 blank (found 8,793; unproven excluded from found;
+    `possible_handle` column present).
+  - Placed 8,748 of 8,793 found rows (+0 unproven); 45 unplaced (incl. 1
+    invalid handle, `reemthomas_.`, not imported, not guessed).
+  - Index handles 15,551 (l 14,624 / r 916 / c 11 / u 0); names 12,943
+    (l 11,775 / r 1,168 / u 0); ask 765; 0 keys dropped; 7 conflicts kept
+    existing; re-import idempotent.
+  - ≥10 mpg effective coverage 46.8% of 23,452, gap to 95% = 11,305
+    (per division/gender in `status.json` `mpg_ge10`).
+  - Dec 16 sim: 1,296 listed = 1,149 ready / 88 check / **0 unproven** /
+    59 none (men 636 = 582/32/0/22, women 660 = 567/56/0/37).
+  - List 1: 536 ready + 68 check + 0 unproven / 658. List 2: 3,280 / 571 /
+    0 unproven / 7,352.
+  - Tests: 113 pass. Benchmark: prepare 31.0 ms once; `find` ×1,292
+    (List 1 + List 2 head) 5.66 ms best of 20, 952 hits.
 - ⚠️ PC caveat: `cloud/build_bundle.py` / `cloud/new_list.py` rebuild
   `handles.json` from the PC database + v3 sheet. Do not run them over a
   master-imported index until the PC sheet/database catch up, or master
@@ -136,12 +167,12 @@ Use for GitHub issues, PR descriptions, and zip-swap reports alike:
 <one line per file or handle: what was wrong + an example that shows it>
 
 ## Numbers (dated)
-- Master: <rows> = <high> high / <medium> medium / <blank> blank
+- Master: <rows> = <high> high / <medium> medium / <unproven> unproven (not found) / <blank> blank; found = high+medium only
 - Coverage by division/gender: D1M .. D1W .. D2M .. D2W .. D3M .. D3W ..
   (men .., women .. — never only a blended number)
 - Import: placed <x>/<found>, index handles <a> -> <b>, names <a> -> <b>,
   ask <a> -> <b>, conflicts <n>, idempotent re-run: yes/no
-- Dec 16 (or latest night): <listed> = <ready> ready / <check> check / <none> none
+- Dec 16 (or latest night): <listed> = <ready> ready / <check> check / <unproven> unproven / <none> none
 - Tests: <n> pass / <n> fail (command: python -m unittest discover -s tests)
 
 ## Checked vs unchecked
@@ -162,9 +193,13 @@ known. Muse settles it in the master; Claude never patches data directly.
    A person sends every DM. (Outreach automation is shelved; do not revive
    it without Nash asking.)
 2. **Never guesses a handle.** Accuracy over coverage; blank over guessed,
-   check-first over ready. Evidence required for every handle, tying the
-   account to the exact player *and* school. Upgrade medium → high only on
-   a second independent school tie.
+   check-first over ready, unproven over inflated confidence. Evidence
+   required for every found handle, tying the account to the exact player
+   *and* school (high) or strong content similarity without a school tie
+   (medium). A name-only candidate is `unproven`: listed "(unproven)",
+   never counted as found, never messaged without human proof. Upgrade
+   medium → high only on a second independent school tie; upgrade
+   unproven only with real evidence, never by renaming the tier.
 3. **Zero approval-card Instagram calls.** Nash's standing rule
    (2026-12-17): searchers make zero instagram-cli user-profile /
    approval-triggering calls (that tool offers only allow/deny per batch,

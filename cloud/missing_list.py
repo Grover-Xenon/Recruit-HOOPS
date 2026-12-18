@@ -3,7 +3,7 @@
     .venv/Scripts/python cloud/missing_list.py      writes reports/missing-handles-DATE.csv, changes nothing else
 
 Same columns as the handle list, so it can be filled in and added with: cloud/new_list.py FILE.csv --add --apply
-Players who come up most often are first. possible_handle is an unchecked guess the bot already had; it is never used.
+Players who come up most often are first. possible_handle is an unchecked guess the bot already had (or an unproven candidate, code 'u'); it is never used as a found handle, and its player stays in this queue.
 """
 import csv
 import json
@@ -83,7 +83,7 @@ def missing(db, index):
             hits = [index.handles.get(k, ('', '')) for k in person['keys']]
         if any(h and code in ('c', 'l', 's') for h, code in hits):
             continue
-        maybe = [h for h, code in hits if h and code == 'r'] + [guess[k] for k in person['keys'] if k in guess]
+        maybe = [h for h, code in hits if h and code in ('r', 'u')] + [guess[k] for k in person['keys'] if k in guess]
         scored = points[who].values()
         rows.append({'player_name': name, 'school': school, 'division': division, 'gender': league, 'ppg': round(sum(scored) / len(scored), 1),
                      'status': 'needs_handle', 'times_listed': times, 'last_listed': last[who], 'best_line': best[who][1],

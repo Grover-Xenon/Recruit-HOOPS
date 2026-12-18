@@ -1,32 +1,36 @@
 {
  "counts": {
-  "handles_before": 13747,
-  "names_before": 11076,
-  "ask_before": 644,
-  "handles_after": 13747,
-  "names_after": 11076,
-  "ask_after": 644,
+  "handles_before": 15551,
+  "names_before": 12943,
+  "ask_before": 765,
+  "handles_after": 15551,
+  "names_after": 12943,
+  "ask_after": 765,
   "handle_codes": {
-   "l": 12932,
-   "r": 804,
+   "l": 14624,
+   "r": 916,
    "c": 11
   },
   "name_codes": {
-   "l": 10048,
-   "r": 1028
+   "l": 11775,
+   "r": 1168
   },
   "total": 36116,
-  "confidence_blank": 28866,
-  "confidence_high": 6602,
-  "confidence_medium": 648,
+  "confidence_blank": 27323,
+  "confidence_high": 8026,
+  "confidence_medium": 767,
   "invalid_handle": 1,
   "seen_board_players": 168314,
-  "placed_rows": 7213,
-  "unplaced_rows": 37,
-  "by_key_entries": 7852,
-  "by_name_board_entries": 7526,
-  "spelling_entries": 7247,
-  "name_entries_total": 10848
+  "found_rows": 8793,
+  "unproven_rows": 0,
+  "placed_rows": 8748,
+  "placed_found_rows": 8748,
+  "placed_unproven_rows": 0,
+  "unplaced_rows": 45,
+  "by_key_entries": 9688,
+  "by_name_board_entries": 9218,
+  "spelling_entries": 8787,
+  "name_entries_total": 12712
  },
  "conflicts": [
   {
@@ -67,6 +71,15 @@
   },
   {
    "where": "handles",
+   "key": "M:ncaa:1685:michael dickson",
+   "master": "michael_dickson3",
+   "master_code": "r",
+   "existing": "mdcksn",
+   "existing_code": "r",
+   "kept": "existing"
+  },
+  {
+   "where": "handles",
    "key": "W:4595282",
    "master": "annika_corcoran",
    "master_code": "r",
@@ -88,6 +101,8 @@
  "ask_added": [],
  "ask_removed": [],
  "retired_overlap": [
+  "capri_hsims",
+  "itsjaelynlee",
   "neeg7._",
   "parisrenee__"
  ],
@@ -237,6 +252,15 @@
    "why": "name on no board"
   },
   {
+   "player_name": "Ryan Hirst",
+   "school": "Jamestown",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "ryanhirst2",
+   "why": "name on no board"
+  },
+  {
    "player_name": "Kayden Schultz",
    "school": "Michigan Technological University",
    "division": "2",
@@ -372,6 +396,15 @@
    "why": "name on no board"
   },
   {
+   "player_name": "Mister Burnside",
+   "school": "Vanguard",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "cantguardmr_",
+   "why": "name on no board"
+  },
+  {
    "player_name": "Julian Mora",
    "school": "Vanguard University",
    "division": "2",
@@ -381,6 +414,51 @@
    "why": "name on no board"
   },
   {
+   "player_name": "RJ McPartlin",
+   "school": "Wayne St. (NE)",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "rj_mcpartlin",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "JV Brown",
+   "school": "Westmont",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "jvbrown4",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Joe Ofori",
+   "school": "Westmont",
+   "division": "2",
+   "gender": "M",
+   "confidence": "medium",
+   "handle": "____joeee_",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Logan Huston",
+   "school": "Westmont",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "lo.hxstn_",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Trey Thompson",
+   "school": "Westmont",
+   "division": "2",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "treythomp3",
+   "why": "no board with this name is clearly this school"
+  },
+  {
    "player_name": "Mimi Washington",
    "school": "Chestnut Hill",
    "division": "2",
@@ -388,6 +466,15 @@
    "confidence": "high",
    "handle": "_.tamiajanee",
    "why": "name on no board"
+  },
+  {
+   "player_name": "Jaymar Montanez",
+   "school": "P.R.-Rio Piedras",
+   "division": "2",
+   "gender": "W",
+   "confidence": "high",
+   "handle": "jaymar_denisse",
+   "why": "two players with this name on one team"
   },
   {
    "player_name": "Kelvonte Ellis",

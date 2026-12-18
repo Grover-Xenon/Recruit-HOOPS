@@ -6,10 +6,20 @@
 Re-run the --apply command as more search batches land in the master; it is
 idempotent (a second run over the same master writes a byte-identical file).
 
-The master is every observed player, one row each, with instagram_handle and
-confidence filled only where a handle was found. Filter on confidence, never
-on status: high rows land as code 'l' (ready), medium rows as 'r' (check
-first, also added to the ask list), every other row is ignored.
+The master is every observed player, one row each. Filter on confidence,
+never on status (Nash tiers):
+  high     content evidence ties account to player+school (posts showing
+           player/school/jersey/highlights, team/teammate tags)
+           -> code 'l', ready/trusted, counted as found
+  medium   strong content similarity, no school tie
+           -> code 'r', check-first flagged, ask list, counted as found
+  unproven name-only candidate, recorded in possible_handle with its reason
+           in match_evidence -> code 'u', listed "(unproven)", NEVER ready,
+           NEVER check, NEVER counted in found/coverage (reported as its
+           own count); a person must prove it before any DM
+  blank    no handle -> ignored (none)
+A possible_handle without confidence=unproven is a stale queue guess
+(often already rejected) and is never imported.
 
 Placement is the bot's own sheet_match.assign: a row goes to a board player
 only when league and name key agree and the school is clearly the same
@@ -22,11 +32,19 @@ master's way matches exactly instead of through the check-first fallback.
 Nothing already in handles.json is dropped. Merge policy, per key/name:
   same handle   high upgrades sheet/review to ready; medium downgrades
                 sheet to check-first but never a bot likely/confirmed entry
-  other handle  high replaces a sheet, review or wrong-marked entry (the
-                master supersedes the old sheet; wrong means that handle,
-                not that the player has none), medium replaces only a
-                wrong-marked entry; a bot likely/confirmed entry is kept
-                and the conflict is reported, never silently overwritten
+  other handle  high replaces a sheet, review, unproven or wrong-marked
+                entry (the master supersedes the old sheet; wrong means
+                that handle, not that the player has none), medium
+                replaces only an unproven or wrong-marked entry (plus a
+                sheet entry in names); an unproven candidate replaces
+                only a wrong-marked entry and never displaces any other
+                existing handle. A bot likely/confirmed entry is kept and
+                the conflict is reported, never silently overwritten.
+  sweep         a handle the master claims only as unproven is swept to
+                'u' wherever it sits ready/sheet/check (human-confirmed
+                and wrong-marked entries excepted), so it can never be
+                handed out ready or check-first; likewise medium-only
+                handles sweep to 'r'. Unproven handles join the ask list.
 """
 import argparse
 import csv
@@ -47,7 +65,8 @@ from import_nash_csv import registry  # noqa: E402
 from match import compact, name_id, name_key, normalize_division, normalize_gender, prepare  # noqa: E402
 from recruit_hoops.handles import clean_handle  # noqa: E402
 
-CODE = {'high': 'l', 'medium': 'r'}  # ready / check first
+CODE = {'high': 'l', 'medium': 'r', 'unproven': 'u'}  # ready / check first / unproven candidate
+STRENGTH = {'x': -2, 'u': -1, 'r': 0, 's': 1, 'l': 2, 'c': 3}
 NEEDED = {'player_name', 'school', 'division', 'gender', 'instagram_handle', 'confidence'}
 # Unplaced for one of these reasons means the row's identity is disputed;
 # do not sneak it back in under its master school spelling.
@@ -56,8 +75,10 @@ NO_SPELLING_WHY = {'another row reaches the same player with a different handle'
 
 
 def load_master(path):
-    """Found rows only (confidence high/medium), normalized, with their code.
-    A handle that fails cleaning stays '' and is reported, never guessed at."""
+    """Tier rows only (confidence high/medium/unproven), normalized, with
+    their code. Found = high+medium; unproven is a candidate, not found.
+    Its handle is read from possible_handle first, then instagram_handle.
+    A handle that fails cleaning stays '' and is reported, never guessed."""
     with open(path, encoding='utf-8-sig', newline='') as f:
         raw = list(csv.DictReader(f))
     missing = NEEDED - set(raw[0] if raw else ())
@@ -69,7 +90,8 @@ def load_master(path):
         stats[f'confidence_{confidence or "blank"}'] += 1
         if confidence not in CODE:
             continue
-        handle = clean_handle(r.get('instagram_handle') or '')
+        raw = (r.get('possible_handle') or '') if confidence == 'unproven' else ''
+        handle = clean_handle(raw.strip() or (r.get('instagram_handle') or ''))
         if not handle:
             stats['invalid_handle'] += 1
         rows.append(dict(r, player_name=(r.get('player_name') or '').strip(),
@@ -121,7 +143,7 @@ def spelling_entries(rows, exclude=()):
             ambiguous.append({'name_id': nid, 'handles': sorted(handles),
                               'players': [f"{r['player_name']}, {r['school']}" for r in group]})
             continue
-        code = 'r' if any(r['code'] == 'r' for r in group) else 'l'  # weakest wins
+        code = min((r['code'] for r in group), key=lambda c: STRENGTH[c])  # weakest wins: u < r < l
         entries[nid] = (group[0]['handle'], code)
     return entries, ambiguous
 
@@ -145,11 +167,12 @@ def _merge_into(table, entries, kind, report):
                     table[key] = (handle, code)
                     report['counts'][f'{kind}_code_{old_code}_to_{code}'] += 1
                 continue
-            if old_code == 'c' or (code == 'r' and old_code == 'l'):
+            if old_code == 'c' or (code in ('r', 'u') and old_code == 'l'):
                 # A person/bot already trusts this handle more than the
-                # master row does; keep that, but say so for mediums.
-                if code == 'r':
-                    report['counts'][f'{kind}_kept_ready_despite_medium'] += 1
+                # master row does; keep that here, but say so. (The sweep
+                # in merge() still demotes a medium-/unproven-only handle,
+                # so it is never handed out ready on the master's say-so.)
+                report['counts'][f'{kind}_kept_ready_despite_{"medium" if code == "r" else "unproven"}'] += 1
                 continue
             if old_code == 'x':
                 report['conflicts'].append({'where': kind, 'key': key, 'master': handle,
@@ -160,8 +183,9 @@ def _merge_into(table, entries, kind, report):
                 table[key] = (handle, code)
                 report['counts'][f'{kind}_code_{old_code}_to_{code}'] += 1
             continue
-        replace = (code == 'l' and old_code in ('s', 'r', 'x')) or \
-                  (code == 'r' and old_code == 'x') or \
+        replace = (code == 'l' and old_code in ('s', 'r', 'u', 'x')) or \
+                  (code == 'r' and old_code in ('u', 'x')) or \
+                  (code == 'u' and old_code == 'x') or \
                   (kind == 'names' and code == 'r' and old_code == 's')
         if replace:
             table[key] = (handle, code)
@@ -186,24 +210,31 @@ def merge(existing, key_entries, name_entries, rows, retired=()):
 
     high = {r['handle'] for r in rows if r['confidence'] == 'high' and r['handle']}
     medium = {r['handle'] for r in rows if r['confidence'] == 'medium' and r['handle']}
+    unproven = {r['handle'] for r in rows if r['confidence'] == 'unproven' and r['handle']}
     # Sweep by handle: an old entry under a key/spelling this import did not
-    # reach must not contradict the master confidence for that handle. A
-    # medium-only handle never stays ready/sheet; a high-only handle does
-    # not stay sheet/check. Human-confirmed and wrong-marked entries and
-    # handles the master does not claim are left exactly as they were.
+    # reach must not contradict the master confidence for that handle. An
+    # unproven-only handle never stays ready/sheet/check; a medium-only
+    # handle never stays ready/sheet; a high-only handle does not stay
+    # sheet/check (but a per-player 'u' entry is never swept up to ready).
+    # Human-confirmed and wrong-marked entries and handles the master does
+    # not claim are left exactly as they were.
     for kind, table in (('handles', handles), ('names', names)):
         for key, (handle, code) in list(table.items()):
             low = handle.lower()
-            if code in ('s', 'l') and low in medium - high:
+            if code in ('s', 'l', 'r') and low in unproven - medium - high:
+                table[key] = (handle, 'u')
+                report['counts'][f'{kind}_swept_{code}_to_u_unproven'] += 1
+            elif code in ('s', 'l') and low in medium - high:
                 table[key] = (handle, 'r')
                 report['counts'][f'{kind}_swept_{code}_to_r_medium'] += 1
-            elif code in ('s', 'r') and low in high - medium:
+            elif code in ('s', 'r') and low in high - medium - unproven:
                 table[key] = (handle, 'l')
                 report['counts'][f'{kind}_swept_{code}_to_l_high'] += 1
-    # Ask = check before messaging: every medium handle, plus an old ask
-    # handle the master has not since confirmed high. A handle that is high
-    # for one player and medium for another stays on the list.
-    ask = medium | (index.ask - high)
+    # Ask = check/prove before messaging: every medium and unproven handle,
+    # plus an old ask handle the master has not since confirmed high. A
+    # handle that is high for one player and medium/unproven for another
+    # stays on the list.
+    ask = medium | unproven | (index.ask - high)
     report['ask_added'] = sorted(ask - index.ask)
     report['ask_removed'] = sorted(index.ask - ask)
     report['retired_overlap'] = sorted({r['handle'] for r in rows if r['handle']} & set(retired))
@@ -220,8 +251,9 @@ def merge(existing, key_entries, name_entries, rows, retired=()):
 def import_master(master_path, existing, espn_seen=None, ncaa_seen=None,
                   aliases=None, retired=()):
     rows, stats = load_master(master_path)
-    if len(rows) < 100:
-        raise SystemExit(f'Only {len(rows)} found rows in {master_path}; '
+    found_rows = sum(r['confidence'] in ('high', 'medium') for r in rows)
+    if found_rows < 100:
+        raise SystemExit(f'Only {found_rows} found (high+medium) rows in {master_path}; '
                          'it looks cut short (master still being rebuilt?), refusing.')
     seen = load_seen(espn_seen, ncaa_seen)
     placed = sheet_match.assign(rows, list(seen), sheet_match.school_rule(registry()),
@@ -237,12 +269,18 @@ def import_master(master_path, existing, espn_seen=None, ncaa_seen=None,
             name_entries[nid] = entry
         elif old[0].lower() != entry[0].lower():
             spelling_conflicts.append({'name_id': nid, 'board': old[0], 'spelling': entry[0]})
-        elif entry[1] == 'r' and old[1] != 'r':
-            name_entries[nid] = entry  # weakest code wins
+        elif STRENGTH[entry[1]] < STRENGTH[old[1]]:
+            name_entries[nid] = entry  # weakest code wins (u < r < l)
     out, report = merge(existing, placed.by_key_entries, name_entries, rows, retired)
     report['counts'].update(stats)
     report['counts'].update(seen_board_players=len(seen),
+                            found_rows=found_rows,
+                            unproven_rows=len(rows) - found_rows,
                             placed_rows=len(rows) - len(placed.unplaced),
+                            placed_found_rows=found_rows - sum(
+                                u['confidence'] in ('high', 'medium') for u in placed.unplaced),
+                            placed_unproven_rows=(len(rows) - found_rows) - sum(
+                                u['confidence'] == 'unproven' for u in placed.unplaced),
                             unplaced_rows=len(placed.unplaced),
                             by_key_entries=len(placed.by_key_entries),
                             by_name_board_entries=len(placed.by_name_entries),
@@ -280,7 +318,9 @@ def main(argv=None):
                                 aliases, retired)
     counts = report['counts']
     print(f"master {counts['total']} rows: {counts.get('confidence_high', 0)} high, "
-          f"{counts.get('confidence_medium', 0)} medium, {counts.get('invalid_handle', 0)} invalid handle")
+          f"{counts.get('confidence_medium', 0)} medium (found {counts['found_rows']}), "
+          f"{counts.get('confidence_unproven', 0)} unproven (not found), "
+          f"{counts.get('confidence_blank', 0)} blank, {counts.get('invalid_handle', 0)} invalid handle")
     print(f"placed {counts['placed_rows']} rows on boards ({counts['seen_board_players']} seen), "
           f"{counts['unplaced_rows']} unplaced; {counts['by_key_entries']} by-key and "
           f"{counts['name_entries_total']} by-name entries "

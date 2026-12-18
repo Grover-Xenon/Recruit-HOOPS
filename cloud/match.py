@@ -5,12 +5,31 @@ Matching is O(1) per player after prepare(): build the prepared index once per
 run (run_cloud, missing_list and new_list do), then find() is three dict
 lookups. find() also accepts a raw handles.json dict and prepares it on the
 spot, which is fine for one-off lookups and tests.
+
+Tier codes (find() returns (handle, code); the code IS the tier):
+  c  human-confirmed          -> ready
+  l  high / likely            -> ready (trusted)
+  s  from Nash's spreadsheet  -> ready (sheet)
+  r  medium / needs review    -> check first, never ready
+  u  unproven candidate       -> listed "(unproven)", never ready, never
+                                 check, never counted as found; a person
+                                 must prove it before any DM
+  x  wrong for this player    -> shown as no handle
 """
 import re
 import unicodedata
 from functools import lru_cache
 
 SUFFIXES = frozenset(('jr', 'sr', 'ii', 'iii', 'iv', 'v'))
+# Weakest first. Used so a fallback never upgrades a tier: an unproven
+# candidate stays 'u' even when it surfaces by name alone.
+CODE_STRENGTH = {'x': -2, 'u': -1, 'r': 0, 's': 1, 'l': 2, 'c': 3}
+TIER_NAME = {'c': 'confirmed', 'l': 'high', 's': 'sheet', 'r': 'medium',
+             'u': 'unproven', 'x': 'wrong', '': 'none'}
+
+
+def tier_name(code):
+    return TIER_NAME.get(code, 'none')
 _NON_LETTER = re.compile(r'[^a-z]')
 _NON_ALNUM = re.compile(r'[^a-z0-9]')
 # Letters NFKD does not decompose; without these 'Søren' folds to 'sren' and
@@ -177,7 +196,8 @@ def find(index, player):
     for the league in the index and whose known school spelling shares a
     word with this school still surfaces, but only as 'r' (check first):
     a new spelling must not hide a player, and must not hand out a handle
-    as ready on a name alone.
+    as ready on a name alone. An unproven candidate ('u') stays 'u' on
+    every path: surfacing by name alone must not upgrade it to check.
     """
     index = prepare(index)
     key = str(getattr(player, 'key', '') or '')
@@ -189,7 +209,10 @@ def find(index, player):
         candidates = index.by_name_only.get((player.league, name_key(player.name)), set())
         handles = {entry[0].lower() for _spelling, entry in candidates}
         if len(handles) == 1 and _school_overlap(player.school, {s for s, _e in candidates}):
-            return next(iter(candidates))[1][0], 'r'
+            handle = next(iter(candidates))[1][0]
+            weakest = min((entry[1] for _spelling, entry in candidates),
+                          key=lambda c: CODE_STRENGTH.get(c, 0))
+            return handle, 'u' if weakest == 'u' else 'x' if weakest == 'x' else 'r'
         return ('', '')
     # Two ESPN numbers are two people until someone checks, so a handle already
     # on another number needs a look.
@@ -197,6 +220,8 @@ def find(index, player):
     def other_number(other):
         return (other != key and other.startswith(player.league + ':')
                 and ':' in other and other.split(':', 1)[1].isdigit())
+    if hit[1] in ('u', 'x'):
+        return hit  # already weaker than check-first; never upgrade to 'r'
     if number.isdigit() and any(other_number(o) for o in index.by_handle.get(hit[0].lower(), ())):
         return hit[0], 'r'
     return hit

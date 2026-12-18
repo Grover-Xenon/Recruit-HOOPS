@@ -175,9 +175,12 @@ def day_data(day, games, problems, index, now, source):
         twins = {t for t, n in counts.items() if n > 1}
         for p, reason in picks(game.players) if game.final and not game.issue else []:
             handle, tier = find(index, p)
-            if handle and tier != 'x' and p.key not in index.handles and name_id(p.league, p.school, p.name) in twins:
-                tier = 'r'
-            state = ('done' if p.key in contacted or handle.lower() in contacted else
+            if handle and tier not in ('x', 'u') and p.key not in index.handles and name_id(p.league, p.school, p.name) in twins:
+                tier = 'r'  # twin ambiguity demotes to check; 'u' stays unproven, never upgraded
+            # Unproven first: it is never ready/check/done and never counted
+            # as found, even if the candidate handle was contacted before.
+            state = ('unproven' if handle and tier == 'u' else
+                     'done' if p.key in contacted or handle.lower() in contacted else
                      'none' if not handle or tier == 'x' else 'check' if tier == 'r' else
                      'sheet' if tier == 's' else 'ready')
             if tier == 'x':
@@ -195,7 +198,8 @@ def day_data(day, games, problems, index, now, source):
     return {'day': day.isoformat(), 'updated': now.isoformat(timespec='minutes'), 'source': source, 'rule': rule(),
             'games': out, 'held': held, 'waiting': waiting, 'cover': cover,
             'totals': {'games': len(games), 'oneside': sum('miss' in g for g in out), 'finals': sum(g.final for g in games),
-                       'scorers': sum(states.values()), **{k: states[k] for k in ('ready', 'sheet', 'check', 'none', 'done')}},
+                       'scorers': sum(states.values()),
+                       **{k: states[k] for k in ('ready', 'sheet', 'check', 'unproven', 'none', 'done')}},
             'problems': problems}
 
 
@@ -204,8 +208,8 @@ def mark_messaged(day, contacted):
     moved = Counter()
 
     def row(r):
-        if r[12] == 'done' or not r[11] or r[11].lower() not in contacted:
-            return r
+        if r[12] in ('done', 'unproven') or not r[11] or r[11].lower() not in contacted:
+            return r  # unproven stays labelled unproven; it was never ready to send
         moved[r[12]] -= 1
         moved['done'] += 1
         return [*r[:12], 'done', *r[13:]]

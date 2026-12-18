@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 """Merge all filled batches into master CSV + xlsx. Idempotent, conflict-detecting.
-Master CSV is source of truth; xlsx generated from it."""
+Master CSV is source of truth; xlsx generated from it.
+
+Nash tiers (filter on confidence, never status):
+  high     content evidence ties account to player+school -> found, ready
+  medium   strong content similarity, no school tie -> found, check-first
+  unproven name-only candidate -> possible_handle column (instagram_handle
+           stays blank), status unproven_candidate, match_evidence holds
+           the reason; listed "(unproven)" in the bot, NEVER counted as
+           found/coverage, never ready, prove before any DM
+  blank    none. A possible_handle WITHOUT confidence=unproven is a stale
+           queue guess (often already rejected) and is never promoted.
+"""
 import csv, glob, json, collections, re, unicodedata
 from pathlib import Path
 WORK = Path(__file__).resolve().parent
@@ -18,7 +29,7 @@ def read(p):
 universe = read(WORK/'universe.csv')
 master = {}
 for r in universe:
-    master[key(r)] = {**r, 'instagram_handle':'','instagram_url':'','confidence':'',
+    master[key(r)] = {**r, 'instagram_handle':'','instagram_url':'','possible_handle':'','confidence':'',
                       'match_evidence':'','status':'needs_handle','source_batch':'universe'}
 # v3 + handles known via queue status handled in universe build; overlay filled sources in priority order
 sources = []
@@ -28,7 +39,8 @@ sources += [(WORK/'list1-blanks100-filled.csv','list1-ig')]
 sources += [(WORK/'settled.csv','settled')]
 for pat in ('d1-batch*-filled.csv','d1-igblanks-*-filled.csv','d2-batch*-filled.csv',
             'd3-batch*-filled.csv','queue-*-filled.csv','d1-medium-verify-*-filled.csv',
-            'd2-medium-verify-*-filled.csv','d3-medium-verify-*-filled.csv'):
+            'd2-medium-verify-*-filled.csv','d3-medium-verify-*-filled.csv',
+            'mpg-batch*-filled.csv'):  # >=10mpg queue wave, latest search
     for p in sorted(glob.glob(str(WORK/pat))):
         sources.append((Path(p), Path(p).stem))
 
@@ -37,48 +49,74 @@ applied = collections.Counter()
 for path, tag in sources:
     if not Path(path).exists(): continue
     for r in read(path):
+        # some batches use handle/url/evidence columns and confidence 'blank'
+        if not (r.get('instagram_handle') or '').strip() and (r.get('handle') or '').strip():
+            r['instagram_handle'] = r['handle']
+        if not (r.get('match_evidence') or '').strip() and (r.get('evidence') or '').strip():
+            r['match_evidence'] = r['evidence']
+        conf = (r.get('confidence') or '').strip().lower()
+        if conf == 'blank':
+            conf = ''
+        r['confidence'] = conf
         k = key(r)
-        if not (r.get('confidence') or '').strip():
+        if not conf:
             # medium-verify blanked a proven-wrong handle: clear it in master
-            if 'medium-verify' in tag and k in master and master[k].get('instagram_handle'):
-                master[k].update(instagram_handle='', instagram_url='', confidence='',
+            # (a stale possible_handle on the row is NOT promoted to unproven)
+            if 'medium-verify' in tag and k in master and (master[k].get('instagram_handle') or master[k].get('possible_handle')):
+                master[k].update(instagram_handle='', instagram_url='', possible_handle='', confidence='',
                                  match_evidence=r.get('match_evidence',''),
                                  status='needs_handle', source_batch=tag)
                 applied[tag+'-blanked'] += 1
             continue
-        h = (r.get('instagram_handle') or '').strip().lstrip('@').lower()
+        if conf not in ('high', 'medium', 'unproven'):
+            continue  # e.g. not_found: recorded nowhere as a handle, never guessed
+        # Unproven candidate lives in possible_handle; accept it from
+        # instagram_handle/handle too, but store it only as possible_handle.
+        raw = ((r.get('possible_handle') or '') if conf == 'unproven' else '') or r.get('instagram_handle') or ''
+        h = raw.strip().lstrip('@').lower()
         if not h: continue
         if k not in master:
             master[k] = {'player_name':r['player_name'],'school':r['school'],'division':r['division'],
-                         'gender':r['gender'],'minutes_or_games':r.get('ppg',''),'source':tag}
-        cur = master[k].get('instagram_handle','')
+                         'gender':r['gender'],'minutes_or_games':r.get('ppg',''),'source':tag,
+                         'instagram_handle':'','instagram_url':'','possible_handle':'','confidence':''}
+        cur = master[k].get('instagram_handle','') or master[k].get('possible_handle','')
         if cur and cur != h:
             conflicts.append((r['player_name'], r['school'], cur, h, tag))
-            # keep higher confidence
-            rank = {'high':2,'medium':1}
-            if rank.get(r['confidence'],0) <= rank.get(master[k].get('confidence',''),0):
+            # keep higher tier: high > medium > unproven > blank
+            rank = {'high':3,'medium':2,'unproven':1}
+            if rank.get(conf,0) <= rank.get(master[k].get('confidence',''),0):
                 continue
-        master[k].update(instagram_handle=h, instagram_url=f'https://www.instagram.com/{h}/',
-                         confidence=r['confidence'].strip().lower(),
-                         match_evidence=r.get('match_evidence',''),
-                         status='found' if r['confidence']=='high' else 'review_before_dm',
-                         source_batch=tag)
+        # Same handle at a weaker tier later (e.g. medium-verify) demotes:
+        # source order is priority order, corrections must land.
+        if conf == 'unproven':
+            master[k].update(instagram_handle='', instagram_url='', possible_handle=h,
+                             confidence='unproven',
+                             match_evidence=r.get('match_evidence',''),
+                             status='unproven_candidate', source_batch=tag)
+        else:
+            master[k].update(instagram_handle=h, instagram_url=f'https://www.instagram.com/{h}/',
+                             possible_handle='', confidence=conf,
+                             match_evidence=r.get('match_evidence',''),
+                             status='found' if conf=='high' else 'review_before_dm',
+                             source_batch=tag)
         applied[tag] += 1
 
 # mark bot-known (in handles.json by ESPN id, not in needs queue)
 queue_keys = {key(r) for r in read(WORK/'universe-queue.csv')}
 for k, r in master.items():
-    if not r.get('instagram_handle') and k not in queue_keys:
+    if not r.get('instagram_handle') and not r.get('possible_handle') and k not in queue_keys:
         r['status'] = 'known_in_bot_by_id'
 rows = sorted(master.values(), key=lambda r:(int(r['division']), r['gender'], r['school'], r['player_name']))
 for r in rows:
     if r['instagram_handle']: shared[r['instagram_handle']].append(r['player_name']+'|'+r['school'])
 shared = {h:v for h,v in shared.items() if len(set(v))>1}
 fields = ['player_name','school','division','gender','minutes_or_games','instagram_handle',
-          'instagram_url','confidence','match_evidence','status','source_batch','source']
+          'instagram_url','possible_handle','confidence','match_evidence','status','source_batch','source']
 with open(WORK/'master-handles.csv','w',newline='') as f:
     w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore'); w.writeheader(); w.writerows(rows)
-print('master', len(rows), collections.Counter(r['confidence'] or 'blank' for r in rows))
+_c = collections.Counter(r['confidence'] or 'blank' for r in rows)
+print('master', len(rows), _c, 'found(high+medium)', _c['high'] + _c['medium'],
+      'unproven(not found)', _c['unproven'])
 print('applied', dict(applied)); print('conflicts', len(conflicts), conflicts[:10])
 print('shared handles', len(shared), list(shared.items())[:10])
 json.dump({'conflicts':conflicts,'shared':shared}, open(WORK/'master-conflicts.json','w'), indent=1)
@@ -97,18 +135,20 @@ def sheet(name, data, cols):
     return ws
 # Summary
 ws = wb.active; ws.title = 'Summary'
-ws.append(['Division','Gender','Total','High','Medium','Blank','Found %'])
+ws.append(['Division','Gender','Total','High','Medium','Unproven (not found)','Blank','Found %'])
 for c in ws[1]: c.fill = hdr; c.font = hf
 for d in '123':
     for g in 'MW':
         sub = [r for r in rows if str(r['division'])==d and r['gender']==g]
         hi = sum(r['confidence']=='high' for r in sub); md = sum(r['confidence']=='medium' for r in sub)
-        ws.append([f'D{d}', g, len(sub), hi, md, len(sub)-hi-md,
-                   round(100*(hi+md)/len(sub),1) if sub else 0])
+        un = sum(r['confidence']=='unproven' for r in sub)
+        ws.append([f'D{d}', g, len(sub), hi, md, un, len(sub)-hi-md-un,
+                   round(100*(hi+md)/len(sub),1) if sub else 0])  # found excludes unproven
 sheet('All Players', rows, fields)
 l1 = read(WORK/'list1-merged.csv'); sheet('List1', l1, list(l1[0].keys()))
 l2 = read(BOT/'lists/2-fill-next-whole-season.csv'); sheet('List2', l2, list(l2[0].keys()))
-sheet('Missing Queue', [r for r in rows if not r['confidence']], fields)
+sheet('Missing Queue', [r for r in rows if r['confidence'] in ('', 'unproven')], fields)
 sheet('Medium Review', [r for r in rows if r['confidence']=='medium'], fields)
+sheet('Unproven Candidates', [r for r in rows if r['confidence']=='unproven'], fields)
 wb.save(WORK/'recruithoops-master.xlsx')
 print('xlsx saved')

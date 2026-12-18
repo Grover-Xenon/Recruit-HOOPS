@@ -35,7 +35,7 @@ def export(db):
               if row[6] or not stale(row[0], row[2], row[3], row[5])]
     rows, sheet, second = sheet_match.run(db, [p for p in people if p[4] in ('c', 'l')])
     new_second = len(second.keys() - handles.keys() - sheet.by_key.keys())
-    handles, disagree = sheet_match.merge(handles, human, reviewed, sheet.by_key, second)
+    handles, disagree = sheet_match.merge(handles, human, reviewed, sheet.by_key_entries, second)  # codes preserved: unproven never becomes sheet
     for key, theirs, ours in disagree:
         print('DISAGREE', key, 'sheet', theirs, 'database', ours)
     print(f'sheet: {len(rows) - len(sheet.unplaced)} of {len(rows)} rows placed, {len(sheet.unplaced)} unplaced, '
@@ -48,9 +48,9 @@ def export(db):
     contacted.update(r[0].lower() for r in db.execute('SELECT sender FROM suppressed'))
     # Compact on disk (bare handles where the code is the default); every
     # reader goes through match.prepare(), which also reads the old form.
-    return compact({'handles': handles, 'names': {k: [h, 's'] for k, h in sheet.by_name.items()},
+    return compact({'handles': handles, 'names': {k: list(v) for k, v in sheet.by_name_entries.items()},
                     'contacted': sorted(contacted),
-                    'ask': sorted({r['handle'] for r in rows if r.get('confidence') == 'medium'})})  # look before messaging
+                    'ask': sorted({r['handle'] for r in rows if r.get('confidence') in ('medium', 'unproven')})})  # look before messaging; unproven is never ready
 
 
 def season(db):

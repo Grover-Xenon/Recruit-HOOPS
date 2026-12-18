@@ -30,14 +30,15 @@ class Result:
     by_name: dict  # name_id -> handle
     unplaced: list  # row + why
     # Same placements with the row's index code: 's' for a plain sheet row,
-    # or the row's own 'code' (import_master passes 'l' high / 'r' medium,
-    # so a medium lands as check-first and a high as ready). When several
-    # rows reach one key/name with the same handle, the weakest code wins.
+    # or the row's own 'code' (import_master passes 'l' high / 'r' medium /
+    # 'u' unproven, so a medium lands as check-first, a high as ready, and
+    # an unproven candidate stays unproven). When several rows reach one
+    # key/name with the same handle, the weakest code wins.
     by_key_entries: dict = None  # player key -> (handle, code)
     by_name_entries: dict = None  # name_id -> (handle, code)
 
 
-_CODE_STRENGTH = {'x': -1, 'r': 0, 's': 1, 'l': 2, 'c': 3}
+_CODE_STRENGTH = {'x': -2, 'u': -1, 'r': 0, 's': 1, 'l': 2, 'c': 3}  # weakest wins
 
 
 def load_rows(path=SHEET):
@@ -46,22 +47,35 @@ def load_rows(path=SHEET):
 
     Accepts the master CSV format too (extra columns such as
     minutes_or_games/source_batch/source are ignored). For a master file,
-    filter on confidence, never on status: a row whose confidence is not
-    high or medium is not a found handle, whatever its status says. A plain
-    sheet row with a handle and no confidence still counts, as before."""
+    filter on confidence, never on status: high/medium are found, unproven
+    is a name-only candidate (kept, coded 'u', never found/ready/check),
+    and any other confidence is ignored whatever its status says. An
+    unproven row's candidate may sit in possible_handle (its proper home)
+    or instagram_handle; a possible_handle WITHOUT confidence=unproven is
+    a stale queue guess (often already rejected) and is never imported.
+    A plain sheet row with a handle and no confidence still counts."""
     with open(path, encoding='utf-8-sig', newline='') as f:
         reader = csv.DictReader(f)
         master = bool({'minutes_or_games', 'source_batch'} & set(reader.fieldnames or ()))
-        rows = [r for r in reader if (r.get('instagram_handle') or '').strip()
-                and (not master
-                     or (r.get('confidence') or '').strip().lower() in ('high', 'medium'))]
+        rows = []
+        for r in reader:
+            confidence = (r.get('confidence') or '').strip().lower()
+            if master and confidence not in ('high', 'medium', 'unproven'):
+                continue
+            raw = (r.get('possible_handle') or '') if confidence == 'unproven' else ''
+            raw = raw.strip() or (r.get('instagram_handle') or '').strip()
+            if raw:
+                rows.append(dict(r, _raw_handle=raw))
     # Gender, division and confidence are normalized here, once: 'Women', 'D1'
     # and 'High' from a filled-in list must not silently unmatch every row.
-    # Filter on confidence, never on status.
-    return [dict(r, handle=clean_handle(r['instagram_handle']),
+    # Filter on confidence, never on status. The code travels with the row so
+    # assign()/merge() can never upgrade a medium or unproven row to sheet.
+    code = {'high': 'l', 'medium': 'r', 'unproven': 'u'}
+    return [dict(r, handle=clean_handle(r['_raw_handle']),
                  player_name=(r.get('player_name') or '').strip(), school=(r.get('school') or '').strip(),
                  gender=normalize_gender(r.get('gender')), division=normalize_division(r.get('division')),
-                 confidence=(r.get('confidence') or '').strip().lower()) for r in rows]
+                 confidence=(r.get('confidence') or '').strip().lower(),
+                 code=code.get((r.get('confidence') or '').strip().lower(), 's')) for r in rows]
 
 
 def load_retired():
@@ -260,16 +274,26 @@ def second_records(people, seen, rank, aliases=None):
 
 def merge(handles, human, reviewed, by_key, second):
     """Per key, in order: a handle a person confirmed, the spreadsheet, other database handles, second
-    records, then handle_review.json (x and r only for the handle they name, c and l always). Returns the handles and every (key, sheet, other) disagreement."""
+    records, then handle_review.json (x and r only for the handle they name, c and l always). Returns the handles and every (key, sheet, other) disagreement.
+    by_key values may be a bare handle (plain sheet row, code 's') or a
+    (handle, code) entry; an entry's code is preserved, so a medium stays
+    check-first and an unproven candidate is never upgraded to sheet."""
     out, disagree = dict(handles), []
-    for key, handle in by_key.items():
+    for key, entry in by_key.items():
+        handle, code = entry if isinstance(entry, (list, tuple)) else (entry, 's')
         old = out.get(key)
         if old and old[0].lower() != handle:
             disagree.append((key, handle, old[0]))
+            if code == 'u':
+                continue  # a candidate never displaces an existing handle
         elif old and old[1] in ('c', 'l', 'x'):
             continue  # the database already has this handle with a better code (or marked it wrong); keep it
         if key not in human:
-            out[key] = [handle, 's']
+            # Same handle already held at a stronger code stays stronger.
+            if old and old[0].lower() == handle.lower() and \
+                    _CODE_STRENGTH.get(old[1], 1) > _CODE_STRENGTH.get(code, 1):
+                continue
+            out[key] = [handle, code]
     for key, hit in second.items():
         out.setdefault(key, hit)
     for key, (handle, code) in reviewed.items():  # last: a person's review beats every source
