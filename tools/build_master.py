@@ -40,7 +40,7 @@ sources += [(WORK/'settled.csv','settled')]
 # Partial recheck files held for a later checkpoint (still being searched;
 # remove the stem here to merge it). recheck-d2mpg2: 130/300 searched,
 # stopped on a 429 at 2026-12-18 ~11:43 EST, held from sync-2026-12-18.5.
-RECHECK_HOLD = {'recheck-d2mpg2-filled'}
+RECHECK_HOLD = set()  # d2mpg2 released 2026-12-18 11:52 EST; pending rows are blank-confidence and skipped by merge
 for pat in ('d1-batch*-filled.csv','d1-igblanks-*-filled.csv','d2-batch*-filled.csv',
             'd3-batch*-filled.csv','queue-*-filled.csv','d1-medium-verify-*-filled.csv',
             'd2-medium-verify-*-filled.csv','d3-medium-verify-*-filled.csv',

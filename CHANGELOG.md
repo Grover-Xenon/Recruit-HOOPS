@@ -1,5 +1,21 @@
 # Changelog — RecruitHoops sync package
 
+## sync-2026-12-18.6 — 2026-12-18 (caption-mining wave checkpoint)
+
+Master 36,116 rows = **10,176 high / 937 medium / 83 unproven /
+24,920 blank** (found 11,113; was 10,152 at .5, +961). ≥10 mpg
+effective 54.67%, gap to 95% = 9,459 (D1M 468, D1W 351, D2M 1,468,
+D2W 1,813, D3M 2,477, D3W 2,885). Caption/tag/co-author mining of
+official posts is the winning channel (D1 slices 22–72%); fresh D1
+queues 30–36%; bulk roster/NIL killed (~1.8%). Audit: 0 bad
+URLs/handles, unproven handle-blank, 52 shared handles (mostly
+same-person variants), 37 logged conflicts. Import applied, Dec 16
+sim 537 ready/67 check/54 none, **165 tests pass** (114 bot + 26
+product + 25 business). 10 paced searchers continuing D1-first;
+zero instagram-cli/approval calls; human taps Send; medium/unproven
+never queued until human-cleared.
+
+
 ## sync-2026-12-18.5 — 2026-12-18 (recheck checkpoint, LOCAL ONLY — not pushed)
 
 Checkpoint merge of `recheck-d1mpg1-filled.csv` (300 searched),

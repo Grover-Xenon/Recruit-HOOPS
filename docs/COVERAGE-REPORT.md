@@ -1,3 +1,17 @@
+# RecruitHoops handle coverage report (sync-2026-12-18.6)
+
+Master 36,116 rows: **11,113 found** (10,176 high / 937 medium),
+83 unproven (never counted), 24,920 blank. ≥10 mpg (23,452 players)
+effective-known 54.67%, gap to 95% = **9,459**: D1M 84.52% (gap 468),
+D1W 86.03% (351), D2M 49.83% (1,468), D2W 43.43% (1,813),
+D3M 33.90% (2,477), D3W 27.48% (2,885). Audit clean (0 bad
+URLs/handles), import applied, 165 tests pass, Dec 16 sim
+537/67/54. D1-first caption-mining continues with 10 paced
+searchers; accuracy tiers unchanged.
+
+---
+## Previous (.5) report
+
 # RecruitHoops handle coverage report (sync-2026-12-18.5)
 
 **Status: LOCAL ONLY, not pushed. sync-2026-12-18.5 is assembled on top of
