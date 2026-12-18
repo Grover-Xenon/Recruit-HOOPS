@@ -1,6 +1,6 @@
 # RecruitHoops — Handle Index & Coverage Product
 
-**Snapshot `sync-2026-12-18.2` · 2026-12-18 · Private repo `Grover-Xenon/Recruit-HOOPS`**
+**Snapshot `sync-2026-12-18.4` (local, not yet pushed) · 2026-12-18 · Private repo `Grover-Xenon/Recruit-HOOPS`**
 
 Every D1–D3 men's and women's college basketball player who has played minutes
 this season, matched to an evidence-verified Instagram handle — or honestly
@@ -10,9 +10,9 @@ standouts; a person sends every DM. Accuracy beats coverage, always.
 | | |
 |---|---|
 | Master universe | **36,116 players** (18,981 men · 17,135 women) |
-| Verified found (high+medium) | **9,142** — 8,351 high · 791 medium · 15 unproven (not found) |
-| Effective-known (incl. bot-known by ID) | **14,588 (40.4%)** |
-| Dec 16 live re-run | **1,149 ready / 88 check / 0 unproven / 59 none** of 1,296 listed |
+| Verified found (high+medium) | **9,919** — 9,052 high · 867 medium · 81 unproven (not found) |
+| Effective-known (incl. bot-known by ID) | **15,365 (42.5%)** |
+| Dec 16 live re-run | **1,150 ready / 87 check / 1 unproven / 58 none** of 1,296 listed |
 | Tests | **164 — 113 bot + 26 index + 25 business, all passing** |
 | Lookup speed | **~8 µs/player** after a ~0.6 s index build |
 
@@ -25,27 +25,27 @@ Low-minute bench players are explicitly out of the denominator.
 
 | Group | ≥10 mpg denom | Effective-known | Eff. % | Gap to 95% | Needs handle |
 |---|---:|---:|---:|---:|---:|
-| D1M | 4,456 | 3,466 | **77.78%** | 768 | 990 |
-| D1W | 3,908 | 3,086 | **78.97%** | 627 | 822 |
-| D2M | 3,249 | 1,448 | 44.57% | 1,639 | 1,801 |
-| D2W | 3,514 | 1,324 | 37.68% | 2,015 | 2,190 |
-| D3M | 4,053 | 1,055 | 26.03% | 2,796 | 2,993 |
-| D3W | 4,272 | 814 | 19.05% | 3,245 | 3,448 |
-| **ALL** | **23,452** | **11,193** | **47.73%** | **11,087** | **12,244**¹ |
+| D1M | 4,456 | 3,469 | **77.85%** | 765 | 987 |
+| D1W | 3,908 | 3,095 | **79.20%** | 618 | 813 |
+| D2M | 3,249 | 1,455 | 44.78% | 1,632 | 1,794 |
+| D2W | 3,514 | 1,330 | 37.85% | 2,009 | 2,184 |
+| D3M | 4,053 | 1,322 | 32.62% | 2,529 | 2,681 |
+| D3W | 4,272 | 1,101 | 25.77% | 2,958 | 3,142 |
+| **ALL** | **23,452** | **11,772** | **50.20%** | **10,508** | **11,601**¹ |
 
-¹ Needs-handle = blank not known in bot; plus 15 unproven (all ≥10 mpg, D3) to prove/reject, not counted.
+¹ Needs-handle = blank not known in bot; plus 79 unproven ≥10 mpg (81 master rows, all D3) to prove/reject, not counted.
 Registry-only D1 (excluding cameo/non-registry rows) is already
 **D1M 90.92% / D1W 85.54%** effective — always say which denominator you mean.
-Full-universe found % (25.3%) is *not* comparable to the old 13+ PPG sheet's
+Full-universe found % (27.5%) is *not* comparable to the old 13+ PPG sheet's
 96.6%; different denominator, deliberately.
 
 Master by group (rows / high / medium / unproven / blank):
-D1M 6,700/2,176/247/0/4,277 · D1W 5,346/1,898/203/0/3,245 ·
-D2M 5,077/1,276/114/0/3,687 · D2W 5,130/1,185/74/0/3,871 ·
-D3M 7,204/1,005/78/5/6,116 · D3W 6,659/811/75/10/5,763.
+D1M 6,700/2,179/247/0/4,274 · D1W 5,346/1,906/204/0/3,236 ·
+D2M 5,077/1,281/116/0/3,680 · D2W 5,130/1,189/76/0/3,865 ·
+D3M 7,204/1,343/116/51/5,694 · D3W 6,659/1,154/108/30/5,367.
 One master high is not importable and is never guessed: Kareem Thomas,
 Seton Hall, `reemthomas_.` (trailing period is not a legal handle) —
-importable high = 8,350 until re-searched.
+importable high = 9,051 until re-searched.
 
 ## Tiers — what a human may do with each handle
 

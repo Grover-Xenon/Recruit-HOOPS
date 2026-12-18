@@ -1,133 +1,133 @@
 {
   "package": "recruithoops-sync",
-  "package_version": "sync-2026-12-18.2",
+  "package_version": "sync-2026-12-18.4",
   "generated_at": "2026-12-18",
   "snapshot_date": "2026-12-18",
-  "snapshot_note": "Product+business integration + checkpoint merge 2026-12-18 ~02:17 EST: d3-batch13 completion (+38 high) and d3-batch15/16/17/18/19-filled merged (364 applied vs sync-2026-12-18.1: 325 high/24 medium/15 unproven, all blank->tier, no demotions/conflicts; d3-batch14 still partial 257 pending, d3-batch20 in progress excluded). build_master.py strips a trailing ' (unproven)' label from candidate handles. product/ (handle_index, 26 tests) and business/ (outreach queue/dashboard/templates, 25 tests) added; CLAUDE-ULTRACODE-PROMPT.txt is v2 + business section; docs/PRODUCT-README.md added. import_master --apply idempotent byte-identical, 164 tests pass (113 bot+26 product+25 business), Dec 16 sim unchanged 1149 ready/88 check/0 unproven/59 none. Master split part1+part2 byte-exact (single file >5MB, provider 413); xlsx local only, excluded from GitHub.",
+  "snapshot_note": "Checkpoint merge 2026-12-18 ~07:38 EST, LOCAL ONLY (not pushed): d3-batch28..42-filled merged (batch42 = 140 rows, the rest 300; 453 tier rows in files: 379 high/41 medium/33 unproven, of which 451 new vs sync-2026-12-18.3: 377 high/41 medium/33 unproven, all blank->tier; 2 highs re-applied identical (Dylan Archey d3-32, Anthony Henson d3-39); no demotions/conflicts/missing keys from the new sources). D3 queue complete except d3-batch14 still partial 257 pending. import_master.py gained a pre-merge demotion sweep so a medium/high row replaces an entry swept to unproven in the same run (DJ Brown Sacred Heart brownie64d vs djbrown_12, now unproven-only for VTSU Castleton); import --apply idempotent byte-identical, 164 tests pass (113 bot+26 product+25 business), Dec 16 sim unchanged 1150 ready/87 check/1 unproven/58 none. Master split part1+part2 byte-exact; xlsx local only, excluded from GitHub. Push manifest ready (PUSH-MANIFEST.md), awaiting Nash Allow taps.",
   "master": {
     "path": "data/master-handles.csv",
     "xlsx_path": "data/recruithoops-master.xlsx",
-    "md5_csv": "ed41c3cd6347fa1e205a84b73188acad",
-    "md5_xlsx": "4550e28345c352296e2aa54ae3f06da3",
+    "md5_csv": "854d14916190d0c7b36c2d9463a3e102",
+    "md5_xlsx": "d304326a89a962f91b549ac6d55921b5",
     "coverage_by_division_gender": {
       "D1M": {
         "rows": 6700,
-        "high": 2176,
+        "high": 2179,
         "medium": 247,
         "unproven": 0,
-        "blank": 4277,
-        "found": 2423,
+        "blank": 4274,
+        "found": 2426,
         "found_pct_of_rows": 36.2,
         "known_in_bot_by_id": 2527,
-        "effective_known": 4950,
+        "effective_known": 4953,
         "effective_pct": 73.9
       },
       "D1W": {
         "rows": 5346,
-        "high": 1898,
-        "medium": 203,
+        "high": 1906,
+        "medium": 204,
         "unproven": 0,
-        "blank": 3245,
-        "found": 2101,
-        "found_pct_of_rows": 39.3,
+        "blank": 3236,
+        "found": 2110,
+        "found_pct_of_rows": 39.5,
         "known_in_bot_by_id": 2002,
-        "effective_known": 4103,
-        "effective_pct": 76.8
+        "effective_known": 4112,
+        "effective_pct": 76.9
       },
       "D2M": {
         "rows": 5077,
-        "high": 1276,
-        "medium": 114,
+        "high": 1281,
+        "medium": 116,
         "unproven": 0,
-        "blank": 3687,
-        "found": 1390,
-        "found_pct_of_rows": 27.4,
+        "blank": 3680,
+        "found": 1397,
+        "found_pct_of_rows": 27.5,
         "known_in_bot_by_id": 379,
-        "effective_known": 1769,
-        "effective_pct": 34.8
+        "effective_known": 1776,
+        "effective_pct": 35.0
       },
       "D2W": {
         "rows": 5130,
-        "high": 1185,
-        "medium": 74,
+        "high": 1189,
+        "medium": 76,
         "unproven": 0,
-        "blank": 3871,
-        "found": 1259,
-        "found_pct_of_rows": 24.5,
+        "blank": 3865,
+        "found": 1265,
+        "found_pct_of_rows": 24.7,
         "known_in_bot_by_id": 323,
-        "effective_known": 1582,
-        "effective_pct": 30.8
+        "effective_known": 1588,
+        "effective_pct": 31.0
       },
       "D3M": {
         "rows": 7204,
-        "high": 1005,
-        "medium": 78,
-        "unproven": 5,
-        "blank": 6116,
-        "found": 1083,
-        "found_pct_of_rows": 15.0,
+        "high": 1343,
+        "medium": 116,
+        "unproven": 51,
+        "blank": 5694,
+        "found": 1459,
+        "found_pct_of_rows": 20.2,
         "known_in_bot_by_id": 138,
-        "effective_known": 1221,
-        "effective_pct": 16.9
+        "effective_known": 1597,
+        "effective_pct": 22.2
       },
       "D3W": {
         "rows": 6659,
-        "high": 811,
-        "medium": 75,
-        "unproven": 10,
-        "blank": 5763,
-        "found": 886,
-        "found_pct_of_rows": 13.3,
+        "high": 1154,
+        "medium": 108,
+        "unproven": 30,
+        "blank": 5367,
+        "found": 1262,
+        "found_pct_of_rows": 18.9,
         "known_in_bot_by_id": 77,
-        "effective_known": 963,
-        "effective_pct": 14.5
+        "effective_known": 1339,
+        "effective_pct": 20.1
       },
       "men": {
         "rows": 18981,
-        "high": 4457,
-        "medium": 439,
-        "unproven": 5,
-        "blank": 14080,
-        "found": 4896,
-        "found_pct_of_rows": 25.8,
+        "high": 4803,
+        "medium": 479,
+        "unproven": 51,
+        "blank": 13648,
+        "found": 5282,
+        "found_pct_of_rows": 27.8,
         "known_in_bot_by_id": 3044,
-        "effective_known": 7940,
-        "effective_pct": 41.8
+        "effective_known": 8326,
+        "effective_pct": 43.9
       },
       "women": {
         "rows": 17135,
-        "high": 3894,
-        "medium": 352,
-        "unproven": 10,
-        "blank": 12879,
-        "found": 4246,
-        "found_pct_of_rows": 24.8,
+        "high": 4249,
+        "medium": 388,
+        "unproven": 30,
+        "blank": 12468,
+        "found": 4637,
+        "found_pct_of_rows": 27.1,
         "known_in_bot_by_id": 2402,
-        "effective_known": 6648,
-        "effective_pct": 38.8
+        "effective_known": 7039,
+        "effective_pct": 41.1
       },
       "all": {
         "rows": 36116,
-        "high": 8351,
-        "medium": 791,
-        "unproven": 15,
-        "blank": 26959,
-        "found": 9142,
-        "found_pct_of_rows": 25.3,
+        "high": 9052,
+        "medium": 867,
+        "unproven": 81,
+        "blank": 26116,
+        "found": 9919,
+        "found_pct_of_rows": 27.5,
         "known_in_bot_by_id": 5446,
-        "effective_known": 14588,
-        "effective_pct": 40.4
+        "effective_known": 15365,
+        "effective_pct": 42.5
       }
     },
     "split": {
       "note": "data/master-handles.csv exceeds GitHub MCP push limit as one file; cat part1+part2 > master-handles.csv (byte-exact, see data/MASTER-SPLIT-NOTE.md)",
       "part1_path": "data/master-handles-part1.csv",
-      "part1_bytes": 2653783,
-      "part1_md5": "a2c5cb67ea4d8d8f4b4282ec22f5c69a",
+      "part1_bytes": 2753390,
+      "part1_md5": "5358a54daff16209dec703e163aec174",
       "part2_path": "data/master-handles-part2.csv",
-      "part2_bytes": 2654105,
-      "part2_md5": "25d424a30ce7a8ed56a8deffea27bc33",
-      "bytes": 5307888
+      "part2_bytes": 2753406,
+      "part2_md5": "2dc8b207b54b7fdee29d2b1e7766f3f9",
+      "bytes": 5506796
     }
   },
   "tiers": {
@@ -149,10 +149,10 @@
       "code": "u",
       "counted_found": false,
       "evidence": "name-only candidate recorded in possible_handle with reason in match_evidence; reported as its own count, excluded from found/coverage; a possible_handle without confidence=unproven is a stale queue guess and is never imported",
-      "master_rows": 15,
-      "index_handle_keys": 18,
-      "index_name_entries": 16,
-      "dec16_listed": 0
+      "master_rows": 81,
+      "index_handle_keys": 106,
+      "index_name_entries": 90,
+      "dec16_listed": 1
     },
     "blank": {
       "state": "none",
@@ -160,93 +160,93 @@
       "counted_found": false,
       "evidence": "no handle; never guessed"
     },
-    "master_schema_note": "master CSV includes possible_handle column (instagram_handle blank for unproven, status=unproven_candidate); 15 unproven rows in this snapshot, excluded from found/coverage.",
+    "master_schema_note": "master CSV includes possible_handle column (instagram_handle blank for unproven, status=unproven_candidate); 81 unproven rows in this snapshot, excluded from found/coverage.",
     "counts_by_division_gender": {
       "D1M": {
-        "high": 2176,
+        "high": 2179,
         "medium": 247,
         "unproven": 0,
-        "blank": 4277,
-        "found_high_plus_medium": 2423
+        "blank": 4274,
+        "found_high_plus_medium": 2426
       },
       "D1W": {
-        "high": 1898,
-        "medium": 203,
+        "high": 1906,
+        "medium": 204,
         "unproven": 0,
-        "blank": 3245,
-        "found_high_plus_medium": 2101
+        "blank": 3236,
+        "found_high_plus_medium": 2110
       },
       "D2M": {
-        "high": 1276,
-        "medium": 114,
+        "high": 1281,
+        "medium": 116,
         "unproven": 0,
-        "blank": 3687,
-        "found_high_plus_medium": 1390
+        "blank": 3680,
+        "found_high_plus_medium": 1397
       },
       "D2W": {
-        "high": 1185,
-        "medium": 74,
+        "high": 1189,
+        "medium": 76,
         "unproven": 0,
-        "blank": 3871,
-        "found_high_plus_medium": 1259
+        "blank": 3865,
+        "found_high_plus_medium": 1265
       },
       "D3M": {
-        "high": 1005,
-        "medium": 78,
-        "unproven": 5,
-        "blank": 6116,
-        "found_high_plus_medium": 1083
+        "high": 1343,
+        "medium": 116,
+        "unproven": 51,
+        "blank": 5694,
+        "found_high_plus_medium": 1459
       },
       "D3W": {
-        "high": 811,
-        "medium": 75,
-        "unproven": 10,
-        "blank": 5763,
-        "found_high_plus_medium": 886
+        "high": 1154,
+        "medium": 108,
+        "unproven": 30,
+        "blank": 5367,
+        "found_high_plus_medium": 1262
       },
       "men": {
-        "high": 4457,
-        "medium": 439,
-        "unproven": 5,
-        "blank": 14080,
-        "found_high_plus_medium": 4896
+        "high": 4803,
+        "medium": 479,
+        "unproven": 51,
+        "blank": 13648,
+        "found_high_plus_medium": 5282
       },
       "women": {
-        "high": 3894,
-        "medium": 352,
-        "unproven": 10,
-        "blank": 12879,
-        "found_high_plus_medium": 4246
+        "high": 4249,
+        "medium": 388,
+        "unproven": 30,
+        "blank": 12468,
+        "found_high_plus_medium": 4637
       },
       "all": {
-        "high": 8351,
-        "medium": 791,
-        "unproven": 15,
-        "blank": 26959,
-        "found_high_plus_medium": 9142
+        "high": 9052,
+        "medium": 867,
+        "unproven": 81,
+        "blank": 26116,
+        "found_high_plus_medium": 9919
       }
     }
   },
   "queue_remaining": {
-    "master_blank_rows": 26959,
-    "master_needs_handle_excl_known_in_bot": 21513,
-    "master_unproven_rows": 15,
-    "ge10_needs_handle": 12244,
-    "ge10_unproven": 15,
-    "ge10_missing_effective_incl_unproven": 12259,
-    "note": "Blank = not yet found or not provable, never guessed. Unproven = name-only candidate, prove before DM, not found. Pending: d3-batch14 (257 rows), d3-batch20 in progress, d3-batch21..42, d1-queue-batch1.csv, mpg-queue-batch2..74.",
+    "master_blank_rows": 26116,
+    "master_needs_handle_excl_known_in_bot": 20670,
+    "master_unproven_rows": 81,
+    "ge10_needs_handle": 11601,
+    "ge10_unproven": 79,
+    "ge10_missing_effective_incl_unproven": 11680,
+    "note": "Blank = not yet found or not provable, never guessed. Unproven = name-only candidate, prove before DM, not found. D3 queue complete (d3-batch28..42 merged) except d3-batch14 (257 rows pending). Pending: d1-queue-batch1.csv, mpg-queue-batch2..74.",
     "priority_order": [
-      ">=10 mpg players still missing (12244 blank + 15 unproven)",
+      ">=10 mpg players still missing (11601 blank + 79 unproven)",
       "rest of minutes universe, conference-by-conference within division/gender",
       "medium-upgrade pass at each conference/division completion"
     ]
   },
   "list1_dec16_none": {
     "total": 658,
-    "ready": 536,
+    "ready": 537,
     "check": 68,
-    "none": 54,
-    "found": 604,
+    "none": 53,
+    "found": 605,
     "coordinator_reported_found_since_checkpoint": 607,
     "coordinator_reported_note": "607 was the list1-merged stage (515 high+92 medium); verified master/index number is 604 (536 high+68 medium, 53 blank, 1 not in master). Do not quote 607.",
     "by_group_ready_check_none": {
@@ -256,9 +256,9 @@
         2
       ],
       "D1W": [
-        74,
+        75,
         8,
-        3
+        2
       ],
       "D2M": [
         93,
@@ -285,89 +285,90 @@
   },
   "list2_season_missing": {
     "total": 11203,
-    "ready": 3430,
-    "check": 579,
-    "unproven": 15,
-    "none": 7179,
+    "ready": 3835,
+    "check": 617,
+    "unproven": 82,
+    "none": 6669,
     "listed_3plus_times": 4227,
     "by_group_ready_check_unproven_none": {
       "D1M": [
-        835,
-        176,
-        0,
-        395
+        839,
+        177,
+        1,
+        389
       ],
       "D1W": [
-        847,
+        856,
         158,
         0,
-        411
+        402
       ],
       "D2M": [
-        588,
-        88,
+        593,
+        89,
         0,
-        1073
+        1067
       ],
       "D2W": [
-        608,
-        63,
+        612,
+        65,
         0,
-        1172
+        1166
       ],
       "D3M": [
-        271,
-        40,
-        5,
-        1856
+        448,
+        60,
+        51,
+        1613
       ],
       "D3W": [
-        281,
-        54,
-        10,
-        2272
+        487,
+        68,
+        30,
+        2032
       ]
     },
     "by_group_ready_check_none": {
       "D1M": [
-        835,
-        176,
-        395
+        839,
+        177,
+        389
       ],
       "D1W": [
-        847,
+        856,
         158,
-        411
+        402
       ],
       "D2M": [
-        588,
-        88,
-        1073
+        593,
+        89,
+        1067
       ],
       "D2W": [
-        608,
-        63,
-        1172
+        612,
+        65,
+        1166
       ],
       "D3M": [
-        271,
-        40,
-        1856
+        448,
+        60,
+        1613
       ],
       "D3W": [
-        281,
-        54,
-        2272
+        487,
+        68,
+        2032
       ]
-    }
+    },
+    "unproven_note": "82 in the name+school sim vs 81 master unproven rows: List 2 carries both Shaun Murphy and Shaun Murphy Jr. (Penn State Abington) rows; both resolve to the one master unproven candidate murppphhh."
   },
   "dec16_live_rerun": {
     "day": "2026-12-16",
     "listed": 1296,
-    "ready": 1149,
+    "ready": 1150,
     "sheet": 0,
-    "check": 88,
-    "none": 59,
+    "check": 87,
+    "none": 58,
     "games": 233,
     "finals": 232,
     "result": "PUBLISH, problems []",
@@ -380,9 +381,9 @@
       ],
       "D1W": [
         264,
-        248,
+        249,
         13,
-        3
+        2
       ],
       "D2M": [
         184,
@@ -405,7 +406,7 @@
       "D3W": [
         189,
         148,
-        25,
+        24,
         16
       ]
     },
@@ -416,11 +417,11 @@
       "none": 658
     },
     "previous_checkpoint_ready_check_none": [
-      1149,
-      88,
-      59
+      1150,
+      87,
+      58
     ],
-    "unproven": 0,
+    "unproven": 1,
     "by_group_total_ready_check_unproven_none": {
       "D1M": [
         298,
@@ -431,10 +432,10 @@
       ],
       "D1W": [
         264,
-        248,
+        249,
         13,
         0,
-        3
+        2
       ],
       "D2M": [
         184,
@@ -460,8 +461,8 @@
       "D3W": [
         189,
         148,
-        25,
-        0,
+        24,
+        1,
         16
       ]
     },
@@ -474,10 +475,10 @@
     ],
     "women_total_ready_check_unproven_none": [
       660,
-      567,
-      56,
-      0,
-      37
+      568,
+      55,
+      1,
+      36
     ]
   },
   "import": {
@@ -486,37 +487,37 @@
     "filter": "confidence (never status)",
     "high": "ready / auto-trust (code l)",
     "medium": "check-first / review before DM (code r, ask list)",
-    "placed_rows": 9112,
-    "found_rows": 9142,
-    "unplaced_rows": 45,
+    "placed_rows": 9953,
+    "found_rows": 9919,
+    "unplaced_rows": 47,
     "invalid_handle_rows": 1,
     "index": {
-      "handles_before": 15551,
-      "handles_after": 15983,
+      "handles_before": 16516,
+      "handles_after": 17045,
       "handles_by_code": {
-        "l": 15005,
-        "r": 949,
+        "l": 15884,
+        "r": 1044,
         "c": 11,
-        "u": 18
+        "u": 106
       },
-      "names_before": 12943,
-      "names_after": 13337,
+      "names_before": 13764,
+      "names_after": 14253,
       "names_by_code": {
-        "l": 12128,
-        "r": 1193,
-        "u": 16
+        "l": 12884,
+        "r": 1279,
+        "u": 90
       },
-      "ask_before": 765,
-      "ask_after": 804,
+      "ask_before": 872,
+      "ask_after": 946,
       "keys_dropped": 0,
-      "conflicts_kept_existing": 7,
-      "replaced": 0,
-      "handles_md5": "1e366733ad7620c7f79be3a52da49b35"
+      "conflicts_kept_existing": 6,
+      "replaced": 1,
+      "handles_md5": "085c4337451545338d762c04a7fedf90"
     },
     "harvest_files_note": "Placement boards (espn_byathlete.csv, ncaa_box_players.csv) are NOT in this package; pass their paths with --espn-seen/--ncaa-seen to reproduce the placed count. Without them rows still land by master school spelling but placed/by-key counts differ.",
     "unproven": "listed (unproven) / prove before DM (code u, ask list, NOT counted found)",
-    "unproven_rows": 15,
-    "placed_unproven_rows": 15
+    "unproven_rows": 81,
+    "placed_unproven_rows": 81
   },
   "tests": {
     "command": "python3 -m unittest discover -s tests; (cd product && python3 -m unittest test_handle_index); (cd business && python3 -m unittest discover)",
@@ -527,53 +528,39 @@
     "business": 25
   },
   "medium_upgrades_reported": {
-    "note": "Master mediums: D1 450, D2 188, D3 153 (791 total). Upgrade medium->high only on a second independent school tie."
+    "note": "Master mediums: D1 451, D2 192, D3 224 (867 total). Upgrade medium->high only on a second independent school tie."
   },
   "next_batches": {
     "pending_batch_files_at_snapshot": [
-      "d3-batch21.csv",
-      "d3-batch22.csv",
-      "d3-batch23.csv",
-      "d3-batch24.csv",
-      "d3-batch25.csv",
-      "d3-batch26.csv",
-      "d3-batch27.csv",
-      "d3-batch28.csv",
-      "d3-batch29.csv",
-      "d3-batch30.csv",
-      "d3-batch31.csv",
-      "d3-batch32.csv",
-      "d3-batch33.csv",
-      "d3-batch34.csv",
-      "d3-batch35.csv",
-      "d3-batch36.csv",
-      "d3-batch37.csv",
-      "d3-batch38.csv",
-      "d3-batch39.csv",
-      "d3-batch40.csv",
-      "d3-batch41.csv",
-      "d3-batch42.csv",
       "d1-queue-batch1.csv"
     ],
     "partial_batch_files_at_snapshot": [
-      "d3-batch14-filled.csv (257 rows pending)",
-      "d3-batch20-filled.csv (in progress at freeze, excluded)"
+      "d3-batch14-filled.csv (257 rows pending)"
     ],
     "merged_this_snapshot": [
-      "d3-batch13-filled.csv (completed)",
-      "d3-batch15-filled.csv",
-      "d3-batch16-filled.csv",
-      "d3-batch17-filled.csv",
-      "d3-batch18-filled.csv",
-      "d3-batch19-filled.csv"
+      "d3-batch28-filled.csv",
+      "d3-batch29-filled.csv",
+      "d3-batch30-filled.csv",
+      "d3-batch31-filled.csv",
+      "d3-batch32-filled.csv",
+      "d3-batch33-filled.csv",
+      "d3-batch34-filled.csv",
+      "d3-batch35-filled.csv",
+      "d3-batch36-filled.csv",
+      "d3-batch37-filled.csv",
+      "d3-batch38-filled.csv",
+      "d3-batch39-filled.csv",
+      "d3-batch40-filled.csv",
+      "d3-batch41-filled.csv",
+      "d3-batch42-filled.csv"
     ],
-    "note": "mpg-batch1-filled merged earlier (4 high/296 blank); mpg queue batches 2-74 pending in work/mpg/. build_master.py globs mpg-batch*-filled.csv and strips trailing (unproven) label."
+    "note": "D3 queue complete except d3-batch14 partial. mpg queue batches 2-74 pending in work/mpg/. build_master.py globs mpg-batch*-filled.csv and innovation-*-filled.csv and strips trailing (unproven) label."
   },
   "open_items": [
     "invalid handle reemthomas_. (Kareem Thomas, Seton Hall) not imported, needs search-side fix",
     "Jaymar Montanez (P.R.-Rio Piedras, jaymar_denisse) high but unreachable by name+school, unplaced",
-    "7 medium-vs-review conflicts kept existing, both check-first",
-    "15 unproven candidates listed (unproven), never ready/DM without human proof",
+    "6 medium-vs-review conflicts kept existing, both check-first (7th resolved this wave: brownie64d landed check-first for DJ Brown, Sacred Heart)",
+    "81 unproven candidates listed (unproven), never ready/DM without human proof",
     "school-box 6-site exception: Nash decision pending (bless as named exception or remove school_box)",
     "business price source of truth: brand guide Game Feature $50 / Write-Up $30 vs bot template $70 \u2014 Nash confirms, then set once in config",
     "do not run PC build_bundle.py/new_list.py over master-imported handles.json until PC sheet/database catch up",
@@ -584,10 +571,10 @@
     "claude": "bot code and integration",
     "nash": "decisions, repo access, sending every DM"
   },
-  "pushed": true,
+  "pushed": false,
   "github_repo": "Grover-Xenon/Recruit-HOOPS",
   "github_branch": "main",
-  "github_snapshot_note": "sync-2026-12-18.1 pushed to main head 6e9d3938663a35f1b70ef3824465e69b89bffc94. This sync-2026-12-18.2 snapshot is pushed in chunks on top of it (core/product/business/docs, then master part1, then master part2); final head is in the Muse sync record / push report, not in this file. data/recruithoops-master.xlsx excluded from GitHub (binary); master CSV canonical, shipped split part1+part2 byte-exact.",
+  "github_snapshot_note": "sync-2026-12-18.3 was pushed to main in chunks on top of sync-2026-12-18.2 (head 53e68fb2a9fb1f96ecf2810826e45e31dbacedfb); its final head is in the Muse sync record / push report, not in this file. This sync-2026-12-18.4 snapshot is LOCAL ONLY, not pushed: PUSH-MANIFEST.md lists the 3 chunks (core/docs, master part1, master part2) ready for Nash's Allow taps. data/recruithoops-master.xlsx excluded from GitHub (binary); master CSV canonical, shipped split part1+part2 byte-exact.",
   "benchmark": {
     "prepare_best_of_20_ms": 31.0,
     "find_x1296_dec16_best_of_20_ms": 5.52,
@@ -603,154 +590,173 @@
     "by_group": {
       "D1M": {
         "denom_ge10": 4456,
-        "high": 1523,
+        "high": 1526,
         "medium": 195,
         "unproven": 0,
         "known_in_bot_by_id": 1748,
-        "needs_handle": 990,
-        "found_master": 1718,
-        "master_found_pct": 38.55,
-        "effective_known": 3466,
-        "effective_pct": 77.78,
-        "gap_to_95_effective": 768,
-        "gap_to_95_master_found": 2516
+        "needs_handle": 987,
+        "found_master": 1721,
+        "master_found_pct": 38.62,
+        "effective_known": 3469,
+        "effective_pct": 77.85,
+        "gap_to_95_effective": 765,
+        "gap_to_95_master_found": 2513
       },
       "D1W": {
         "denom_ge10": 3908,
-        "high": 1406,
-        "medium": 162,
+        "high": 1414,
+        "medium": 163,
         "unproven": 0,
         "known_in_bot_by_id": 1518,
-        "needs_handle": 822,
-        "found_master": 1568,
-        "master_found_pct": 40.12,
-        "effective_known": 3086,
-        "effective_pct": 78.97,
-        "gap_to_95_effective": 627,
-        "gap_to_95_master_found": 2145
+        "needs_handle": 813,
+        "found_master": 1577,
+        "master_found_pct": 40.35,
+        "effective_known": 3095,
+        "effective_pct": 79.2,
+        "gap_to_95_effective": 618,
+        "gap_to_95_master_found": 2136
       },
       "D2M": {
         "denom_ge10": 3249,
-        "high": 1093,
-        "medium": 103,
+        "high": 1098,
+        "medium": 105,
         "unproven": 0,
         "known_in_bot_by_id": 252,
-        "needs_handle": 1801,
-        "found_master": 1196,
-        "master_found_pct": 36.81,
-        "effective_known": 1448,
-        "effective_pct": 44.57,
-        "gap_to_95_effective": 1639,
-        "gap_to_95_master_found": 1891
+        "needs_handle": 1794,
+        "found_master": 1203,
+        "master_found_pct": 37.03,
+        "effective_known": 1455,
+        "effective_pct": 44.78,
+        "gap_to_95_effective": 1632,
+        "gap_to_95_master_found": 1884
       },
       "D2W": {
         "denom_ge10": 3514,
-        "high": 1025,
-        "medium": 70,
+        "high": 1029,
+        "medium": 72,
         "unproven": 0,
         "known_in_bot_by_id": 229,
-        "needs_handle": 2190,
-        "found_master": 1095,
-        "master_found_pct": 31.16,
-        "effective_known": 1324,
-        "effective_pct": 37.68,
-        "gap_to_95_effective": 2015,
-        "gap_to_95_master_found": 2244
+        "needs_handle": 2184,
+        "found_master": 1101,
+        "master_found_pct": 31.33,
+        "effective_known": 1330,
+        "effective_pct": 37.85,
+        "gap_to_95_effective": 2009,
+        "gap_to_95_master_found": 2238
       },
       "D3M": {
         "denom_ge10": 4053,
-        "high": 902,
-        "medium": 63,
-        "unproven": 5,
+        "high": 1143,
+        "medium": 89,
+        "unproven": 50,
         "known_in_bot_by_id": 90,
-        "needs_handle": 2993,
-        "found_master": 965,
-        "master_found_pct": 23.81,
-        "effective_known": 1055,
-        "effective_pct": 26.03,
-        "gap_to_95_effective": 2796,
-        "gap_to_95_master_found": 2886
+        "needs_handle": 2681,
+        "found_master": 1232,
+        "master_found_pct": 30.4,
+        "effective_known": 1322,
+        "effective_pct": 32.62,
+        "gap_to_95_effective": 2529,
+        "gap_to_95_master_found": 2619
       },
       "D3W": {
         "denom_ge10": 4272,
-        "high": 694,
-        "medium": 66,
-        "unproven": 10,
+        "high": 961,
+        "medium": 86,
+        "unproven": 29,
         "known_in_bot_by_id": 54,
-        "needs_handle": 3448,
-        "found_master": 760,
-        "master_found_pct": 17.79,
-        "effective_known": 814,
-        "effective_pct": 19.05,
-        "gap_to_95_effective": 3245,
-        "gap_to_95_master_found": 3299
+        "needs_handle": 3142,
+        "found_master": 1047,
+        "master_found_pct": 24.51,
+        "effective_known": 1101,
+        "effective_pct": 25.77,
+        "gap_to_95_effective": 2958,
+        "gap_to_95_master_found": 3012
       },
       "men": {
         "denom_ge10": 11758,
-        "high": 3518,
-        "medium": 361,
-        "unproven": 5,
+        "high": 3767,
+        "medium": 389,
+        "unproven": 50,
         "known_in_bot_by_id": 2090,
-        "needs_handle": 5784,
-        "found_master": 3879,
-        "master_found_pct": 32.99,
-        "effective_known": 5969,
-        "effective_pct": 50.77,
-        "gap_to_95_effective": 5202,
-        "gap_to_95_master_found": 7292
+        "needs_handle": 5462,
+        "found_master": 4156,
+        "master_found_pct": 35.35,
+        "effective_known": 6246,
+        "effective_pct": 53.12,
+        "gap_to_95_effective": 4925,
+        "gap_to_95_master_found": 7015
       },
       "women": {
         "denom_ge10": 11694,
-        "high": 3125,
-        "medium": 298,
-        "unproven": 10,
+        "high": 3404,
+        "medium": 321,
+        "unproven": 29,
         "known_in_bot_by_id": 1801,
-        "needs_handle": 6460,
-        "found_master": 3423,
-        "master_found_pct": 29.27,
-        "effective_known": 5224,
-        "effective_pct": 44.67,
-        "gap_to_95_effective": 5886,
-        "gap_to_95_master_found": 7687
+        "needs_handle": 6139,
+        "found_master": 3725,
+        "master_found_pct": 31.85,
+        "effective_known": 5526,
+        "effective_pct": 47.26,
+        "gap_to_95_effective": 5584,
+        "gap_to_95_master_found": 7385
       },
       "all": {
         "denom_ge10": 23452,
-        "high": 6643,
-        "medium": 659,
-        "unproven": 15,
+        "high": 7171,
+        "medium": 710,
+        "unproven": 79,
         "known_in_bot_by_id": 3891,
-        "needs_handle": 12244,
-        "found_master": 7302,
-        "master_found_pct": 31.14,
-        "effective_known": 11193,
-        "effective_pct": 47.73,
-        "gap_to_95_effective": 11087,
-        "gap_to_95_master_found": 14978
+        "needs_handle": 11601,
+        "found_master": 7881,
+        "master_found_pct": 33.6,
+        "effective_known": 11772,
+        "effective_pct": 50.2,
+        "gap_to_95_effective": 10508,
+        "gap_to_95_master_found": 14399
       }
     }
   },
   "this_wave": {
-    "new_files_applied_vs_18_1": {
-      "d3-batch13-filled (completion)": 38,
-      "d3-batch15-filled": 55,
-      "d3-batch16-filled": 77,
-      "d3-batch17-filled": 40,
-      "d3-batch18-filled": 113,
-      "d3-batch19-filled": 41
+    "new_files_applied_vs_18_3": {
+      "d3-batch28-filled": 18,
+      "d3-batch29-filled": 11,
+      "d3-batch30-filled": 18,
+      "d3-batch31-filled": 60,
+      "d3-batch32-filled": 19,
+      "d3-batch33-filled": 11,
+      "d3-batch34-filled": 35,
+      "d3-batch35-filled": 16,
+      "d3-batch36-filled": 17,
+      "d3-batch37-filled": 19,
+      "d3-batch38-filled": 79,
+      "d3-batch39-filled": 39,
+      "d3-batch40-filled": 39,
+      "d3-batch41-filled": 51,
+      "d3-batch42-filled": 21
     },
-    "applied_total": 364,
-    "high": 325,
-    "medium": 24,
-    "unproven": 15,
-    "master_found_delta_vs_18_1": 349,
-    "per_file_totals": {
-      "d3-batch13-filled": 87,
-      "d3-batch14-filled": 41,
-      "d3-batch15-filled": 55,
-      "d3-batch16-filled": 77,
-      "d3-batch17-filled": 40,
-      "d3-batch18-filled": 113,
-      "d3-batch19-filled": 41
+    "applied_total_file_tier_rows": 453,
+    "new_vs_18_3": 451,
+    "high_new": 377,
+    "medium_new": 41,
+    "unproven_new": 33,
+    "reapplied_identical_high": 2,
+    "master_found_delta_vs_18_3": 418,
+    "per_file_new_vs_18_3": {
+      "d3-batch28-filled": 18,
+      "d3-batch29-filled": 11,
+      "d3-batch30-filled": 18,
+      "d3-batch31-filled": 60,
+      "d3-batch32-filled": 18,
+      "d3-batch33-filled": 11,
+      "d3-batch34-filled": 35,
+      "d3-batch35-filled": 16,
+      "d3-batch36-filled": 17,
+      "d3-batch37-filled": 19,
+      "d3-batch38-filled": 79,
+      "d3-batch39-filled": 38,
+      "d3-batch40-filled": 39,
+      "d3-batch41-filled": 51,
+      "d3-batch42-filled": 21
     }
   },
   "product": {

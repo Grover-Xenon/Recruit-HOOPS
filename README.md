@@ -1,6 +1,6 @@
 # RecruitHoops — bot + master handle list (Claude ⇄ Muse sync package)
 
-Snapshot: **2026-12-18** (`sync-2026-12-18.2`, see `status.json`).
+Snapshot: **2026-12-18** (`sync-2026-12-18.4`, see `status.json`). Local only, not yet pushed — see `PUSH-MANIFEST.md`.
 Handle search was still running when this snapshot was taken; numbers below
 are the integration-checkpoint master, not a final total. Refresh from
 `data/master-handles.csv` / `status.json` before quoting them as final.
@@ -30,7 +30,7 @@ lookup (`cloud/handles.json`) by `cloud/import_master.py`.
 | `tests/` | 113 bot tests (`test_matching_fixes.py` = 2026-12-17 review regressions, `test_import_master.py` = master import, `test_unproven_tier.py` = unproven tier) |
 | `product/` | Handle index both ways + ranked candidate leads + tier classifier (26 tests, stdlib); overview `docs/PRODUCT-README.md` |
 | `business/` | Business automation design + outreach draft queue + dashboard + templates/examples (25 tests, stdlib; nothing sends — a person sends every DM/email) |
-| `data/master-handles.csv` | **Source of truth for handles**: 36,116 players (8,351 high / 791 medium / 15 unproven / 26,959 blank). In the repo it ships split `master-handles-part1.csv`+`part2.csv` byte-exact — reconstruct per `data/MASTER-SPLIT-NOTE.md`; the repo single-file copy is older |
+| `data/master-handles.csv` | **Source of truth for handles**: 36,116 players (9,052 high / 867 medium / 81 unproven / 26,116 blank). In the repo it ships split `master-handles-part1.csv`+`part2.csv` byte-exact — reconstruct per `data/MASTER-SPLIT-NOTE.md`; the repo single-file copy is older |
 | `data/recruithoops-master.xlsx` | Same master as a workbook (generated from the CSV; CSV wins on any difference) |
 | `data/nash_handles.csv` | The v3 13+ PPG sheet, unchanged |
 | `lists/` | List 1 (658 Dec 16 "none") and List 2 (11,203 season missing) queues + v3 import report |

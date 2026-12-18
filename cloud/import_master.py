@@ -198,6 +198,35 @@ def _merge_into(table, entries, kind, report):
                                         'existing_code': old_code, 'kept': 'existing'})
 
 
+def _sweep(handles, names, high, medium, unproven, report, demote_only=False):
+    # Sweep by handle: an old entry under a key/spelling this import did not
+    # reach must not contradict the master confidence for that handle. An
+    # unproven-only handle never stays ready/sheet/check; a medium-only
+    # handle never stays ready/sheet; a high-only handle does not stay
+    # sheet/check (but a per-player 'u' entry is never swept up to ready).
+    # Human-confirmed and wrong-marked entries and handles the master does
+    # not claim are left exactly as they were. demote_only is the pre-merge
+    # pass: only the demotions that can unblock a replacement (unproven-only
+    # to 'u', medium-only ready to 'r'), so a master medium/high row for a
+    # player whose old entry was swept lands in this run instead of only
+    # replacing the swept entry on a second run (idempotence). Sheet entries
+    # are not pre-swept to 'r'/'l': a medium row still replaces them in names.
+    for kind, table in (('handles', handles), ('names', names)):
+        for key, (handle, code) in list(table.items()):
+            low = handle.lower()
+            if code in ('s', 'l', 'r') and low in unproven - medium - high:
+                table[key] = (handle, 'u')
+                report['counts'][f'{kind}_swept_{code}_to_u_unproven'] += 1
+            elif code in ('s', 'l') and low in medium - high and \
+                    not (demote_only and code == 's'):
+                table[key] = (handle, 'r')
+                report['counts'][f'{kind}_swept_{code}_to_r_medium'] += 1
+            elif not demote_only and code in ('s', 'r') and \
+                    low in high - medium - unproven:
+                table[key] = (handle, 'l')
+                report['counts'][f'{kind}_swept_{code}_to_l_high'] += 1
+
+
 def merge(existing, key_entries, name_entries, rows, retired=()):
     """The new compact index plus a report. Existing keys are never dropped."""
     index = prepare(existing)
@@ -205,31 +234,13 @@ def merge(existing, key_entries, name_entries, rows, retired=()):
     report = {'counts': defaultdict(int, handles_before=len(handles), names_before=len(names),
                                      ask_before=len(index.ask)),
               'conflicts': [], 'replaced': []}
-    _merge_into(handles, key_entries, 'handles', report)
-    _merge_into(names, name_entries, 'names', report)
-
     high = {r['handle'] for r in rows if r['confidence'] == 'high' and r['handle']}
     medium = {r['handle'] for r in rows if r['confidence'] == 'medium' and r['handle']}
     unproven = {r['handle'] for r in rows if r['confidence'] == 'unproven' and r['handle']}
-    # Sweep by handle: an old entry under a key/spelling this import did not
-    # reach must not contradict the master confidence for that handle. An
-    # unproven-only handle never stays ready/sheet/check; a medium-only
-    # handle never stays ready/sheet; a high-only handle does not stay
-    # sheet/check (but a per-player 'u' entry is never swept up to ready).
-    # Human-confirmed and wrong-marked entries and handles the master does
-    # not claim are left exactly as they were.
-    for kind, table in (('handles', handles), ('names', names)):
-        for key, (handle, code) in list(table.items()):
-            low = handle.lower()
-            if code in ('s', 'l', 'r') and low in unproven - medium - high:
-                table[key] = (handle, 'u')
-                report['counts'][f'{kind}_swept_{code}_to_u_unproven'] += 1
-            elif code in ('s', 'l') and low in medium - high:
-                table[key] = (handle, 'r')
-                report['counts'][f'{kind}_swept_{code}_to_r_medium'] += 1
-            elif code in ('s', 'r') and low in high - medium - unproven:
-                table[key] = (handle, 'l')
-                report['counts'][f'{kind}_swept_{code}_to_l_high'] += 1
+    _sweep(handles, names, high, medium, unproven, report, demote_only=True)
+    _merge_into(handles, key_entries, 'handles', report)
+    _merge_into(names, name_entries, 'names', report)
+    _sweep(handles, names, high, medium, unproven, report)
     # Ask = check/prove before messaging: every medium and unproven handle,
     # plus an old ask handle the master has not since confirmed high. A
     # handle that is high for one player and medium/unproven for another

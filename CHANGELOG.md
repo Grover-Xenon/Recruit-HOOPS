@@ -1,5 +1,133 @@
 # Changelog — RecruitHoops sync package
 
+## sync-2026-12-18.4 — 2026-12-18 (D3 checkpoint, LOCAL ONLY — not pushed)
+
+Checkpoint merge of `d3-batch28..42-filled.csv` (batch42 = 140 rows,
+the rest 300) on top of sync-2026-12-18.3. **Local only: not pushed.**
+`PUSH-MANIFEST.md` lists the 3 chunks ready for Nash's Allow taps
+(core/docs, then master part1, then master part2). No searching, no
+Instagram calls in this integration. d3-batch14 still partial (257
+pending); the D3 queue is otherwise complete.
+
+### Changed
+- Master 36,116 rows = **9,052 high / 867 medium / 81 unproven /
+  26,116 blank** (found 9,919 = 27.5%; was 8,675/826/48/26,567).
+  Yield vs .3: 453 tier rows in the files (379 high, 41 medium, 33
+  unproven), 451 new (377/41/33), all blank → tier, no
+  demotions/conflicts/missing keys; 2 highs re-applied identical
+  (Dylan Archey d3-32, Anthony Henson d3-39). Per file tier rows:
+  d3-28 = 18, d3-29 = 11, d3-30 = 18, d3-31 = 60, d3-32 = 19,
+  d3-33 = 11, d3-34 = 35, d3-35 = 16, d3-36 = 17, d3-37 = 19,
+  d3-38 = 79, d3-39 = 39, d3-40 = 39, d3-41 = 51, d3-42 = 21
+  (file totals verified, alias columns normalized).
+- `cloud/import_master.py`: pre-merge demotion sweep. A handle that
+  becomes unproven-only in the new master (e.g. `djbrown_12`, now the
+  VTSU Castleton candidate) was swept `r`→`u` only after the merge, so
+  the master medium for the player holding the old entry
+  (`brownie64d`, DJ Brown, Sacred Heart) replaced it only on a second
+  run — the import was not idempotent. Demotions that can unblock a
+  replacement (unproven-only → `u`, medium-only ready → `r`) now run
+  before the merge too; sheet entries are not pre-swept. Converged
+  state lands in one run; second run byte-identical.
+- `data/master-handles.csv` md5 `854d14916190d0c7b36c2d9463a3e102`
+  (5,506,796 bytes), shipped split `data/master-handles-part1.csv` +
+  `data/master-handles-part2.csv` byte-exact (single file exceeds the
+  GitHub push limit; see `data/MASTER-SPLIT-NOTE.md` — the repo's
+  single-file master is the older 2026-12-17.2 version, do not use it).
+  xlsx refreshed locally (md5 `d304326a89a962f91b549ac6d55921b5`), excluded from GitHub.
+- ≥10 mpg (denom 23,452): effective **50.2%**, gap to 95% **10,508**
+  (D1M 77.9%/765, D1W 79.2%/618, D2M 44.8%/1,632, D2W 37.9%/2,009,
+  D3M 32.6%/2,529, D3W 25.8%/2,958; men 53.1%, women 47.3%).
+  Full table in `docs/COVERAGE-REPORT.md` and `status.json` (`mpg_ge10`).
+- `cloud/handles.json` re-merged: placed 9,953/10,000 found+unproven
+  rows, handles 16,516 → 17,045 (l 15,884 / r 1,044 / c 11 / u 106),
+  names 13,764 → 14,253, ask 872 → 946, 1 replaced (`brownie64d`
+  check-first over swept `djbrown_12`), 6 conflicts kept existing,
+  idempotent byte-identical second run (md5 `085c4337451545338d762c04a7fedf90`).
+- Dec 16 sim unchanged: 1,296 listed = **1,150 ready / 87 check /
+  1 unproven / 58 none**, PUBLISH, problems [].
+- List 1 unchanged 605/658 (537 ready + 68 check). List 2 improved:
+  3,835 ready / 617 check / 82 unproven / 6,669 none
+  (was 3,606/598/48/6,951; 82 sim unproven vs 81 master rows — Shaun
+  Murphy / Shaun Murphy Jr. duplicate List 2 rows).
+- Tests: **164 pass** (113 bot + 26 product + 25 business).
+
+### Known open items
+- Invalid handle `reemthomas_.` (Kareem Thomas, Seton Hall) not imported.
+- Jaymar Montanez (P.R.-Rio Piedras) high but unreachable by name+school.
+- 6 medium-vs-review conflicts; school-box 6-site exception awaiting Nash.
+- Business price source of truth awaiting Nash ($50/$30 vs $70).
+- Do not run PC `build_bundle.py`/`new_list.py` over the master-imported
+  index until the PC sheet/database catch up.
+- 26,116 master rows blank + 81 unproven; d3-batch14 partial,
+  d1-queue-batch1 and mpg-queue batches 2–74 pending.
+- This snapshot is local only — push needs Nash's Allow tap per chunk
+  (see `PUSH-MANIFEST.md`).
+
+## sync-2026-12-18.3 — 2026-12-18 (D3 + innovation checkpoint, pushed)
+
+Checkpoint merge of `d3-batch20..27-filled.csv`, the three innovation
+channels (`innovation-graph-filled.csv`, `innovation-roster-nil-filled.csv`,
+`innovation-caption-filled.csv`), and 4 late `d3-batch19` highs that landed
+after the .2 freeze, pushed to `Grover-Xenon/Recruit-HOOPS` main in chunks
+on top of sync-2026-12-18.2 (head
+`53e68fb2a9fb1f96ecf2810826e45e31dbacedfb`): core/docs, then master part1,
+then master part2. No searching, no Instagram calls in this integration.
+d3-batch28/29-filled landed at/after the freeze and are excluded (next
+checkpoint); d3-batch14 still partial (257 pending).
+
+### Changed
+- Master 36,116 rows = **8,675 high / 826 medium / 48 unproven /
+  26,567 blank** (found 9,501 = 26.3%; was 8,351/791/15/26,959).
+  Yield vs .2: 392 applied (324 high, 35 medium, 33 unproven), all
+  blank → tier, no demotions/conflicts/missing keys. Per file:
+  d3-19 late +4 high, d3-20 = 64, d3-21 = 77, d3-22 = 39, d3-23 = 59,
+  d3-24 = 31, d3-25 = 16, d3-26 = 35, d3-27 = 42,
+  innovation-graph = 12, innovation-roster-nil = 8,
+  innovation-caption = 5 (file totals verified, alias columns normalized).
+- Innovation yields (measured): graph/honors/HS-AAU pilot 12 high/60
+  (20%, 4/20 per method; strict teammate-tag 0/20, honors-caption 2/20,
+  HS/AAU commitment 4/20); bulk roster/NIL 8 finds (3 high/5 medium)/455
+  (1.8% — SIDEARM bios 0/324, roster-card 2, Opendorse 1 high/5 medium,
+  7 wrong-person collisions rejected); caption mining 5 high/101 players,
+  12 schools (5.0%, strict caption-@ 3.0%, 7.3 finds/hour). Full read in
+  `docs/COVERAGE-REPORT.md`.
+- `tools/build_master.py`: glob now includes `innovation-*-filled.csv`
+  (it silently would have dropped all 25 innovation finds).
+- `data/master-handles.csv` md5 `4929d84814809a3503464c2fb0b4e002`
+  (5,393,335 bytes), shipped split `data/master-handles-part1.csv` +
+  `data/master-handles-part2.csv` byte-exact (single file exceeds the
+  GitHub push limit; see `data/MASTER-SPLIT-NOTE.md` — the repo's
+  single-file master is the older 2026-12-17.2 version, do not use it).
+  xlsx refreshed locally (md5 `efedb1d660a491fd044598eea4db74ba`),
+  excluded from GitHub.
+- ≥10 mpg (denom 23,452): effective **48.8%**, gap to 95% **10,836**
+  (D1M 77.9%/765, D1W 79.2%/618, D2M 44.8%/1,632, D2W 37.9%/2,009,
+  D3M 28.7%/2,690, D3W 21.9%/3,125; men 51.8%, women 45.8%).
+  Full table in `docs/COVERAGE-REPORT.md` and `status.json` (`mpg_ge10`).
+- `cloud/handles.json` re-merged: placed 9,504/9,549 found+unproven
+  rows, handles 15,983 → 16,516 (l 15,445 / r 998 / c 11 / u 62),
+  names 13,337 → 13,764, ask 804 → 872, 3 replaced (master high over
+  review), 7 conflicts kept existing, idempotent byte-identical second
+  run (md5 `06064132cde6c74d059d2f3bb49dbbbb`).
+- Dec 16 sim improved: 1,296 listed = **1,150 ready / 87 check /
+  1 unproven / 58 none**, PUBLISH, problems [].
+- List 1 improved: 605/658 (537 ready + 68 check). List 2 improved:
+  3,606 ready / 598 check / 48 unproven / 6,951 none
+  (was 3,430/579/15/7,179).
+- Tests: **164 pass** (113 bot + 26 product + 25 business).
+
+### Known open items
+- Invalid handle `reemthomas_.` (Kareem Thomas, Seton Hall) not imported.
+- Jaymar Montanez (P.R.-Rio Piedras) high but unreachable by name+school.
+- 7 medium-vs-review conflicts; school-box 6-site exception awaiting Nash.
+- Business price source of truth awaiting Nash ($50/$30 vs $70).
+- Do not run PC `build_bundle.py`/`new_list.py` over the master-imported
+  index until the PC sheet/database catch up.
+- 26,567 master rows blank + 48 unproven; d3-batch14 partial,
+  d3-batch28/29 filled at freeze (next checkpoint), d3-batch30–42 and
+  mpg-queue batches 2–74 pending.
+
 ## sync-2026-12-18.2 — 2026-12-18 (product+business integration + D3 checkpoint, pushed)
 
 Product + business integration and checkpoint merge of the d3-batch13

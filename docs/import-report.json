@@ -1,39 +1,39 @@
 {
  "counts": {
-  "handles_before": 15983,
-  "names_before": 13337,
-  "ask_before": 804,
-  "handles_after": 15983,
-  "names_after": 13337,
-  "ask_after": 804,
+  "handles_before": 17045,
+  "names_before": 14253,
+  "ask_before": 946,
+  "handles_after": 17045,
+  "names_after": 14253,
+  "ask_after": 946,
   "handle_codes": {
-   "l": 15005,
-   "r": 949,
+   "l": 15884,
+   "r": 1044,
    "c": 11,
-   "u": 18
+   "u": 106
   },
   "name_codes": {
-   "l": 12128,
-   "r": 1193,
-   "u": 16
+   "l": 12884,
+   "r": 1279,
+   "u": 90
   },
   "total": 36116,
-  "confidence_blank": 26959,
-  "confidence_high": 8351,
-  "confidence_medium": 791,
+  "confidence_blank": 26116,
+  "confidence_high": 9052,
+  "confidence_medium": 867,
   "invalid_handle": 1,
-  "confidence_unproven": 15,
+  "confidence_unproven": 81,
   "seen_board_players": 168314,
-  "found_rows": 9142,
-  "unproven_rows": 15,
-  "placed_rows": 9112,
-  "placed_found_rows": 9097,
-  "placed_unproven_rows": 15,
-  "unplaced_rows": 45,
-  "by_key_entries": 10120,
-  "by_name_board_entries": 9612,
-  "spelling_entries": 9151,
-  "name_entries_total": 13106
+  "found_rows": 9919,
+  "unproven_rows": 81,
+  "placed_rows": 9953,
+  "placed_found_rows": 9872,
+  "placed_unproven_rows": 81,
+  "unplaced_rows": 47,
+  "by_key_entries": 11191,
+  "by_name_board_entries": 10515,
+  "spelling_entries": 9994,
+  "name_entries_total": 14022
  },
  "conflicts": [
   {
@@ -51,15 +51,6 @@
    "master": "tyemase",
    "master_code": "r",
    "existing": "tymason11",
-   "existing_code": "r",
-   "kept": "existing"
-  },
-  {
-   "where": "handles",
-   "key": "M:5455081",
-   "master": "brownie64d",
-   "master_code": "r",
-   "existing": "djbrown_12",
    "existing_code": "r",
    "kept": "existing"
   },
@@ -504,6 +495,24 @@
    "gender": "M",
    "confidence": "high",
    "handle": "cole.callaway",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Ian Piper",
+   "school": "UMass Boston",
+   "division": "3",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "617.ian",
+   "why": "name on no board"
+  },
+  {
+   "player_name": "Camden DiChaiara",
+   "school": "UMass Dartmouth",
+   "division": "3",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "camdichiara2",
    "why": "name on no board"
   },
   {

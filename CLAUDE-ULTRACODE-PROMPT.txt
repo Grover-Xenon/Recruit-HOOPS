@@ -1,5 +1,5 @@
 RECRUITHOOPS — ULTRACODE PROMPT v2 (paste anytime, standalone, no prior context assumed)
-Snapshot: sync-2026-12-18.2, 2026-12-18. Numbers below are exact at that
+Snapshot: sync-2026-12-18.4, 2026-12-18 (local snapshot; push manifest ready, may not be in the repo yet — status.json wins). Numbers below are exact at that
 snapshot; refresh from status.json / data/master-handles.csv before quoting
 them as current. If anything here conflicts with status.json, status.json
 (newer) wins and you say so in your report.
@@ -19,7 +19,7 @@ them as current. If anything here conflicts with status.json, status.json
    business/BUSINESS-AUTOMATION.md.
 3. Verify before changing anything (commands in §8): 164 tests pass
    (113 bot + 26 product + 25 business),
-   Dec 16 re-run = 1,149 ready / 88 check / 0 unproven / 59 none.
+   Dec 16 re-run = 1,150 ready / 87 check / 1 unproven / 58 none.
    If your numbers differ, report the difference first; do not "fix"
    data to match this prompt.
 
@@ -124,54 +124,59 @@ product/handle_index.py classify_tier() encodes these rules;
 candidates() returns lead_only=True rows. Use them; do not reinvent tiers.
 
 =====================================================================
-5. CURRENT EXACT COVERAGE (sync-2026-12-18.2 — refresh before quoting)
+5. CURRENT EXACT COVERAGE (sync-2026-12-18.4 — refresh before quoting)
 =====================================================================
-Master: 36,116 rows = 8,351 high / 791 medium / 15 unproven / 26,959 blank.
-Found (high+medium) = 9,142 (25.3% of everyone who has played minutes —
+Master: 36,116 rows = 9,052 high / 867 medium / 81 unproven / 26,116 blank.
+Found (high+medium) = 9,919 (27.5% of everyone who has played minutes —
 do NOT compare to the old 13+ PPG sheet's 96.6%; different denominator).
-Unproven (15, all D3) is NOT found. Including handles the bot already
-knows by player ID, effective-known = 14,588 (40.4%). One master high is
+Unproven (81, all D3) is NOT found. Including handles the bot already
+knows by player ID, effective-known = 15,365 (42.5%). One master high is
 not importable and must not be guessed: Kareem Thomas, Seton Hall,
 "reemthomas_." (trailing period is not a legal handle).
 Master CSV ships split: cat data/master-handles-part1.csv
 data/master-handles-part2.csv > data/master-handles.csv
-(md5 ed41c3cd6347fa1e205a84b73188acad; see data/MASTER-SPLIT-NOTE.md).
+(md5 854d14916190d0c7b36c2d9463a3e102; see data/MASTER-SPLIT-NOTE.md).
 The single-file master already in the repo is the OLD 2026-12-17.2
 version — never use it without reconstructing from parts.
 
 By group (rows / high / medium / unproven / blank / effective-known %):
-  D1M  6,700 / 2,176 / 247 /  0 / 4,277 / 73.9%
-  D1W  5,346 / 1,898 / 203 /  0 / 3,245 / 76.8%
-  D2M  5,077 / 1,276 / 114 /  0 / 3,687 / 34.8%
-  D2W  5,130 / 1,185 /  74 /  0 / 3,871 / 30.8%
-  D3M  7,204 / 1,005 /  78 /  5 / 6,116 / 17.0%
-  D3W  6,659 /   811 /  75 / 10 / 5,763 / 14.5%
-  Men 18,981 / 4,457 / 439 / 5 / 14,080.  Women 17,135 / 3,894 / 352 / 10 / 12,879.
+  D1M  6,700 / 2,179 / 247 /  0 / 4,274 / 73.9%
+  D1W  5,346 / 1,906 / 204 /  0 / 3,236 / 76.9%
+  D2M  5,077 / 1,281 / 116 /  0 / 3,680 / 35.0%
+  D2W  5,130 / 1,189 /  76 /  0 / 3,865 / 31.0%
+  D3M  7,204 / 1,343 / 116 / 51 / 5,694 / 22.2%
+  D3W  6,659 / 1,154 / 108 / 30 / 5,367 / 20.1%
+  Men 18,981 / 4,803 / 479 / 51 / 13,648.  Women 17,135 / 4,249 / 388 / 30 / 12,468.
 
 TARGET (Nash, superseding all earlier denominators): 95% of everyone
 playing >=10 minutes per game, in EVERY division/gender — not low-minute
 bench players. >=10 mpg coverage:
   group  denom>=10  effective-known  eff%    gap-to-95%  needs-handle
-  D1M      4,456        3,466       77.78%      768         990
-  D1W      3,908        3,086       78.97%      627         822
-  D2M      3,249        1,448       44.57%    1,639       1,801
-  D2W      3,514        1,324       37.68%    2,015       2,190
-  D3M      4,053        1,055       26.03%    2,796       2,993 (+5 unproven)
-  D3W      4,272          814       19.05%    3,245       3,448 (+10 unproven)
-  ALL     23,452       11,193       47.73%   11,087      12,244 (+15 unproven)
+  D1M      4,456        3,469       77.85%      765         987
+  D1W      3,908        3,095       79.20%      618         813
+  D2M      3,249        1,455       44.78%    1,632       1,794
+  D2W      3,514        1,330       37.85%    2,009       2,184
+  D3M      4,053        1,322       32.62%    2,529         2,681 (+50 unproven)
+  D3W      4,272        1,101       25.77%    2,958         3,142 (+29 unproven)
+  ALL     23,452       11,772       50.20%   10,508      11,601 (+79 unproven)
   Honest read: D1 is within reach of 95% effective; D2/D3 need most of
   their remaining queue found — that is a multi-pass grind with decaying
   yield, not one night. Report the closing gap; never fake it.
   Registry-only D1 (excl. cameo/non-registry rows) was D1M 90.92% /
   D1W 85.54% effective at the mpg build — say which denominator you mean.
+  Innovation channels measured 2026-12-18: graph/honors/HS-AAU pilot
+  12/60 high (20%, top-of-queue D1/D2); bulk roster/NIL 8/455 (1.8%,
+  automated, one full sweep only); caption mining 5/101 (5.0%, strict
+  caption-@ 3.0% — pre-screen schools by signing-caption tagging).
 
-Queues: master blank 26,959; needs-handle excl. bot-known 21,513;
->=10 mpg needs-handle 12,244 + 15 unproven (priority 1). Pending at
-snapshot: d3-batch14 (257 rows), d3-batch20 in progress, d3-batch21..42,
-d1-queue-batch1, mpg-queue-batch2..74. List 1 (658 Dec 16 "none"):
-536 ready + 68 check + 54 none = 604/658 verified (do not quote 607).
-List 2 (11,203 season missing): 3,430 ready / 579 check / 15 unproven /
-7,179 none.
+Queues: master blank 26,116; needs-handle excl. bot-known 20,670;
+>=10 mpg needs-handle 11,601 + 79 unproven (priority 1). Pending at
+snapshot: d3-batch14 (257 rows; D3 queue otherwise complete through
+d3-batch42), d1-queue-batch1, mpg-queue-batch2..74.
+List 1 (658 Dec 16 "none"): 537 ready + 68 check + 53 none = 605/658
+verified (do not quote 607). List 2 (11,203 season missing): 3,835 ready /
+617 check / 82 unproven / 6,669 none. Dec 16 sim: 1,150 ready / 87 check /
+1 unproven / 58 none of 1,296.
 
 =====================================================================
 6. SEARCH LOOP (small batches, 4 channels, conference -> team, M/W)

@@ -40,7 +40,8 @@ sources += [(WORK/'settled.csv','settled')]
 for pat in ('d1-batch*-filled.csv','d1-igblanks-*-filled.csv','d2-batch*-filled.csv',
             'd3-batch*-filled.csv','queue-*-filled.csv','d1-medium-verify-*-filled.csv',
             'd2-medium-verify-*-filled.csv','d3-medium-verify-*-filled.csv',
-            'mpg-batch*-filled.csv'):  # >=10mpg queue wave, latest search
+            'mpg-batch*-filled.csv',  # >=10mpg queue wave, latest search
+            'innovation-*-filled.csv'):  # innovation channels (graph/roster-nil/caption)
     for p in sorted(glob.glob(str(WORK/pat))):
         sources.append((Path(p), Path(p).stem))
 
