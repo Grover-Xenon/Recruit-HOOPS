@@ -1,5 +1,77 @@
 # Changelog — RecruitHoops sync package
 
+## sync-2026-12-18.5 — 2026-12-18 (recheck checkpoint, LOCAL ONLY — not pushed)
+
+Checkpoint merge of `recheck-d1mpg1-filled.csv` (300 searched),
+`recheck-d2mpg1-filled.csv` (300 searched), and
+`recheck-d3mpg1-filled.csv` (**partial: 125/300 searched, 175 pending**)
+on top of sync-2026-12-18.4 (itself local-only, never pushed).
+**Local only: not pushed.** `PUSH-MANIFEST.md` lists the 3 chunks ready
+for Nash's Allow taps (core/docs, then master part1, then master part2),
+superseding the .4 manifest. No searching, no Instagram calls in this
+integration. `recheck-d2mpg2-filled` (130/300, stopped on 429) is held
+out in `build_master.py` `RECHECK_HOLD`.
+
+### Changed
+- Master 36,116 rows = **9,278 high / 874 medium / 86 unproven /
+  25,878 blank** (found 10,152 = 28.1%; was 9,052/867/81/26,116).
+  Yield vs .4: 245 tier rows in the files (227 high, 8 medium,
+  10 unproven), 246 master rows changed, found +233 (high +226,
+  medium +7 net), unproven +5 net, blank −238; 1 identical high
+  re-applied (Ryan Beasley `rybeazz`), 5 unproven→high upgrades with
+  new evidenced handles, no missing keys. Per file tier rows:
+  recheck-d1mpg1 = 37, recheck-d2mpg1 = 165, recheck-d3mpg1 = 43
+  (file totals verified before building).
+- **Imani Johnson conflict fixed:** `@imaniimoneaa` is high for
+  Apprentice (official Apprentice tag, recheck-d2mpg1); the wrong
+  Salem (WV) medium is blanked in the master
+  (`recheck-d2mpg1-correction`, `needs_handle`) and wrong-marked `x`
+  in the bot index, so it can never be DM'd for Salem.
+- `tools/build_master.py`: globs `recheck-*-filled.csv` last (latest
+  search wins) with `RECHECK_HOLD` for partials
+  (`recheck-d2mpg2-filled` held); guarded Imani correction; correction
+  rows stay `needs_handle` (never counted known/effective).
+- `cloud/import_master.py`: corrections. A blank master row from a
+  `-correction` source naming `@handle blanked` wrong-marks that
+  handle `x` on the player's board/name entries before any sweep —
+  otherwise the stale Salem entries would have swept check→ready
+  because the handle is high for its real owner. Cases added inside
+  existing tests (count unchanged).
+- `data/master-handles.csv` md5 `2742555ac02731723da6c749c063d9ae`
+  (5,558,240 bytes), shipped split `data/master-handles-part1.csv` +
+  `data/master-handles-part2.csv` byte-exact (single file exceeds the
+  GitHub push limit; see `data/MASTER-SPLIT-NOTE.md` — the repo's
+  single-file master is the older 2026-12-17.2 version, do not use it).
+  xlsx refreshed locally (md5 `c4889c9ca60de8e94fdcd4ee6409d9e2`), excluded from GitHub.
+- ≥10 mpg (denom 23,452): effective **51.2%**, gap to 95% **10,275**
+  (D1M 78.2%/749, D1W 79.5%/608, D2M 47.4%/1,546, D2W 40.1%/1,931,
+  D3M 33.7%/2,486, D3W 25.8%/2,958; men 54.4%, women 48.0%).
+  Full table in `docs/COVERAGE-REPORT.md` and `status.json` (`mpg_ge10`).
+- `cloud/handles.json` re-merged: placed 10,189/10,238 found+unproven
+  rows, handles 17,045 → 17,324 (l 16,157 / r 1,045 / c 11 / u 110 /
+  x 1), names 14,253 → 14,542, ask 946 → 962, 12 replaced, 6 conflicts
+  kept existing, 2 correction entries blanked, idempotent
+  byte-identical second run (md5 `6238138d5359f29dda5e01a73860acdc`).
+- Dec 16 sim: 1,296 listed = **1,152 ready / 84 check / 2 unproven /
+  58 none** (was 1,150/87/1/58), PUBLISH, problems [].
+- List 1: 604/658 (537 ready + 67 check; Salem Imani check→none).
+  List 2: 4,061 ready / 623 check / 86 unproven / 6,433 none
+  (was 3,835/617/82/6,669).
+- Tests: **164 pass** (113 bot + 26 product + 25 business).
+
+### Known open items
+- Invalid handle `reemthomas_.` (Kareem Thomas, Seton Hall) not imported.
+- Jaymar Montanez (P.R.-Rio Piedras) high but unreachable by name+school.
+- 6 medium-vs-review conflicts; school-box 6-site exception awaiting Nash.
+- Business price source of truth awaiting Nash ($50/$30 vs $70).
+- Do not run PC `build_bundle.py`/`new_list.py` over the master-imported
+  index until the PC sheet/database catch up.
+- 25,878 master rows blank + 86 unproven; recheck-d3mpg1 (175 pending),
+  recheck-d2mpg2 (170 pending, held), d3-batch14 partial,
+  d1-queue-batch1 and mpg-queue batches 2–74 pending.
+- This snapshot is local only — push needs Nash's Allow tap per chunk
+  (see `PUSH-MANIFEST.md`).
+
 ## sync-2026-12-18.4 — 2026-12-18 (D3 checkpoint, LOCAL ONLY — not pushed)
 
 Checkpoint merge of `d3-batch28..42-filled.csv` (batch42 = 140 rows,

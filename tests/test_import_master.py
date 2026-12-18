@@ -48,6 +48,17 @@ class LoadMaster(unittest.TestCase):
                          [('Al One', 'l'), ('Cy Three', 'r'), ('Di Four', 'l')])
         self.assertEqual(found[2]['handle'], '')  # invalid handle kept for the report, never guessed
         self.assertEqual((stats['total'], stats['invalid_handle']), (5, 1))
+        # A blank '-correction' row naming the blanked handle is a correction;
+        # ordinary blank rows are not.
+        corr = master_row('Bo Two', 'Alpha University', '', '', status='needs_handle')
+        corr['source_batch'] = 'recheck-x-correction'
+        corr['match_evidence'] = '[recheck-x correction] @bo_two blanked: belongs to another Bo Two'
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'master.csv'
+            write_csv(path, rows + [corr])
+            corrections = import_master.load_corrections(path)
+        self.assertEqual([(r['player_name'], r['handle'], r['code']) for r in corrections],
+                         [('Bo Two', 'bo_two', 'x')])
 
     def test_sheet_match_load_rows_accepts_master_format(self):
         rows = [master_row('Al One', 'Alpha University', 'al_one', 'high'),
@@ -97,10 +108,12 @@ class Merge(unittest.TestCase):
                                 'M:5': ['same_bot', 'l'],     # same handle, medium: bot likely kept
                                 'M:6': ['confirmed', 'c'],    # same handle, high: confirmed kept
                                 'M:8': ['med_only', 's'],     # not reached, medium handle: swept to check
-                                'M:9': ['high_only', 'r']},   # not reached, high handle: swept to ready
+                                'M:9': ['high_only', 'r'],    # not reached, high handle: swept to ready
+                                'M:10': ['high_only', 'r']},  # correction: wrong for this player, blanked
                     'names': {'M|alpha|alone': ['sheet_wrong', 's'],
                               'M|beta|botwo': ['bo_two', 's'],
-                              'M|gamma|cythree': ['high_only', 's']},
+                              'M|gamma|cythree': ['high_only', 's'],
+                              'M|delta|delfour': ['high_only', 'r']},
                     'ask': ['old_high', 'still_ask']}
         key_entries = {'M:1': ('master_one', 'l'), 'M:2': ('master_two', 'l'),
                        'M:3': ('master_three', 'l'), 'M:4': ('same_med', 'r'),
@@ -111,16 +124,22 @@ class Merge(unittest.TestCase):
                 {'handle': 'new_med', 'confidence': 'medium'},
                 {'handle': 'med_only', 'confidence': 'medium'},
                 {'handle': 'high_only', 'confidence': 'high'}]
-        out, report = import_master.merge(existing, key_entries, name_entries, rows)
+        corrections = ({'M:10': ('high_only', 'x')}, {'M|delta|delfour': ('high_only', 'x')})
+        out, report = import_master.merge(existing, key_entries, name_entries, rows,
+                                          corrections=corrections)
         index = match.prepare(out)
         self.assertEqual(index.handles, {'M:1': ('bot_likely', 'l'), 'M:2': ('master_two', 'l'),
                                          'M:3': ('master_three', 'l'), 'M:4': ('same_med', 'r'),
                                          'M:5': ('same_bot', 'l'), 'M:6': ('confirmed', 'c'),
                                          'M:7': ('new_med', 'r'), 'M:8': ('med_only', 'r'),
-                                         'M:9': ('high_only', 'l')})
+                                         'M:9': ('high_only', 'l'),
+                                         'M:10': ('high_only', 'x')})  # never swept to ready
         self.assertEqual(index.names, {'M|alpha|alone': ('al_one', 'l'),
                                        'M|beta|botwo': ('bo_two', 'r'),
-                                       'M|gamma|cythree': ('high_only', 'l')})
+                                       'M|gamma|cythree': ('high_only', 'l'),
+                                       'M|delta|delfour': ('high_only', 'x')})
+        self.assertEqual(sorted(c['key'] for c in report['corrections']),
+                         ['M:10', 'M|delta|delfour'])
         self.assertEqual(index.ask, {'new_med', 'med_only', 'still_ask'})  # old_high confirmed high, off the list
         self.assertEqual([c['key'] for c in report['conflicts']], ['M:1'])
         self.assertEqual(sorted(r['key'] for r in report['replaced']),

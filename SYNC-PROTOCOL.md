@@ -1,6 +1,6 @@
 # RecruitHoops sync protocol — Muse ⇄ Claude (via Nash)
 
-Snapshot this protocol ships with: `sync-2026-12-18.4` (2026-12-18, D3 checkpoint; LOCAL ONLY, not pushed — `PUSH-MANIFEST.md` lists the 3 chunks ready on top of sync-2026-12-18.3).
+Snapshot this protocol ships with: `sync-2026-12-18.5` (2026-12-18, recheck checkpoint; LOCAL ONLY, not pushed — `PUSH-MANIFEST.md` lists the 3 chunks ready on top of sync-2026-12-18.3; .4 was assembled local-only and never pushed).
 Machine-readable state: `status.json`. Paste-ready Claude prompt:
 `CLAUDE-ULTRACODE-PROMPT.txt`.
 
@@ -134,24 +134,26 @@ the other rebases. Data PRs and code PRs never mix in one PR.
   numbers. Muse ships the already-merged `handles.json` with each data
   update, so Claude re-imports only to verify or after a code change to
   the importer/matcher.
-- **Expected numbers at sync-2026-12-18.4** (refresh per snapshot;
+- **Expected numbers at sync-2026-12-18.5** (refresh per snapshot;
   current values always in `status.json`):
-  - Master 36,116 rows = 9,052 high / 867 medium / **81 unproven** /
-    26,116 blank (found 9,919; unproven excluded from found;
+  - Master 36,116 rows = 9,278 high / 874 medium / **86 unproven** /
+    25,878 blank (found 10,152; unproven excluded from found;
     `possible_handle` column present). Master ships split part1+part2
-    byte-exact (md5 `854d14916190d0c7b36c2d9463a3e102`); repo single-file
+    byte-exact (md5 `2742555ac02731723da6c749c063d9ae`); repo single-file
     master is the older 2026-12-17.2 version — reconstruct from parts.
-  - Placed 9,953 of 10,000 found+unproven rows; 47 unplaced (incl. 1
+  - Placed 10,189 of 10,238 found+unproven rows; 49 unplaced (incl. 1
     invalid handle, `reemthomas_.`, not imported, not guessed).
-  - Index handles 17,045 (l 15,884 / r 1,044 / c 11 / u 106); names 14,253
-    (l 12,884 / r 1,279 / u 90); ask 946; 0 keys dropped; 6 conflicts kept
-    existing; re-import idempotent byte-identical.
-  - ≥10 mpg effective coverage 50.2% of 23,452, gap to 95% = 10,508
+  - Index handles 17,324 (l 16,157 / r 1,045 / c 11 / u 110 / x 1); names
+    14,542 (l 13,148 / r 1,290 / u 103 / x 1); ask 962; 0 keys dropped;
+    6 conflicts kept existing; 1 correction row blanked (Imani Johnson,
+    Salem (WV), `@imaniimoneaa` wrong-marked `x`); re-import idempotent
+    byte-identical.
+  - ≥10 mpg effective coverage 51.2% of 23,452, gap to 95% = 10,275
     (per division/gender in `status.json` `mpg_ge10`).
-  - Dec 16 sim: 1,296 listed = 1,150 ready / 87 check / **1 unproven** /
-    58 none (men 636 = 582/32/0/22, women 660 = 568/55/1/36).
-  - List 1: 537 ready + 68 check + 0 unproven / 658. List 2: 3,835 / 617 /
-    82 unproven / 6,669.
+  - Dec 16 sim: 1,296 listed = 1,152 ready / 84 check / **2 unproven** /
+    58 none (men 636 = 582/31/1/22, women 660 = 570/53/1/36).
+  - List 1: 537 ready + 67 check + 0 unproven / 658. List 2: 4,061 / 623 /
+    86 unproven / 6,433.
   - Tests: 164 pass (113 bot + 26 product + 25 business).
   - `product/` = handle index/leads/tier classifier; `business/` =
     outreach draft queue/dashboard/templates (nothing sends; a person

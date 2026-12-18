@@ -45,11 +45,19 @@ Nothing already in handles.json is dropped. Merge policy, per key/name:
                 and wrong-marked entries excepted), so it can never be
                 handed out ready or check-first; likewise medium-only
                 handles sweep to 'r'. Unproven handles join the ask list.
+  corrections   a blank master row whose source_batch ends '-correction'
+                and whose evidence reads '@handle blanked: ...' proves
+                that handle wrong for that player (e.g. it belongs to a
+                same-name player at another school). Its board/name
+                entries are wrong-marked 'x' before any sweep, so the
+                stale entry can never be handed out -- or swept up to
+                ready when the handle is high for its real owner.
 """
 import argparse
 import csv
 import json
 import os
+import re
 import sys
 import tempfile
 from collections import Counter, defaultdict
@@ -100,6 +108,30 @@ def load_master(path):
                          division=normalize_division(r.get('division')),
                          confidence=confidence, handle=handle, code=CODE[confidence]))
     return rows, stats
+
+
+def load_corrections(path):
+    """Blanked-wrong-handle corrections: blank rows from a '-correction'
+    source whose evidence names the handle it blanked. Ordinary blank
+    rows are not corrections and stay ignored."""
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        raw = list(csv.DictReader(f))
+    out = []
+    for r in raw:
+        if (r.get('confidence') or '').strip():
+            continue
+        if not (r.get('source_batch') or '').strip().endswith('-correction'):
+            continue
+        m = re.search(r'@([A-Za-z0-9._]+)\s+blanked\b', r.get('match_evidence') or '')
+        handle = clean_handle(m.group(1)) if m else ''
+        if not handle:
+            continue
+        out.append(dict(player_name=(r.get('player_name') or '').strip(),
+                        school=(r.get('school') or '').strip(),
+                        gender=normalize_gender(r.get('gender')),
+                        division=normalize_division(r.get('division')),
+                        confidence='', handle=handle, code='x'))
+    return out
 
 
 def load_seen(espn_path=None, ncaa_path=None):
@@ -227,13 +259,32 @@ def _sweep(handles, names, high, medium, unproven, report, demote_only=False):
                 report['counts'][f'{kind}_swept_{code}_to_l_high'] += 1
 
 
-def merge(existing, key_entries, name_entries, rows, retired=()):
-    """The new compact index plus a report. Existing keys are never dropped."""
+def merge(existing, key_entries, name_entries, rows, retired=(), corrections=()):
+    """The new compact index plus a report. Existing keys are never dropped.
+    corrections is (key_entries, name_entries) of (wrong_handle, 'x') for
+    players the master blanked: those entries are wrong-marked first, so
+    no sweep can hand the wrong handle out (or upgrade it when the handle
+    is high for its real owner). A human-confirmed entry is left alone."""
     index = prepare(existing)
     handles, names = dict(index.handles), dict(index.names)
     report = {'counts': defaultdict(int, handles_before=len(handles), names_before=len(names),
                                      ask_before=len(index.ask)),
-              'conflicts': [], 'replaced': []}
+              'conflicts': [], 'replaced': [], 'corrections': []}
+    corr_keys, corr_names = corrections if corrections else ({}, {})
+    for kind, table, entries in (('handles', handles, corr_keys),
+                                 ('names', names, corr_names)):
+        for key in sorted(entries):
+            handle, _code = entries[key]
+            old = table.get(key)
+            if old is not None and old[0].lower() != handle.lower():
+                continue  # entry already carries a different handle; not ours to blank
+            if old is not None and old[1] == 'c':
+                continue  # human-confirmed; a correction does not override a person
+            if old != (handle, 'x'):
+                report['corrections'].append({'where': kind, 'key': key, 'handle': handle,
+                                              'was': list(old) if old else None})
+                report['counts'][f'{kind}_correction_blanked'] += 1
+            table[key] = (handle, 'x')
     high = {r['handle'] for r in rows if r['confidence'] == 'high' and r['handle']}
     medium = {r['handle'] for r in rows if r['confidence'] == 'medium' and r['handle']}
     unproven = {r['handle'] for r in rows if r['confidence'] == 'unproven' and r['handle']}
@@ -282,8 +333,24 @@ def import_master(master_path, existing, espn_seen=None, ncaa_seen=None,
             spelling_conflicts.append({'name_id': nid, 'board': old[0], 'spelling': entry[0]})
         elif STRENGTH[entry[1]] < STRENGTH[old[1]]:
             name_entries[nid] = entry  # weakest code wins (u < r < l)
-    out, report = merge(existing, placed.by_key_entries, name_entries, rows, retired)
+    # Blanked-wrong-handle corrections place like tier rows (same board
+    # identity rules), plus the master-spelling name entry, so the stale
+    # entry is wrong-marked wherever the bot could reach it.
+    correction_rows = load_corrections(master_path)
+    corr_placed = sheet_match.assign(correction_rows, list(seen),
+                                     sheet_match.school_rule(registry()), aliases or {})
+    corr_names = dict(corr_placed.by_name_entries)
+    for r in correction_rows:
+        if r['gender'] and r['school']:
+            corr_names.setdefault(name_id(r['gender'], r['school'], r['player_name']),
+                                  (r['handle'], 'x'))
+    out, report = merge(existing, placed.by_key_entries, name_entries, rows, retired,
+                        corrections=(corr_placed.by_key_entries, corr_names))
+    report['correction_rows'] = [{'player_name': r['player_name'], 'school': r['school'],
+                                  'gender': r['gender'], 'handle': r['handle']}
+                                 for r in correction_rows]
     report['counts'].update(stats)
+    report['counts']['correction_rows'] = len(correction_rows)
     report['counts'].update(seen_board_players=len(seen),
                             found_rows=found_rows,
                             unproven_rows=len(rows) - found_rows,
@@ -339,7 +406,8 @@ def main(argv=None):
     print(f"handles {counts['handles_before']} -> {counts['handles_after']} {counts['handle_codes']}; "
           f"names {counts['names_before']} -> {counts['names_after']} {counts['name_codes']}; "
           f"ask {counts['ask_before']} -> {counts['ask_after']}")
-    for label, items in (('replaced', report['replaced']), ('conflicts kept existing', report['conflicts']),
+    for label, items in (('corrections blanked', report['corrections']),
+                         ('replaced', report['replaced']), ('conflicts kept existing', report['conflicts']),
                          ('unplaced', report['unplaced']), ('invalid', report['invalid'])):
         print(f'{label}: {len(items)}')
         for item in items[:20]:

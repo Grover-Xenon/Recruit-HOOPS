@@ -37,12 +37,19 @@ sources += [(BOT/'data/nash_handles.csv','v3')]
 sources += [(WORK/'list1-merged.csv','list1')]
 sources += [(WORK/'list1-blanks100-filled.csv','list1-ig')]
 sources += [(WORK/'settled.csv','settled')]
+# Partial recheck files held for a later checkpoint (still being searched;
+# remove the stem here to merge it). recheck-d2mpg2: 130/300 searched,
+# stopped on a 429 at 2026-12-18 ~11:43 EST, held from sync-2026-12-18.5.
+RECHECK_HOLD = {'recheck-d2mpg2-filled'}
 for pat in ('d1-batch*-filled.csv','d1-igblanks-*-filled.csv','d2-batch*-filled.csv',
             'd3-batch*-filled.csv','queue-*-filled.csv','d1-medium-verify-*-filled.csv',
             'd2-medium-verify-*-filled.csv','d3-medium-verify-*-filled.csv',
-            'mpg-batch*-filled.csv',  # >=10mpg queue wave, latest search
-            'innovation-*-filled.csv'):  # innovation channels (graph/roster-nil/caption)
+            'mpg-batch*-filled.csv',  # >=10mpg queue wave
+            'innovation-*-filled.csv',  # innovation channels (graph/roster-nil/caption)
+            'recheck-*-filled.csv'):  # >=10mpg recheck wave, latest search wins
     for p in sorted(glob.glob(str(WORK/pat))):
+        if Path(p).stem in RECHECK_HOLD:
+            continue
         sources.append((Path(p), Path(p).stem))
 
 conflicts, shared = [], collections.defaultdict(list)
@@ -104,10 +111,37 @@ for path, tag in sources:
                              source_batch=tag)
         applied[tag] += 1
 
+# Cross-player handle corrections (evidence in the named recheck file):
+# @imaniimoneaa was a medium for Imani Johnson, Salem (WV) (tagged in
+# comments on a Salem HS playoff post), but recheck-d2mpg1 found the
+# official Apprentice School gameday post tagging @imaniimoneaa for its
+# own Imani Johnson #5 (Fr, Virginia Beach/Salem HS) -- a different
+# person from the Salem (WV) RS-Jr. The Apprentice high wins; the wrong
+# Salem (WV) medium is blanked, never DM'd. Guarded so it only fires
+# while both rows still carry that handle at those tiers.
+_appr = master.get(('imani johnson', 'apprentice', '2', 'W'), {})
+_salem = master.get(('imani johnson', 'salem wv', '2', 'W'), {})
+if (_appr.get('instagram_handle') == 'imaniimoneaa'
+        and _appr.get('confidence') == 'high'
+        and _salem.get('instagram_handle') == 'imaniimoneaa'
+        and _salem.get('confidence') == 'medium'):
+    _salem.update(instagram_handle='', instagram_url='', possible_handle='',
+                  confidence='',
+                  match_evidence=('[recheck-d2mpg1 correction] @imaniimoneaa blanked: '
+                                  'official Apprentice School tag ties it to Apprentice '
+                                  'Imani Johnson #5 (different person); prior Salem (WV) '
+                                  'medium was wrong, do not DM'),
+                  status='needs_handle', source_batch='recheck-d2mpg1-correction')
+    applied['recheck-d2mpg1-correction-blanked'] += 1
+
 # mark bot-known (in handles.json by ESPN id, not in needs queue)
 queue_keys = {key(r) for r in read(WORK/'universe-queue.csv')}
 for k, r in master.items():
-    if not r.get('instagram_handle') and not r.get('possible_handle') and k not in queue_keys:
+    # A correction-blanked row is NOT known in the bot: its old entry is
+    # wrong-marked, so it stays needs_handle and out of effective-known.
+    if (not r.get('instagram_handle') and not r.get('possible_handle')
+            and k not in queue_keys
+            and not (r.get('source_batch') or '').endswith('-correction')):
         r['status'] = 'known_in_bot_by_id'
 rows = sorted(master.values(), key=lambda r:(int(r['division']), r['gender'], r['school'], r['player_name']))
 for r in rows:

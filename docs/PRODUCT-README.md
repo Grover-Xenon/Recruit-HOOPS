@@ -1,6 +1,6 @@
 # RecruitHoops — Handle Index & Coverage Product
 
-**Snapshot `sync-2026-12-18.4` (local, not yet pushed) · 2026-12-18 · Private repo `Grover-Xenon/Recruit-HOOPS`**
+**Snapshot `sync-2026-12-18.5` (local, not yet pushed) · 2026-12-18 · Private repo `Grover-Xenon/Recruit-HOOPS`**
 
 Every D1–D3 men's and women's college basketball player who has played minutes
 this season, matched to an evidence-verified Instagram handle — or honestly
@@ -10,9 +10,9 @@ standouts; a person sends every DM. Accuracy beats coverage, always.
 | | |
 |---|---|
 | Master universe | **36,116 players** (18,981 men · 17,135 women) |
-| Verified found (high+medium) | **9,919** — 9,052 high · 867 medium · 81 unproven (not found) |
-| Effective-known (incl. bot-known by ID) | **15,365 (42.5%)** |
-| Dec 16 live re-run | **1,150 ready / 87 check / 1 unproven / 58 none** of 1,296 listed |
+| Verified found (high+medium) | **10,152** — 9,278 high · 874 medium · 86 unproven (not found) |
+| Effective-known (incl. bot-known by ID) | **15,598 (43.2%)** |
+| Dec 16 live re-run | **1,152 ready / 84 check / 2 unproven / 58 none** of 1,296 listed |
 | Tests | **164 — 113 bot + 26 index + 25 business, all passing** |
 | Lookup speed | **~8 µs/player** after a ~0.6 s index build |
 
@@ -25,18 +25,18 @@ Low-minute bench players are explicitly out of the denominator.
 
 | Group | ≥10 mpg denom | Effective-known | Eff. % | Gap to 95% | Needs handle |
 |---|---:|---:|---:|---:|---:|
-| D1M | 4,456 | 3,469 | **77.85%** | 765 | 987 |
-| D1W | 3,908 | 3,095 | **79.20%** | 618 | 813 |
-| D2M | 3,249 | 1,455 | 44.78% | 1,632 | 1,794 |
-| D2W | 3,514 | 1,330 | 37.85% | 2,009 | 2,184 |
-| D3M | 4,053 | 1,322 | 32.62% | 2,529 | 2,681 |
+| D1M | 4,456 | 3,485 | **78.21%** | 749 | 964 |
+| D1W | 3,908 | 3,105 | **79.45%** | 608 | 800 |
+| D2M | 3,249 | 1,541 | 47.43% | 1,546 | 1,708 |
+| D2W | 3,514 | 1,408 | 40.07% | 1,931 | 2,106 |
+| D3M | 4,053 | 1,365 | 33.68% | 2,486 | 2,643 |
 | D3W | 4,272 | 1,101 | 25.77% | 2,958 | 3,142 |
-| **ALL** | **23,452** | **11,772** | **50.20%** | **10,508** | **11,601**¹ |
+| **ALL** | **23,452** | **12,005** | **51.19%** | **10,275** | **11,363**¹ |
 
-¹ Needs-handle = blank not known in bot; plus 79 unproven ≥10 mpg (81 master rows, all D3) to prove/reject, not counted.
+¹ Needs-handle = blank not known in bot; plus 84 unproven ≥10 mpg (86 master rows) to prove/reject, not counted.
 Registry-only D1 (excluding cameo/non-registry rows) is already
 **D1M 90.92% / D1W 85.54%** effective — always say which denominator you mean.
-Full-universe found % (27.5%) is *not* comparable to the old 13+ PPG sheet's
+Full-universe found % (28.1%) is *not* comparable to the old 13+ PPG sheet's
 96.6%; different denominator, deliberately.
 
 Master by group (rows / high / medium / unproven / blank):

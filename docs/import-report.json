@@ -1,39 +1,42 @@
 {
  "counts": {
-  "handles_before": 17045,
-  "names_before": 14253,
-  "ask_before": 946,
-  "handles_after": 17045,
-  "names_after": 14253,
-  "ask_after": 946,
+  "handles_before": 17324,
+  "names_before": 14542,
+  "ask_before": 962,
+  "handles_after": 17324,
+  "names_after": 14542,
+  "ask_after": 962,
   "handle_codes": {
-   "l": 15884,
-   "r": 1044,
+   "l": 16157,
+   "r": 1045,
+   "u": 110,
    "c": 11,
-   "u": 106
+   "x": 1
   },
   "name_codes": {
-   "l": 12884,
-   "r": 1279,
-   "u": 90
+   "l": 13148,
+   "r": 1290,
+   "u": 103,
+   "x": 1
   },
   "total": 36116,
-  "confidence_blank": 26116,
-  "confidence_high": 9052,
-  "confidence_medium": 867,
+  "confidence_blank": 25878,
+  "confidence_high": 9278,
+  "confidence_medium": 874,
+  "confidence_unproven": 86,
   "invalid_handle": 1,
-  "confidence_unproven": 81,
+  "correction_rows": 1,
   "seen_board_players": 168314,
-  "found_rows": 9919,
-  "unproven_rows": 81,
-  "placed_rows": 9953,
-  "placed_found_rows": 9872,
-  "placed_unproven_rows": 81,
-  "unplaced_rows": 47,
-  "by_key_entries": 11191,
-  "by_name_board_entries": 10515,
-  "spelling_entries": 9994,
-  "name_entries_total": 14022
+  "found_rows": 10152,
+  "unproven_rows": 86,
+  "placed_rows": 10189,
+  "placed_found_rows": 10104,
+  "placed_unproven_rows": 85,
+  "unplaced_rows": 49,
+  "by_key_entries": 11474,
+  "by_name_board_entries": 10768,
+  "spelling_entries": 10230,
+  "name_entries_total": 14309
  },
  "conflicts": [
   {
@@ -92,13 +95,23 @@
   }
  ],
  "replaced": [],
+ "corrections": [],
  "ask_added": [],
  "ask_removed": [],
  "retired_overlap": [
   "capri_hsims",
   "itsjaelynlee",
   "neeg7._",
-  "parisrenee__"
+  "parisrenee__",
+  "thechristianwatson"
+ ],
+ "correction_rows": [
+  {
+   "player_name": "Imani Johnson",
+   "school": "Salem (WV)",
+   "gender": "W",
+   "handle": "imaniimoneaa"
+  }
  ],
  "unplaced": [
   {
@@ -129,15 +142,6 @@
    "why": "name on no board"
   },
   {
-   "player_name": "Keaton Baird",
-   "school": "Kentucky Christian",
-   "division": "1",
-   "gender": "M",
-   "confidence": "high",
-   "handle": "keaton_baird",
-   "why": "no board with this name is clearly this school"
-  },
-  {
    "player_name": "Wilguens Jr. Exacte",
    "school": "Mount St. Mary's University",
    "division": "1",
@@ -162,6 +166,15 @@
    "gender": "M",
    "confidence": "high",
    "handle": "jakubszumert",
+   "why": "no board with this name is clearly this school"
+  },
+  {
+   "player_name": "Tayden Owens",
+   "school": "Trinity College of Jacksonville",
+   "division": "1",
+   "gender": "M",
+   "confidence": "high",
+   "handle": "taydenowens",
    "why": "no board with this name is clearly this school"
   },
   {
@@ -523,6 +536,24 @@
    "confidence": "high",
    "handle": "nayeli_nidez3",
    "why": "name on no board"
+  },
+  {
+   "player_name": "Emily Cooper",
+   "school": "Missouri State University",
+   "division": "1",
+   "gender": "W",
+   "confidence": "unproven",
+   "handle": "emily.cooper4",
+   "why": "another row reaches the same player with a different handle"
+  },
+  {
+   "player_name": "Emily Cooper",
+   "school": "Missouri S&T",
+   "division": "2",
+   "gender": "W",
+   "confidence": "high",
+   "handle": "emcooper_22",
+   "why": "another row reaches the same player with a different handle"
   }
  ],
  "invalid": [
