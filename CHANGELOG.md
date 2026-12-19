@@ -1,5 +1,15 @@
 # Changelog — RecruitHoops sync package
 
+## sync-2026-12-18.11 — LOCAL pending Allow
+
+11,897 found (11,166H/731M/87U/24,132 blank). Gap 8,793 (D1 539). 165 tests.
+
+
+## sync-2026-12-18.10 — 2026-12-18 (LOCAL, push pending Allow)
+
+Master **11,750 found** (10,937H/813M/85U/24,281 blank). ≥10mpg gap 8,906 (D1 547). 165 tests, audit clean.
+
+
 ## sync-2026-12-18.9 — 2026-12-18
 
 Master **11,641 found** (10,762H/879M/86U/24,389 blank). ≥10mpg gap 9,014 (D1 555; D1W 90.76%). Supersedes local-only .8. 165 tests, audit clean.
@@ -493,3 +503,24 @@ grant access (see `SYNC-PROTOCOL.md`). Zip-swap is the current mode.
 - ~28,866 master rows blank; queue continues List 1 remainder → List 2 by
   frequency → full universe, conference-by-conference, medium-upgrade pass
   at each conference/division completion.
+
+## sync-2026-12-18.12 — 2026-12-18 21:00 EST
+Found 12151 (11461H/690M/87U), gap 8634 D1 531. Dec16 549/57/52. 165 tests. Local pending Allow.
+
+## sync-2026-12-18.13 — 2026-12-18T21:30:00-05:00
+Found 12379 (11763H/616M/88U), gap 8518 D1 528. Dec16 553/55/50. 165 tests. Local pending Allow.
+
+## sync-2026-12-18.14 — 2026-12-18T22:00:00-05:00
+Found 12626 (12053H/573M/89U), gap 8381 D1 525. Dec16 558/51/49. 165 tests. Local pending Allow.
+
+## sync-2026-12-18.15 — 2026-12-18T22:20:00-05:00
+Found 12801 (12240H/561M/89U), gap 8206 D1 473. Dec16 560/49/49. 165 tests. Local pending Allow.
+
+## sync-2026-12-18.16 — 2026-12-18T22:45:00-05:00
+Found 12993 (12456H/537M/82U), gap 8045 D1 443. Dec16 561/49/48. 165 tests. Local pending Allow.
+
+## sync-2026-12-18.17 — 2026-12-18T23:10:00-05:00
+Found 13200 (12681H/519M/59U), gap 7882 D1 422. Dec16 561/50/46. 165 tests. Local pending Allow.
+
+## sync-2026-12-19.18 — 2026-12-19T00:05:00-05:00
+Found 13425 (12938H/487M/59U), gap 7752 D1 409. Dec16 563/48/46. 165 tests. Local pending Allow.

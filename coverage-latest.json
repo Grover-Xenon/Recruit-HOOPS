@@ -1,0 +1,426 @@
+{
+ "master": {
+  "D1M": {
+   "n": 6700,
+   "high": 3114,
+   "medium": 103,
+   "unproven": 7,
+   "blank": 3476,
+   "known": 2314,
+   "found": 3217,
+   "found_pct": 48.01,
+   "effective": 5531,
+   "effective_pct": 82.55,
+   "gap95eff": 834,
+   "gap95found": 3148,
+   "needs": 1162
+  },
+  "D1W": {
+   "n": 5346,
+   "high": 2887,
+   "medium": 87,
+   "unproven": 3,
+   "blank": 2369,
+   "known": 1758,
+   "found": 2974,
+   "found_pct": 55.63,
+   "effective": 4732,
+   "effective_pct": 88.51,
+   "gap95eff": 347,
+   "gap95found": 2105,
+   "needs": 611
+  },
+  "D2M": {
+   "n": 5077,
+   "high": 1851,
+   "medium": 86,
+   "unproven": 1,
+   "blank": 3139,
+   "known": 353,
+   "found": 1937,
+   "found_pct": 38.15,
+   "effective": 2290,
+   "effective_pct": 45.11,
+   "gap95eff": 2534,
+   "gap95found": 2887,
+   "needs": 2786
+  },
+  "D2W": {
+   "n": 5130,
+   "high": 1759,
+   "medium": 49,
+   "unproven": 0,
+   "blank": 3322,
+   "known": 305,
+   "found": 1808,
+   "found_pct": 35.24,
+   "effective": 2113,
+   "effective_pct": 41.19,
+   "gap95eff": 2761,
+   "gap95found": 3066,
+   "needs": 3017
+  },
+  "D3M": {
+   "n": 7204,
+   "high": 1721,
+   "medium": 78,
+   "unproven": 28,
+   "blank": 5377,
+   "known": 133,
+   "found": 1799,
+   "found_pct": 24.97,
+   "effective": 1932,
+   "effective_pct": 26.82,
+   "gap95eff": 4912,
+   "gap95found": 5045,
+   "needs": 5244
+  },
+  "D3W": {
+   "n": 6659,
+   "high": 1606,
+   "medium": 84,
+   "unproven": 20,
+   "blank": 4949,
+   "known": 74,
+   "found": 1690,
+   "found_pct": 25.38,
+   "effective": 1764,
+   "effective_pct": 26.49,
+   "gap95eff": 4563,
+   "gap95found": 4637,
+   "needs": 4875
+  },
+  "men": {
+   "n": 18981,
+   "high": 6686,
+   "medium": 267,
+   "unproven": 36,
+   "blank": 11992,
+   "known": 2800,
+   "found": 6953,
+   "found_pct": 36.63,
+   "effective": 9753,
+   "effective_pct": 51.38,
+   "gap95eff": 8279,
+   "gap95found": 11079,
+   "needs": 9192
+  },
+  "women": {
+   "n": 17135,
+   "high": 6252,
+   "medium": 220,
+   "unproven": 23,
+   "blank": 10640,
+   "known": 2137,
+   "found": 6472,
+   "found_pct": 37.77,
+   "effective": 8609,
+   "effective_pct": 50.24,
+   "gap95eff": 7670,
+   "gap95found": 9807,
+   "needs": 8503
+  },
+  "all": {
+   "n": 36116,
+   "high": 12938,
+   "medium": 487,
+   "unproven": 59,
+   "blank": 22632,
+   "known": 4937,
+   "found": 13425,
+   "found_pct": 37.17,
+   "effective": 18362,
+   "effective_pct": 50.84,
+   "gap95eff": 15949,
+   "gap95found": 20886,
+   "needs": 17695
+  }
+ },
+ "mpg_matched": 36116,
+ "mpg_rows": 36116,
+ "ge10": {
+  "D1M": {
+   "n": 4456,
+   "high": 2320,
+   "medium": 91,
+   "unproven": 7,
+   "blank": 2038,
+   "known": 1535,
+   "found": 2411,
+   "found_pct": 54.11,
+   "effective": 3946,
+   "effective_pct": 88.55,
+   "gap95eff": 288,
+   "gap95found": 1823,
+   "needs": 503
+  },
+  "D1W": {
+   "n": 3908,
+   "high": 2246,
+   "medium": 72,
+   "unproven": 3,
+   "blank": 1587,
+   "known": 1274,
+   "found": 2318,
+   "found_pct": 59.31,
+   "effective": 3592,
+   "effective_pct": 91.91,
+   "gap95eff": 121,
+   "gap95found": 1395,
+   "needs": 313
+  },
+  "D2M": {
+   "n": 3249,
+   "high": 1658,
+   "medium": 79,
+   "unproven": 1,
+   "blank": 1511,
+   "known": 226,
+   "found": 1737,
+   "found_pct": 53.46,
+   "effective": 1963,
+   "effective_pct": 60.42,
+   "gap95eff": 1124,
+   "gap95found": 1350,
+   "needs": 1285
+  },
+  "D2W": {
+   "n": 3514,
+   "high": 1589,
+   "medium": 47,
+   "unproven": 0,
+   "blank": 1878,
+   "known": 211,
+   "found": 1636,
+   "found_pct": 46.56,
+   "effective": 1847,
+   "effective_pct": 52.56,
+   "gap95eff": 1492,
+   "gap95found": 1703,
+   "needs": 1667
+  },
+  "D3M": {
+   "n": 4053,
+   "high": 1504,
+   "medium": 66,
+   "unproven": 27,
+   "blank": 2456,
+   "known": 85,
+   "found": 1570,
+   "found_pct": 38.74,
+   "effective": 1655,
+   "effective_pct": 40.83,
+   "gap95eff": 2196,
+   "gap95found": 2281,
+   "needs": 2371
+  },
+  "D3W": {
+   "n": 4272,
+   "high": 1399,
+   "medium": 75,
+   "unproven": 20,
+   "blank": 2778,
+   "known": 51,
+   "found": 1474,
+   "found_pct": 34.5,
+   "effective": 1525,
+   "effective_pct": 35.7,
+   "gap95eff": 2534,
+   "gap95found": 2585,
+   "needs": 2727
+  },
+  "men": {
+   "n": 11758,
+   "high": 5482,
+   "medium": 236,
+   "unproven": 35,
+   "blank": 6005,
+   "known": 1846,
+   "found": 5718,
+   "found_pct": 48.63,
+   "effective": 7564,
+   "effective_pct": 64.33,
+   "gap95eff": 3607,
+   "gap95found": 5453,
+   "needs": 4159
+  },
+  "women": {
+   "n": 11694,
+   "high": 5234,
+   "medium": 194,
+   "unproven": 23,
+   "blank": 6243,
+   "known": 1536,
+   "found": 5428,
+   "found_pct": 46.42,
+   "effective": 6964,
+   "effective_pct": 59.55,
+   "gap95eff": 4146,
+   "gap95found": 5682,
+   "needs": 4707
+  },
+  "all": {
+   "n": 23452,
+   "high": 10716,
+   "medium": 430,
+   "unproven": 58,
+   "blank": 12248,
+   "known": 3382,
+   "found": 11146,
+   "found_pct": 47.53,
+   "effective": 14528,
+   "effective_pct": 61.95,
+   "gap95eff": 7752,
+   "gap95found": 11134,
+   "needs": 8866
+  }
+ },
+ "list1": {
+  "total": 658,
+  "result": {
+   "check": 48,
+   "code_r": 48,
+   "ready": 563,
+   "code_l": 563,
+   "none": 46,
+   "code_none": 45,
+   "code_x": 1,
+   "unproven": 1,
+   "code_u": 1
+  },
+  "by_group": {
+   "D1M": {
+    "ready": 83,
+    "check": 4,
+    "none": 2
+   },
+   "D1W": {
+    "check": 4,
+    "ready": 80,
+    "none": 1
+   },
+   "D2M": {
+    "check": 5,
+    "ready": 96,
+    "none": 7,
+    "unproven": 1
+   },
+   "D2W": {
+    "ready": 124,
+    "check": 8,
+    "none": 12
+   },
+   "D3M": {
+    "ready": 70,
+    "none": 9,
+    "check": 11
+   },
+   "D3W": {
+    "none": 15,
+    "ready": 110,
+    "check": 16
+   }
+  }
+ },
+ "list2": {
+  "total": 11203,
+  "result": {
+   "none": 4936,
+   "code_none": 4935,
+   "check": 302,
+   "code_r": 302,
+   "ready": 5913,
+   "code_l": 5913,
+   "code_x": 1,
+   "unproven": 52,
+   "code_u": 52
+  },
+  "by_group": {
+   "D1M": {
+    "none": 182,
+    "ready": 1172,
+    "check": 50,
+    "unproven": 2
+   },
+   "D1W": {
+    "check": 58,
+    "ready": 1200,
+    "none": 156,
+    "unproven": 2
+   },
+   "D2M": {
+    "check": 56,
+    "ready": 994,
+    "none": 698,
+    "unproven": 1
+   },
+   "D2W": {
+    "ready": 1041,
+    "check": 39,
+    "none": 763
+   },
+   "D3M": {
+    "ready": 686,
+    "none": 1419,
+    "check": 39,
+    "unproven": 28
+   },
+   "D3W": {
+    "ready": 820,
+    "none": 1718,
+    "unproven": 19,
+    "check": 60
+   }
+  }
+ },
+ "reachability": {
+  "high->l": 12934,
+  "high->none": 2,
+  "high->r": 2,
+  "medium->r": 487,
+  "unproven->r": 1,
+  "unproven->u": 58
+ },
+ "reach_mismatches": [
+  [
+   "Kareem Thomas",
+   "Seton Hall",
+   "high",
+   "reemthomas_.",
+   "",
+   ""
+  ],
+  [
+   "Emily Cooper",
+   "Missouri State University",
+   "unproven",
+   "emily.cooper4",
+   "r",
+   "emcooper_22"
+  ],
+  [
+   "Carson Jones",
+   "Oklahoma Christian University",
+   "high",
+   "carson.jones18",
+   "r",
+   "carson.jones18"
+  ],
+  [
+   "Marley Ogden",
+   "Missouri S&T",
+   "high",
+   "mar_ogden",
+   "r",
+   "mar_ogden"
+  ],
+  [
+   "Jaymar Montanez",
+   "P.R.-Rio Piedras",
+   "high",
+   "jaymar_denisse",
+   "",
+   ""
+  ]
+ ]
+}
