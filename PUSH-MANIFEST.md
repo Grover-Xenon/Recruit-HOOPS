@@ -1,16 +1,13 @@
-# Push manifest — sync-2026-12-18.7
+# Push manifest — sync-2026-12-18.9
 
-3 chunks to Grover-Xenon/Recruit-HOOPS main on top of .6 (Allow tap each):
-core/docs, master part1, master part2 (byte-exact split; xlsx excluded).
-Master 11,296 found (10,343H/953M/85U/24,735 blank); ≥10mpg gap 9,321
-(D1 700); 165 tests pass; audit clean.
+3 chunks (Allow each): core/docs, master part1, part2 byte-exact; xlsx excluded. 11,641 found; gap 9,014 (D1 555); 165 tests.
 
 | File | Bytes | md5 |
 |---|---:|---|
-| CHANGELOG.md | 28,010 | `0d3f2cff8718fc5ced4bd88b50556c16` |
-| PUSH-MANIFEST.md | 1,410 | `—` |
-| cloud/handles.json | 1,455,688 | `00e2de428ace019f44217037cf1bc42d` |
-| docs/COVERAGE-REPORT.md | 14,421 | `18e8cf3a01ba7e9ab475dc0da17c6399` |
-| status.json | 18,464 | `96a309461d8097272ffeae447ed101f9` |
-| data/master-handles-part1.csv | 2,951,921 | `b38ec149c62b0ee40fcd54969248e587` |
-| data/master-handles-part2.csv | 2,952,257 | `685e271a6e0472d69b3801ed616df58e` |
+| CHANGELOG.md | 28,421 | `19a12c8950f44dd8a67473d0cdfa7aa2` |
+| PUSH-MANIFEST.md | 676 | `—` |
+| cloud/handles.json | 1,488,036 | `792c82ef7fdca2b11988c42fe79a4521` |
+| docs/COVERAGE-REPORT.md | 14,953 | `8d7c60130ffb9f330380e94821ce00ae` |
+| status.json | 18,388 | `4437d89516dbfeb2d357e88fc345005e` |
+| data/master-handles-part1.csv | 3,027,893 | `e4cacf20dadbb8c885e69429fab732cb` |
+| data/master-handles-part2.csv | 3,028,261 | `057abb6bc6f648c67ab66f48020ac5af` |

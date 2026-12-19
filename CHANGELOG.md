@@ -1,5 +1,15 @@
 # Changelog — RecruitHoops sync package
 
+## sync-2026-12-18.9 — 2026-12-18
+
+Master **11,641 found** (10,762H/879M/86U/24,389 blank). ≥10mpg gap 9,014 (D1 555; D1W 90.76%). Supersedes local-only .8. 165 tests, audit clean.
+
+
+## sync-2026-12-18.8 — 2026-12-18
+
+Master **11,485 found** (10,557H/928M/85U/24,546 blank), +189 vs .7. ≥10mpg gap 9,161 (D1 600; D1W 90.02%). D1 medium-upgrade 39/50 high incl. 14 corrections. 165 tests, audit clean.
+
+
 ## sync-2026-12-18.7 — 2026-12-18 (10-searcher caption wave)
 
 Master **11,296 found** (10,343 high / 953 medium / 85 unproven /

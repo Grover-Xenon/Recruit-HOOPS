@@ -1,3 +1,17 @@
+# RecruitHoops coverage (sync-2026-12-18.9)
+
+11,641 found (10,762H/879M), 86 unproven, 24,389 blank. ≥10mpg gap 9,014: D1M 86.29% (389), D1W 90.76% (166), D2M 52.82% (1,371), D2W 44.54% (1,774), D3M 34.32% (2,460), D3W 28.14% (2,857). 165 tests.
+
+---
+## Previous
+
+# RecruitHoops coverage (sync-2026-12-18.8)
+
+11,485 found (10,557H/928M), 85 unproven, 24,546 blank. ≥10mpg gap 9,161: D1M 85.93% (405), D1W 90.02% (195), D2M 51.28% (1,421), D2W 44.02% (1,792), D3M 34.07% (2,470), D3W 27.57% (2,881). 165 tests.
+
+---
+## Previous
+
 # RecruitHoops handle coverage report (sync-2026-12-18.7)
 
 Master 36,116: **11,296 found** (10,343H/953M), 85 unproven, 24,735
